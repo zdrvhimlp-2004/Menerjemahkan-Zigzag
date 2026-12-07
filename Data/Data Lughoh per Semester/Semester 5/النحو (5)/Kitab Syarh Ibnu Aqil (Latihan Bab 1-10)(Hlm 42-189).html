@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Syarh Ibnu Aqil (Nahwu 5) — Bab 1–10</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #071225; --bg2: #0d2347; --card: #10223f; --card2: #17325c; --border: #25416d;
+    --text: #eaf3ff; --muted: #8fb0d9; --accent: #7cc4ff; --accent2: #4da3f5; --on-accent: #06182f;
+    --ok: #34d399; --ok-bg: rgba(52, 211, 153, .16); --bad: #fb7185; --bad-bg: rgba(251, 113, 133, .16);
+    --warn: #fbbf24; --warn-bg: rgba(251, 191, 36, .14);
+  }
+  html, body { height: 100%; }
+  body { background: radial-gradient(900px 500px at 50% -150px, var(--bg2), transparent 70%), var(--bg); color: var(--text); font-family: 'Poppins', system-ui, -apple-system, sans-serif; line-height: 1.55; -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  [hidden] { display: none !important; }
+  .ar { font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif; direction: rtl; }
+
+  .app { max-width: 860px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; padding: 0.9rem 1rem 1.2rem; }
+
+  /* ---------- tombol umum ---------- */
+  .btn { border: 1px solid var(--border); background: var(--card); border-radius: 12px; padding: 0.65rem 1rem; font-weight: 500; font-size: 0.92rem; transition: background .15s, border-color .15s, transform .1s; }
+  .btn:hover:not(:disabled) { background: var(--card2); border-color: var(--accent); }
+  .btn:active:not(:disabled) { transform: scale(.97); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn--main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .btn--main:hover:not(:disabled) { background: #a2d6ff; }
+  .icon { width: 2.5rem; height: 2.5rem; display: inline-grid; place-items: center; border-radius: 12px; border: 1px solid var(--border); background: var(--card); font-size: 1.1rem; }
+  .icon:hover { background: var(--card2); border-color: var(--accent); }
+  .icon[aria-pressed="false"] { opacity: .55; }
+
+  /* ---------- layar mulai ---------- */
+  .start { margin: auto; width: 100%; max-width: 560px; text-align: center; padding: 1.5rem 0; }
+  .start .logo { width: 84px; height: 84px; margin: 0 auto 1rem; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(145deg, var(--accent), var(--accent2)); color: var(--on-accent); font-size: 2.7rem; font-weight: 700; box-shadow: 0 8px 30px rgba(77, 163, 245, .35); }
+  .start h1 { font-size: clamp(1.9rem, 1.2rem + 3vw, 2.6rem); line-height: 1.8; }
+  .start .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.2rem; }
+  .info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; margin: 1.2rem 0; text-align: left; }
+  .info div { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 0.7rem 0.9rem; font-size: 0.85rem; color: var(--muted); }
+  .info b { display: block; color: var(--text); font-size: 1.15rem; font-weight: 600; }
+  .set { text-align: left; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 0.9rem 1rem; margin-bottom: 1.2rem; display: grid; gap: 0.7rem; }
+  .set label { display: grid; gap: 0.25rem; font-size: 0.8rem; color: var(--muted); }
+  .set select { height: 2.5rem; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; padding: 0 0.7rem; }
+  .set .chk { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; color: var(--text); }
+  .set .chk input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+  .note { font-size: 0.8rem; color: var(--warn); background: var(--warn-bg); border-radius: 10px; padding: 0.55rem 0.8rem; text-align: left; margin-bottom: 1rem; }
+  .note.ok { color: var(--ok); background: var(--ok-bg); }
+  .start .btn--main { padding: 0.95rem; font-size: 1.05rem; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; }
+
+  /* ---------- layar ujian ---------- */
+  .top { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.7rem; }
+  .top .spacer { flex: 1; }
+  .count { font-weight: 600; font-size: 0.95rem; }
+  .count small { color: var(--muted); font-weight: 400; }
+  .chip { display: inline-block; padding: 0.15rem 0.7rem; border-radius: 999px; background: rgba(124, 196, 255, .14); color: var(--accent); font-size: 0.74rem; font-weight: 500; }
+  .bar { height: 6px; background: var(--card); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+
+  .timer { display: flex; align-items: center; gap: 0.8rem; margin: 0.9rem 0 0.5rem; }
+  .ring { --p: 100; width: 3.4rem; height: 3.4rem; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 1.15rem; background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--card) 0); position: relative; flex: none; }
+  .ring::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--bg); }
+  .ring span { position: relative; }
+  .ring.low { background: conic-gradient(var(--bad) calc(var(--p) * 1%), var(--card) 0); color: var(--bad); }
+  .tstate { font-size: 0.85rem; color: var(--muted); flex: 1; }
+  .lim { display: flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; color: var(--muted); }
+  .lim input { width: 4.2rem; height: 2.2rem; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font: inherit; text-align: center; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: clamp(1rem, 3.5vw, 1.8rem); }
+  .qno { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.4rem; }
+  .qtext { font-size: clamp(1.7rem, 1.2rem + 2.4vw, 2.5rem); line-height: 2.2; text-align: right; font-weight: 700; padding: 0.3rem 0 0.9rem; }
+  .opts { display: grid; gap: 0.7rem; }
+  .opt { display: flex; align-items: center; gap: 0.9rem; flex-direction: row-reverse; text-align: right; width: 100%; padding: 0.9rem 1.1rem; min-height: 4.4rem; border: 1.5px solid var(--border); border-radius: 16px; background: var(--card2); transition: border-color .15s, background .15s, transform .1s; }
+  .opt:hover:not(:disabled) { border-color: var(--accent); }
+  .opt:active:not(:disabled) { transform: scale(.99); }
+  .opt .lt { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--accent); font-size: 1.5rem; font-weight: 700; font-family: 'Amiri', serif; }
+  .opt .tx { flex: 1; font-family: 'Amiri', serif; font-weight: 700; font-size: clamp(1.4rem, 1.1rem + 1.6vw, 1.95rem); line-height: 2.1; direction: rtl; }
+  .opt:disabled { cursor: default; }
+  .opt.is-ok { border-color: var(--ok); background: var(--ok-bg); }
+  .opt.is-ok .lt { background: var(--ok); color: #05261a; }
+  .opt.is-bad { border-color: var(--bad); background: var(--bad-bg); }
+  .opt.is-bad .lt { background: var(--bad); color: #2a0610; }
+  .opt.is-dim { opacity: .55; }
+
+  .exp { margin-top: 1rem; border-radius: 16px; padding: 0.9rem 1.05rem; border: 1px solid var(--border); background: var(--bg); }
+  .exp.ok { border-color: var(--ok); }
+  .exp.bad { border-color: var(--bad); }
+  .exp.warn { border-color: var(--warn); }
+  .exp h3 { font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; }
+  .exp.ok h3 { color: var(--ok); } .exp.bad h3 { color: var(--bad); } .exp.warn h3 { color: var(--warn); }
+  .exp p { font-size: 0.95rem; color: var(--text); }
+  .exp .row { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.6rem; }
+  .exp .ans { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.4rem; }
+  .exp .ans b { color: var(--ok); font-family: 'Amiri', serif; font-size: 1.2rem; font-weight: 700; margin-left: 0.3rem; direction: rtl; unicode-bidi: isolate; }
+
+  #quiz { padding-bottom: 5.6rem; }
+  .nav, .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 0.9rem 1rem calc(0.9rem + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(7, 18, 37, 0), var(--bg) 38%); }
+  .nav { display: flex; gap: 0.6rem; justify-content: center; }
+  .nav .btn { flex: 1; max-width: 300px; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.8rem 0.8rem; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+  .nav .mid { flex: 0 0 auto; }
+  .dock { display: flex; justify-content: center; }
+  .dock .btn { width: 100%; max-width: 560px; box-shadow: 0 8px 24px rgba(0, 0, 0, .4); }
+  .start { padding-bottom: 6rem; }
+  .toast { position: fixed; left: 50%; bottom: 5.8rem; transform: translateX(-50%) translateY(20px); background: var(--card2); border: 1px solid var(--warn); color: var(--warn); padding: 0.6rem 1.1rem; border-radius: 999px; font-size: 0.88rem; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 60; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ---------- daftar soal (dialog) ---------- */
+  dialog { border: none; border-radius: 20px; padding: 0; background: var(--card); color: var(--text); width: min(560px, 94vw); max-height: 86vh; overflow: auto; box-shadow: 0 24px 70px rgba(0, 0, 0, .55); }
+  dialog::backdrop { background: rgba(3, 9, 20, .72); }
+  .dh { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.2rem; border-bottom: 1px solid var(--border); font-weight: 600; position: sticky; top: 0; background: var(--card); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 0.45rem; padding: 1rem 1.2rem; }
+  .cell { height: 2.7rem; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card2); font-weight: 600; font-size: 0.9rem; }
+  .cell.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+  .cell.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+  .cell.to { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
+  .cell.cur { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; padding: 0 1.2rem 1rem; font-size: 0.75rem; color: var(--muted); }
+  .legend i { display: inline-block; width: .75rem; height: .75rem; border-radius: 4px; margin-right: .35rem; vertical-align: -1px; }
+
+  /* ---------- hasil ---------- */
+  .res { max-width: 640px; margin: auto; width: 100%; text-align: center; padding: 1rem 0; }
+  .score { font-size: clamp(3.4rem, 2rem + 8vw, 5.5rem); font-weight: 600; color: var(--accent); line-height: 1.1; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 1.2rem 0; }
+  .stats div { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 0.8rem; font-size: 0.8rem; color: var(--muted); }
+  .stats b { display: block; font-size: 1.6rem; color: var(--text); }
+  .stats .ok b { color: var(--ok); } .stats .bad b { color: var(--bad); } .stats .to b { color: var(--warn); }
+  .rlist { text-align: left; display: grid; gap: 0.4rem; margin: 1rem 0; }
+  .rrow { display: grid; grid-template-columns: 2.6rem 1fr auto; gap: 0.7rem; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0.5rem 0.8rem; width: 100%; text-align: left; }
+  .rrow:hover { border-color: var(--accent); }
+  .rrow .n { font-weight: 600; color: var(--muted); }
+  .rrow .t { font-family: 'Amiri', serif; direction: rtl; text-align: right; font-size: 1.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rrow .s { font-size: 0.75rem; font-weight: 600; }
+  .rrow .s.ok { color: var(--ok); } .rrow .s.bad { color: var(--bad); } .rrow .s.to { color: var(--warn); } .rrow .s.na { color: var(--muted); }
+  .res .acts { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
+
+  @media (max-width: 520px) {
+    .app { padding: 0.7rem 0.7rem 1rem; }
+    .info { grid-template-columns: 1fr 1fr; }
+    .nav .btn { padding: 0.75rem 0.4rem; font-size: 0.85rem; }
+    .nav .btn span { white-space: nowrap; }
+  }
+  :fullscreen body, body:fullscreen { background: var(--bg); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- MULAI -->
+  <section class="start" id="start">
+    <div class="logo ar">ع</div>
+    <h1 class="ar">اخْتِبَارُ شَرْحِ ابْنِ عَقِيلٍ</h1>
+    <p class="sub">Latihan pilihan ganda &middot; Al-Idhafah sampai Af'al at-Tafdhil (Bab 1–10) &middot; Tingkat 5</p>
+    <div class="info">
+      <div><b id="nSoal">100</b>soal</div>
+      <div><b>2</b>pilihan jawaban</div>
+      <div><b id="infoLim">10 detik</b>waktu menjawab</div>
+      <div><b>Suara</b>dibacakan otomatis</div>
+    </div>
+    <div class="set">
+      <label>Suara pembaca (suara Arab dari browser)
+        <select id="voiceSel"><option value="">Otomatis (suara Arab)</option></select>
+      </label>
+      <label>Waktu menjawab per soal (detik)
+        <span style="display:flex;gap:.5rem">
+          <select id="limSel" style="flex:1">
+            <option value="3">3 detik</option><option value="5">5 detik</option><option value="7">7 detik</option>
+            <option value="10" selected>10 detik</option><option value="15">15 detik</option><option value="20">20 detik</option>
+            <option value="30">30 detik</option><option value="60">60 detik</option><option value="custom">Atur sendiri…</option>
+          </select>
+          <input type="number" id="limNum" min="1" max="300" step="1" value="10" inputmode="numeric" aria-label="Detik" style="width:6rem;height:2.5rem;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;padding:0 .7rem" hidden>
+        </span>
+      </label>
+      <label>Kecepatan baca
+        <select id="rateSel"><option value="0.7">Pelan</option><option value="0.85" selected>Sedang</option><option value="1">Normal</option><option value="1.3">Cepat</option><option value="1.7">Cepat sekali</option></select>
+      </label>
+      <label class="chk"><input type="checkbox" id="autoExp"> Bacakan penjelasan otomatis (setelah menjawab atau waktu habis)</label>
+      <label class="chk"><input type="checkbox" id="tickOn" checked> Bunyi detik saat hitung mundur berganti angka</label>
+      <div><button class="btn" id="btnTest" type="button"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> Tes suara Arab</button> <span id="testRes" style="font-size:.82rem;color:var(--muted);margin-left:.5rem"></span></div>
+    </div>
+    <div class="note" id="voiceNote">Memeriksa suara Arab di browser…</div>
+    <div class="dock"><button class="btn btn--main" id="btnStart"><i class="fa-solid fa-play" aria-hidden="true"></i> Mulai Ujian</button></div>
+  </section>
+
+  <!-- UJIAN -->
+  <section id="quiz" hidden style="display:flex;flex-direction:column;flex:1;">
+    <div class="top">
+      <button class="icon" id="btnGrid" title="Daftar soal" aria-label="Daftar soal"><i class="fa-solid fa-table-cells" aria-hidden="true"></i></button>
+      <div class="count"><span id="cur">1</span><small> / <span id="tot">100</span></small></div>
+      <span class="chip" id="babChip">Bab 1</span>
+      <div class="spacer"></div>
+      <button class="icon" id="btnExpT" title="Bacakan penjelasan otomatis: aktif / mati" aria-label="Bacakan penjelasan otomatis" aria-pressed="false"><i class="fa-solid fa-book-open" aria-hidden="true"></i></button>
+      <button class="icon" id="btnMute" title="Suara aktif / mati" aria-label="Suara" aria-pressed="true"><i class="fa-solid fa-volume-high" aria-hidden="true"></i></button>
+      <button class="icon" id="btnFull" title="Layar penuh" aria-label="Layar penuh"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+
+    <div class="timer">
+      <div class="ring" id="ring"><span id="sec">10</span></div>
+      <div class="tstate" id="tstate">Menyiapkan…</div>
+      <label class="lim" title="Waktu menjawab per soal; berlaku mulai hitungan berikutnya"><input type="number" id="limQuick" min="1" max="300" step="1" value="10" inputmode="numeric" aria-label="Detik per soal"> dtk</label>
+    </div>
+
+    <div class="card">
+      <div class="qno">
+        <span class="chip" id="babName"></span>
+        <button class="icon" id="btnRead" title="Bacakan lagi" aria-label="Bacakan lagi"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button>
+      </div>
+      <div class="qtext ar" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="exp" id="exp" hidden>
+        <h3 id="expH"></h3>
+        <div class="ans" id="expA"></div>
+        <p id="expP"></p>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn" id="btnPrev"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span>Sebelumnya</span></button>
+      <button class="btn mid" id="btnFinish"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> <span>Selesai</span></button>
+      <button class="btn btn--main" id="btnNext"><span>Berikutnya</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </section>
+
+  <!-- HASIL -->
+  <section class="res" id="result" hidden>
+    <h1 class="ar" style="font-size:2rem;line-height:1.8">نَتِيجَةُ الِاخْتِبَارِ</h1>
+    <div class="score" id="score">0</div>
+    <div style="color:var(--muted)">dari 100</div>
+    <div class="stats">
+      <div class="ok"><b id="sOk">0</b>benar</div>
+      <div class="bad"><b id="sBad">0</b>salah</div>
+      <div class="to"><b id="sTo">0</b>belum dijawab</div>
+    </div>
+    <p id="resNote" style="color:var(--muted);font-size:.85rem;margin-bottom:1rem"></p>
+    <div class="acts">
+      <button class="btn btn--main" id="btnRedo"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Ulangi dari awal</button>
+      <button class="btn" id="btnBack"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Kembali ke soal</button>
+    </div>
+    <div class="rlist" id="rlist"></div>
+  </section>
+</div>
+
+<dialog id="dlgGrid">
+  <div class="dh"><span>Daftar soal</span><button class="icon" id="gridX" aria-label="Tutup"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+  <div class="grid" id="grid"></div>
+  <div class="legend">
+    <span><i style="background:var(--ok-bg);border:1px solid var(--ok)"></i>benar</span>
+    <span><i style="background:var(--bad-bg);border:1px solid var(--bad)"></i>salah</span>
+    <span><i style="background:var(--warn-bg);border:1px solid var(--warn)"></i>waktu habis (dihitung salah)</span>
+    <span><i style="background:var(--card2);border:1px solid var(--border)"></i>belum</span>
+  </div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"items":[{"b":1,"q":"مَا الَّذِي يُحْذَفُ مِنَ الْمُضَافِ عِنْدَ الْإِضَافَةِ؟","o":["الْأَلِفُ وَالْوَاوُ فَقَطْ","نُونُ الْمُثَنَّى وَالْجَمْعِ وَالتَّنْوِينُ"],"a":1,"e":"Bait 1: «نُونًا تَلِي الْإِعْرَابَ أَوْ تَنْوِينَا مِمَّا تُضِيفُ احْذِفْ». Nun yang mengiringi i'rab (nun mutsanna/jamak) dan tanwin dibuang dari mudhaf, contoh «غُلَامَا زَيْدٍ» dan «مُسْلِمُو مِصْرَ»."},{"b":1,"q":"مَا الْحَرْفُ الْمُقَدَّرُ فِي «خَاتَمُ حَدِيدٍ»؟","o":["مِنْ","فِي"],"a":0,"e":"Bila mudhaf ilaih adalah bahan/jenis dari mudhaf, maka dimaknai «مِنْ»: «خَاتَمٌ مِنْ حَدِيدٍ» (cincin dari besi). Bait 2: «وَانْوِ مِنْ أَوْ فِي إِذَا لَمْ يَصْلُحْ إِلَّا ذَاكَ»."},{"b":1,"q":"مَا الْحَرْفُ الْمُقَدَّرُ فِي «مَكْرُ اللَّيْلِ»؟","o":["فِي","مِنْ"],"a":0,"e":"Bila mudhaf ilaih adalah zharaf (tempat/waktu) bagi mudhaf, maka dimaknai «فِي»: «مَكْرٌ فِي اللَّيْلِ» (tipu daya di malam hari), seperti QS. Saba' ayat 33."},{"b":1,"q":"مَا الْحَرْفُ الْمُقَدَّرُ فِي «غُلَامُ زَيْدٍ»؟","o":["اللَّامُ","مِنْ"],"a":0,"e":"Selain dua keadaan «مِنْ» dan «فِي», idhafah dimaknai lam (kepemilikan/kekhususan): «غُلَامٌ لِزَيْدٍ». Bait 3: «وَاللَّامَ خُذَا لِمَا سِوَى ذَيْنِكَ»."},{"b":1,"q":"مَاذَا تُفِيدُ الْإِضَافَةُ الْمَحْضَةُ (الْمَعْنَوِيَّةُ)؟","o":["تَخْفِيفًا فَقَطْ","تَعْرِيفًا أَوْ تَخْصِيصًا"],"a":1,"e":"Idhafah mahdhah (ma'nawiyyah) memberi ta'rif bila mudhaf ilaih ma'rifah («غُلَامُ زَيْدٍ») atau takhshish bila mudhaf ilaih nakirah («غُلَامُ رَجُلٍ»). Bait 3: «أَوْ أَعْطِهِ التَّعْرِيفَ بِالَّذِي تَلَا»."},{"b":1,"q":"مَا نَوْعُ الْإِضَافَةِ فِي «هَذَا ضَارِبُ زَيْدٍ غَدًا»؟","o":["مَعْنَوِيَّةٌ مَحْضَةٌ","لَفْظِيَّةٌ (غَيْرُ مَحْضَةٍ)"],"a":1,"e":"Mudhafnya sifat (isim fa'il) yang menyerupai fi'il mudhari' dan bermakna akan datang. Idhafahnya hanya meringankan lafazh, tidak memberi ta'rif, sehingga disebut lafzhiyyah (bait 4–6)."},{"b":1,"q":"لِمَاذَا بَقِيَ «عَظِيمِ الْأَمَلِ» نَكِرَةً مَعَ أَنَّهُ مُضَافٌ فِي «رُبَّ رَاجِينَا عَظِيمِ الْأَمَلِ»؟","o":["لِأَنَّ الْمُضَافَ إِلَيْهِ نَكِرَةٌ","لِأَنَّ إِضَافَتَهُ لَفْظِيَّةٌ فَلَا تُفِيدُ التَّعْرِيفَ"],"a":1,"e":"Bait 4–5: mudhaf yang menyerupai fi'il mudhari' tetap nakirah («فَعَنْ تَنْكِيرِهِ لَا يُعْذَلُ»). Karena itu ia sah menjadi na'at bagi nakirah, walau mudhaf ilaihnya «الْأَمَلِ» ber-al."},{"b":1,"q":"أَيُّ التَّرْكِيبَيْنِ جَائِزٌ؟","o":["الْجَعْدُ الشَّعَرِ","الْجَعْدُ شَعَرٍ"],"a":0,"e":"Bait 7: alif-lam pada mudhaf (idhafah lafzhiyyah) dimaafkan bila juga masuk pada mudhaf ilaih: «الْجَعْدُ الشَّعَرِ». Bila mudhaf ilaih tanpa al, tidak boleh."},{"b":1,"q":"مَا سَبَبُ جَوَازِ «زَيْدٌ الضَّارِبُ رَأْسِ الْجَانِي»؟","o":["أَنَّ «الضَّارِبَ» اسْمٌ جَامِدٌ","أَنَّ الْمُضَافَ إِلَيْهِ «رَأْسِ» مُضَافٌ إِلَى «الْجَانِي» وَفِيهِ أَلْ"],"a":1,"e":"Bait 8: «أَوْ بِالَّذِي لَهُ أُضِيفَ الثَّانِي». Al pada mudhaf boleh jika mudhaf ilaih disandarkan kepada kata yang ber-al."},{"b":1,"q":"أَيُّ التَّرْكِيبَيْنِ صَحِيحٌ؟","o":["جَاءَ الضَّارِبَا زَيْدٍ","جَاءَ الضَّارِبُ زَيْدٍ"],"a":0,"e":"Bait 9: bila sifat berbentuk mutsanna/jamak mudzakkar salim, al pada sifat itu sudah cukup: «الضَّارِبَا زَيْدٍ», «الضَّارِبُو زَيْدٍ». Pada mufrad, mudhaf ilaih harus ber-al juga."},{"b":1,"q":"أَيُّ التَّرْكِيبَيْنِ لَا يَصِحُّ؟","o":["جَاءَنِي غُلَامُ أَسَدٍ","جَاءَنِي لَيْثُ أَسَدٍ"],"a":1,"e":"Bait 10: «وَلَا يُضَافُ اسْمٌ لِمَا بِهِ اتَّحَدْ مَعْنًى». Isim tidak diidhafahkan kepada sinonimnya («لَيْثُ» = «أَسَدٍ»). Yang tampak demikian harus ditakwil, mis. «مَسْجِدُ الْجَامِعِ» = «مَسْجِدُ الْمَكَانِ الْجَامِعِ»."},{"b":1,"q":"لِمَاذَا أُنِّثَ الْفِعْلُ فِي «قُطِعَتْ بَعْضُ أَصَابِعِهِ»؟","o":["لِأَنَّ «بَعْضَ» مُؤَنَّثٌ حَقِيقِيٌّ","لِأَنَّ الْمُضَافَ اكْتَسَبَ التَّأْنِيثَ مِنَ الْمُضَافِ إِلَيْهِ"],"a":1,"e":"Bait 11: mudhaf kadang tertular ta'nits dari mudhaf ilaih, dengan syarat mudhaf bisa dibuang tanpa merusak makna: «قُطِعَتْ أَصَابِعُهُ»."},{"b":1,"q":"«لَبَّيْكَ» وَ«سَعْدَيْكَ» لَا تُضَافَانِ إِلَّا إِلَى:","o":["الِاسْمِ الظَّاهِرِ","الضَّمِيرِ"],"a":1,"e":"Bait 13–14: sebagian isim wajib diidhafahkan kepada dhamir saja, seperti «لَبَّيْكَ، وَحْدَكَ، دَوَالَيْكَ، سَعْدَيْكَ». Menyandarkannya ke isim zhahir (mis. «لَبَّيْ يَدَيْ مِسْوَرٍ») adalah syadz."},{"b":1,"q":"«حَيْثُ» تُضَافُ إِلَى:","o":["الْجُمْلَةِ","الْمُفْرَدِ"],"a":0,"e":"Bait 15: «وَأَلْزَمُوا إِضَافَةً إِلَى الْجُمَلِ حَيْثُ وَإِذْ». Contoh: «جَلَسْتُ حَيْثُ جَلَسَ زَيْدٌ»."},{"b":1,"q":"التَّنْوِينُ فِي «يَوْمَئِذٍ» عِوَضٌ عَنْ:","o":["حَرْفٍ مَحْذُوفٍ قَبْلَهَا","جُمْلَةٍ مَحْذُوفَةٍ بَعْدَ «إِذْ»"],"a":1,"e":"Bait 15–16: «إِذْ» wajib diidhafahkan kepada jumlah; bila jumlahnya dibuang, tanwin menjadi pengganti (‘iwadh) jumlah itu: «يَوْمَ إِذْ كَانَ كَذَا» menjadi «يَوْمَئِذٍ»."},{"b":1,"q":"«إِذَا» يَلْزَمُ إِضَافَتُهَا إِلَى:","o":["الْجُمْلَةِ الِاسْمِيَّةِ","الْجُمْلَةِ الْفِعْلِيَّةِ"],"a":1,"e":"Bait 19: «وَأَلْزَمُوا إِذَا إِضَافَةً إِلَى جُمَلِ الْأَفْعَالِ». Contoh: «إِذَا جَاءَ نَصْرُ اللَّهِ»."},{"b":1,"q":"أَيُّ التَّرْكِيبَيْنِ صَحِيحٌ؟","o":["جَاءَنِي كِلَا زَيْدٍ","جَاءَنِي كِلَا الرَّجُلَيْنِ"],"a":1,"e":"Bait 20: «كِلَا» dan «كِلْتَا» hanya diidhafahkan kepada ma'rifah yang menunjukkan dua tanpa pemisahan («الرَّجُلَيْنِ»), bukan kepada mufrad («زَيْدٍ»)."},{"b":1,"q":"حُكْمُ «مِنْ قَبْلُ» فِي قَوْلِهِ تَعَالَى: «لِلَّهِ الْأَمْرُ مِنْ قَبْلُ وَمِنْ بَعْدُ»:","o":["مُعْرَبٌ مَجْرُورٌ بِالْكَسْرَةِ","مَبْنِيٌّ عَلَى الضَّمِّ"],"a":1,"e":"Bait 26–27: «قَبْلُ، بَعْدُ، أَوَّلُ، دُونُ…» dibangun dhammah bila mudhaf ilaih dibuang dan maknanya diniatkan."},{"b":1,"q":"إِعْرَابُ «قَبْلًا» فِي «جِئْتُ قَبْلًا» (بِلَا نِيَّةِ مُضَافٍ إِلَيْهِ):","o":["مَبْنِيٌّ عَلَى الضَّمِّ","مُعْرَبٌ مَنْصُوبٌ عَلَى الظَّرْفِيَّةِ"],"a":1,"e":"Bait 28: «وَأَعْرَبُوا نَصْبًا إِذَا مَا نُكِّرَا قَبْلًا». Bila dinakirahkan (mudhaf ilaih tidak diniatkan), ia mu'rab dan dinashabkan sebagai zharaf."},{"b":1,"q":"إِعْرَابُ «الْقَرْيَةَ» فِي «وَاسْأَلِ الْقَرْيَةَ»:","o":["مَنْصُوبٌ لِقِيَامِهِ مَقَامَ الْمُضَافِ الْمَحْذُوفِ (أَهْلَ)","مَجْرُورٌ بِالْإِضَافَةِ"],"a":0,"e":"Bait 29: bila mudhaf dibuang, mudhaf ilaih menggantikan posisinya dalam i'rab. Asalnya «وَاسْأَلْ أَهْلَ الْقَرْيَةِ»."},{"b":1,"q":"هَلْ يَجُوزُ الْفَصْلُ بَيْنَ الْمُضَافِ الْمُشْبِهِ لِلْفِعْلِ وَالْمُضَافِ إِلَيْهِ بِمَفْعُولِهِ أَوْ ظَرْفِهِ؟","o":["لَا، مَمْنُوعٌ مُطْلَقًا","نَعَمْ، يَجُوزُ"],"a":1,"e":"Bait 34: «فَصْلُ مُضَافٍ شِبْهِ فِعْلٍ مَا نَصَبْ مَفْعُولًا أَوْ ظَرْفًا أَجِزْ وَلَمْ يُعَبْ». Pemisahan dengan ajnabi/na'at/nida' hanya dalam darurat (bait 35)."},{"b":2,"q":"كَيْفَ تَكُونُ حَرَكَةُ آخِرِ الْمُضَافِ الصَّحِيحِ إِلَى يَاءِ الْمُتَكَلِّمِ؟","o":["مَكْسُورَةٌ: «كِتَابِي»","مَفْتُوحَةٌ: «كِتَابَي»"],"a":0,"e":"Bait 36: «آخِرَ مَا أُضِيفَ لِلْيَا اكْسِرْ إِذَا لَمْ يَكُ مُعْتَلًّا». Akhir isim shahih dikasrah: «كِتَابِي، غُلَامِي»."},{"b":2,"q":"الْمُضَافُ «رَامٍ» إِلَى يَاءِ الْمُتَكَلِّمِ:","o":["رَامِي","رَامِيَّ"],"a":1,"e":"Bait 36–37: untuk isim manqush (mu'tal), ya' mutakallim difathah dan diidghamkan: «رَامِيَّ». Untuk maqshur seperti «قَذًى» menjadi «قَذَايَ»."},{"b":2,"q":"«مُسْلِمُونَ» إِذَا أُضِيفَ إِلَى يَاءِ الْمُتَكَلِّمِ صَارَ:","o":["مُسْلِمِيَّ","مُسْلِمُونِي"],"a":0,"e":"Bait 37–38: pada jamak mudzakkar salim, wawu diubah menjadi ya' dan diidghamkan ke ya' mutakallim, sedangkan huruf sebelum wawu dikasrah: «مُسْلِمِيَّ»."},{"b":2,"q":"الْمَقْصُورُ «فَتًى» إِذَا أُضِيفَ لِلْيَاءِ عِنْدَ جُمْهُورِ الْعَرَبِ:","o":["فَتَايَ","فَتَيَّ"],"a":0,"e":"Bait 39: «وَأَلِفًا سَلِّمْ». Alif dipertahankan dan ya' difathah: «فَتَايَ». Bahasa Hudzail mengubah alif menjadi ya': «فَتَيَّ» (hasan)."},{"b":3,"q":"مَا إِعْرَابُ «عَمْرًا» فِي «أَعْجَبَنِي ضَرْبُ زَيْدٍ عَمْرًا»؟","o":["مَفْعُولٌ بِهِ لِلْمَصْدَرِ «ضَرْبُ»","مَفْعُولٌ مُطْلَقٌ"],"a":0,"e":"Bait 40: «بِفِعْلِهِ الْمَصْدَرُ أُلْحِقَ فِي الْعَمَلْ». Mashdar beramal seperti fi'ilnya: «ضَرْبُ» menashabkan «عَمْرًا» sebagai maf'ul bih."},{"b":3,"q":"مَا شَرْطُ إِعْمَالِ الْمَصْدَرِ؟","o":["أَنْ يَصِحَّ حُلُولُ «أَنْ» أَوْ «مَا» مَعَ الْفِعْلِ مَحَلَّهُ","أَنْ يَكُونَ مُصَغَّرًا"],"a":0,"e":"Bait 41: «إِنْ كَانَ فِعْلٌ مَعَ أَنْ أَوْ مَا يَحِلّ مَحَلَّهُ». «أَعْجَبَنِي ضَرْبُ زَيْدٍ عَمْرًا» = «أَعْجَبَنِي أَنْ ضَرَبَ زَيْدٌ عَمْرًا»."},{"b":3,"q":"فِي «عَجِبْتُ مِنْ شُرْبِ زَيْدٍ الْمَاءَ» «زَيْدٍ» هُوَ فِي الْمَعْنَى:","o":["الْمَفْعُولُ بِهِ","الْفَاعِلُ"],"a":1,"e":"Bait 42: mudhaf ilaih «زَيْدٍ» adalah fa'il secara makna (majrur lafzhan), lalu mashdar dilengkapi dengan nashab maf'ulnya: «الْمَاءَ»."},{"b":3,"q":"أَكْمِلْ: «عَجِبْتُ مِنْ شُرْبِ الْمَاءِ …» (وَ«زَيْدٌ» هُوَ الشَّارِبُ)","o":["زَيْدٌ","زَيْدًا"],"a":0,"e":"Bait 42: bila mudhaf ilaih adalah maf'ul («الْمَاءِ» majrur), maka fa'il disempurnakan dengan rafa': «شُرْبِ الْمَاءِ زَيْدٌ»."},{"b":3,"q":"«عَجِبْتُ مِنْ قِيَامِ زَيْدٍ وَعَمْرٌو» (بِرَفْعِ «عَمْرٌو»):","o":["خَطَأٌ لَا يَجُوزُ","جَائِزٌ حَسَنٌ مُرَاعَاةً لِلْمَحَلِّ"],"a":1,"e":"Bait 43: tabi' dari yang dijarkan boleh dijarkan (menurut lafazh) dan «وَمَنْ رَاعَى فِي الْإِتْبَاعِ الْمَحَلَّ فَحَسَنْ». Mahall «زَيْدٍ» adalah rafa' sebagai fa'il."},{"b":4,"q":"«هَذَا ضَارِبٌ زَيْدًا أَمْسِ» هَلْ يَصِحُّ؟","o":["لَا؛ لِأَنَّهُ بِمَعْنَى الْمَاضِي، وَالصَّوَابُ «ضَارِبُ زَيْدٍ أَمْسِ»","نَعَمْ؛ لِأَنَّ اسْمَ الْفَاعِلِ يَعْمَلُ فِي كُلِّ زَمَنٍ"],"a":0,"e":"Bait 44: «إِنْ كَانَ عَنْ مُضِيِّهِ بِمَعْزِلِ». Isim fa'il tanpa al hanya menashabkan jika tidak bermakna lampau; untuk lampau, gunakan idhafah."},{"b":4,"q":"مَا الشَّرْطُ لِإِعْمَالِ اسْمِ الْفَاعِلِ الْمُجَرَّدِ مِنْ «أَلْ»؟","o":["أَنْ لَا يَكُونَ بِمَعْنَى الْمَاضِي وَأَنْ يَعْتَمِدَ عَلَى نَفْيٍ أَوِ اسْتِفْهَامٍ وَنَحْوِهِمَا","أَنْ يَكُونَ مَسْبُوقًا بِفِعْلٍ مَاضٍ"],"a":0,"e":"Bait 44–45: tidak bermakna lampau dan bersandar (i'timad) pada istifham, nida', nafi, atau menjadi sifat/khabar."},{"b":4,"q":"فِي «أَضَارِبٌ زَيْدٌ عَمْرًا؟» مَا سَبَبُ عَمَلِ «ضَارِبٌ»؟","o":["اعْتِمَادُهُ عَلَى الِاسْتِفْهَامِ","تَقَدُّمُ مَفْعُولِهِ عَلَيْهِ"],"a":0,"e":"Bait 45: «وَوَلِيَ اسْتِفْهَامًا أَوْ حَرْفَ نِدَا». Karena didahului hamzah istifham, «ضَارِبٌ» beramal; «زَيْدٌ» fa'il dan «عَمْرًا» maf'ul bih."},{"b":4,"q":"إِعْرَابُ «جَبَلًا» فِي «يَا طَالِعًا جَبَلًا»:","o":["مَفْعُولٌ بِهِ لِاسْمِ الْفَاعِلِ","تَمْيِيزٌ"],"a":0,"e":"Bait 45: isim fa'il yang didahului huruf nida' beramal. «طَالِعًا» menashabkan «جَبَلًا» sebagai maf'ul bih."},{"b":4,"q":"فِي «مَرَرْتُ بِرَجُلٍ ضَارِبٍ زَيْدًا» عَمِلَ «ضَارِبٍ» لِأَنَّهُ:","o":["جَاءَ صِفَةً لِمَوْصُوفٍ","وَقَعَ بَعْدَ فِعْلٍ مَاضٍ"],"a":0,"e":"Bait 45: «أَوْ جَا صِفَةً». Menjadi na'at bagi maushuf adalah salah satu bentuk i'timad. Maushufnya boleh juga dibuang (bait 46)."},{"b":4,"q":"اسْمُ الْفَاعِلِ الَّذِي هُوَ صِلَةُ «أَلْ» الْمَوْصُولَةِ يَعْمَلُ فِي:","o":["الْمُسْتَقْبَلِ فَقَطْ","جَمِيعِ الْأَزْمِنَةِ"],"a":1,"e":"Bait 47: «فَفِي الْمُضِيِّ وَغَيْرِهِ إِعْمَالُهُ قَدِ ارْتُضِي». Contoh: «جَاءَ الضَّارِبُ زَيْدًا أَمْسِ» sah karena ada al."},{"b":4,"q":"هَلْ تَعْمَلُ صِيغَةُ الْمُبَالَغَةِ «فَعَّالٌ» عَمَلَ اسْمِ الْفَاعِلِ؟","o":["لَا","نَعَمْ"],"a":1,"e":"Bait 48: «فَعَّالٌ أَوْ مِفْعَالٌ أَوْ فَعُولُ … فَيَسْتَحِقُّ مَا لَهُ مِنْ عَمَلِ». Tiga bentuk mubalaghah ini beramal seperti isim fa'il."},{"b":4,"q":"أَيُّ صِيَغِ الْمُبَالَغَةِ الْآتِيَةِ عَمَلُهُ قَلِيلٌ؟","o":["فَعِيلٌ","فَعُولٌ"],"a":0,"e":"Bait 49: «وَفِي فَعِيلٍ قَلَّ ذَا وَفَعِلِ». Amal «فَعِيلٌ» dan «فَعِلٌ» sedikit, sedangkan «فَعَّالٌ، مِفْعَالٌ، فَعُولٌ» banyak."},{"b":4,"q":"مَا حُكْمُ نَصْبِ الْمَفْعُولِ وَإِضَافَةِ اسْمِ الْفَاعِلِ الْعَامِلِ إِلَيْهِ؟","o":["كِلَاهُمَا جَائِزٌ: «ضَارِبٌ زَيْدًا» وَ«ضَارِبُ زَيْدٍ»","النَّصْبُ وَاجِبٌ وَالْإِضَافَةُ مَمْنُوعَةٌ"],"a":0,"e":"Bait 51: «وَانْصِبْ بِذِي الْإِعْمَالِ تِلْوًا وَاخْفِضِ». Maf'ul pertama boleh dinashabkan atau dijarkan lewat idhafah; selainnya wajib nashab."},{"b":4,"q":"«هَذَا ضَارِبُ زَيْدٍ وَعَمْرًا» نَصْبُ «عَمْرًا»:","o":["خَطَأٌ لَا يَجُوزُ","جَائِزٌ بِالْعَطْفِ عَلَى مَحَلِّ «زَيْدٍ»"],"a":1,"e":"Bait 52: «وَاجْرُرْ أَوِ انْصِبْ تَابِعَ الَّذِي انْخَفَضْ كَمُبْتَغِي جَاهٍ وَمَالًا مَنْ نَهَضْ». Tabi' dari yang dijarkan boleh dijarkan (lafazh) atau dinashabkan (mahall)."},{"b":4,"q":"إِعْرَابُ «أَخُوهُ» فِي «زَيْدٌ مُعْطًى أَخُوهُ دِرْهَمًا»:","o":["فَاعِلٌ لِاسْمِ الْمَفْعُولِ","نَائِبُ فَاعِلٍ لِاسْمِ الْمَفْعُولِ"],"a":1,"e":"Bait 53–54: isim maf'ul diberi hukum isim fa'il dalam beramal, tetapi maknanya seperti fi'il mabni majhul, sehingga merafa'kan na'ib fa'il."},{"b":4,"q":"فِي «مَحْمُودُ الْمَقَاصِدِ» الْمُضَافُ إِلَيْهِ «الْمَقَاصِدِ» فِي الْمَعْنَى:","o":["مَفْعُولٌ مُطْلَقٌ","نَائِبُ فَاعِلٍ"],"a":1,"e":"Bait 55: isim maf'ul boleh diidhafahkan kepada isim yang secara makna marfu' olehnya. «مَحْمُودُ الْمَقَاصِدِ» = «مَحْمُودٌ مَقَاصِدُهُ»."},{"b":5,"q":"مَا مَصْدَرُ الْفِعْلِ الثُّلَاثِيِّ الْمُتَعَدِّي «رَدَّ» قِيَاسًا؟","o":["رَدٌّ","رُدُودٌ"],"a":0,"e":"Bait 56: «فَعْلٌ قِيَاسُ مَصْدَرِ الْمُعَدَّى مِنْ ذِي ثَلَاثَةٍ كَرَدَّ رَدَّا». Mashdar tsulatsi muta'addi berwazan fa'l."},{"b":5,"q":"مَا مَصْدَرُ «فَرِحَ» قِيَاسًا؟","o":["فُرُوحٌ","فَرَحٌ"],"a":1,"e":"Bait 57: fi'il «فَعِلَ» yang lazim mashdarnya «فَعَلٌ»: «فَرِحَ فَرَحًا»، «جَوِيَ جَوًى»، «شَلَّ شَلَلًا»."},{"b":5,"q":"مَا مَصْدَرُ «قَعَدَ» (لَازِمٌ) قِيَاسًا؟","o":["قَعَدٌ","قُعُودٌ"],"a":1,"e":"Bait 58: «وَفَعَلَ اللَّازِمُ مِثْلَ قَعَدَا لَهُ فُعُولٌ بِاطِّرَادٍ كَغَدَا»: «قَعَدَ قُعُودًا»، «غَدَا غُدُوًّا»."},{"b":5,"q":"مَا مَصْدَرُ «أَبَى» بِمَعْنَى امْتَنَعَ؟","o":["إِبَاءٌ","أَبْيٌ"],"a":0,"e":"Bait 59–60: fi'il yang bermakna penolakan mashdarnya berwazan «فِعَالٌ»: «أَبَى إِبَاءً»، «نَفَرَ نِفَارًا»، «جَمَحَ جِمَاحًا»."},{"b":5,"q":"مَا مَصْدَرُ «جَالَ» بِمَعْنَى تَقَلَّبَ؟","o":["جَوَلَانٌ","جُوُولٌ"],"a":0,"e":"Bait 60: «وَالثَّانِ لِلَّذِي اقْتَضَى تَقَلُّبَا». Fi'il yang bermakna berbolak-balik/bergerak mashdarnya «فَعَلَانٌ»: «جَالَ جَوَلَانًا»، «طَافَ طَوَفَانًا»."},{"b":5,"q":"مَا مَصْدَرُ «سَعَلَ» (أُصِيبَ بِالسُّعَالِ)؟","o":["سَعَلَانٌ","سُعَالٌ"],"a":1,"e":"Bait 61: «لِلدَّا فُعَالٌ أَوْ كَصَوْتٍ». Wazan «فُعَالٌ» untuk penyakit dan suara: «سُعَالٌ، زُكَامٌ، صُرَاخٌ، نُبَاحٌ»."},{"b":5,"q":"مَا مَصْدَرُ «رَحَلَ» بِمَعْنَى سَارَ؟","o":["رَحِيلٌ","رُحَالٌ"],"a":0,"e":"Bait 61: «وَشَمِلْ سَيْرًا وَصَوْتًا الْفَعِيلَ كَصَهَلْ». Wazan «فَعِيلٌ» untuk perjalanan dan suara: «رَحِيلٌ، ذَمِيلٌ، صَهِيلٌ»."},{"b":5,"q":"مَا مَصْدَرُ «ضَخُمَ» (عَلَى وَزْنِ فَعُلَ)؟","o":["ضَخَامَةٌ","ضِخَامٌ"],"a":0,"e":"Bait 62: «فُعُولَةٌ فَعَالَةٌ لِفَعُلَا كَسَهُلَ الْأَمْرُ وَزَيْدٌ جَزُلَا». Mashdar «فَعُلَ» berwazan «فُعُولَةٌ» atau «فَعَالَةٌ»: «سُهُولَةٌ، ضَخَامَةٌ، جَزَالَةٌ»."},{"b":5,"q":"مَا مَصْدَرُ «قَدَّسَ» قِيَاسًا؟","o":["تَقَدُّسٌ","تَقْدِيسٌ"],"a":1,"e":"Mashdar «فَعَّلَ» adalah «تَفْعِيلٌ»: «قَدَّسَ تَقْدِيسًا»، «زَكَّى تَزْكِيَةً». «تَقَدُّسٌ» adalah mashdar «تَقَدَّسَ»."},{"b":5,"q":"مَا مَصْدَرُ «قَاتَلَ»؟","o":["قِتَالٌ وَمُقَاتَلَةٌ","قَتْلٌ"],"a":0,"e":"Bait 70: «لِفَاعَلٍ الْفِعَالُ وَالْمُفَاعَلَهْ». «قَتْلٌ» adalah mashdar «قَتَلَ», bukan «قَاتَلَ»."},{"b":5,"q":"مَا مَصْدَرُ «أَكْرَمَ» قِيَاسًا؟","o":["إِكْرَامٌ","كَرَمٌ"],"a":0,"e":"Mashdar «أَفْعَلَ» adalah «إِفْعَالٌ»: «أَكْرَمَ إِكْرَامًا». «كَرَمٌ» adalah mashdar «كَرُمَ»."},{"b":5,"q":"مَا مَصْدَرُ «تَعَلَّمَ» قِيَاسًا؟","o":["تَعَلُّمٌ","تَعْلِيمٌ"],"a":0,"e":"Mashdar «تَفَعَّلَ» adalah «تَفَعُّلٌ» (huruf sebelum akhir didhammah): «تَعَلَّمَ تَعَلُّمًا». «تَعْلِيمٌ» adalah mashdar «عَلَّمَ»."},{"b":5,"q":"مَا اسْمُ الْمَرَّةِ مِنَ «جَلَسَ»؟","o":["جَلْسَةٌ","جِلْسَةٌ"],"a":0,"e":"Bait 71: «وَفَعْلَةٌ لِمَرَّةٍ كَجَلْسَهْ». «جَلْسَةٌ» berarti satu kali duduk."},{"b":5,"q":"«جِلْسَةٌ» (بِكَسْرِ الْجِيمِ) تَدُلُّ عَلَى:","o":["الْمَرَّةِ الْوَاحِدَةِ","الْهَيْئَةِ (كَيْفِيَّةِ الْجُلُوسِ)"],"a":1,"e":"Bait 71–72: «وَفِعْلَةٌ لِهَيْئَةٍ كَجِلْسَهْ». Wazan «فِعْلَةٌ» menunjukkan cara/keadaan. Pada selain tsulatsi, marrah memakai ta'."},{"b":6,"q":"مَا اسْمُ الْفَاعِلِ مِنَ الْفِعْلِ الثُّلَاثِيِّ «كَتَبَ»؟","o":["كَاتِبٌ","مَكْتُوبٌ"],"a":0,"e":"Bait 73: «كَفَاعِلٍ صُغْ اسْمَ فَاعِلٍ إِذَا مِنْ ذِي ثَلَاثَةٍ يَكُونُ». «مَكْتُوبٌ» adalah isim maf'ul."},{"b":6,"q":"مَا الْوَزْنُ الْقِيَاسِيُّ لِاسْمِ الْفَاعِلِ مِنْ «فَرِحَ» (فَعِلَ اللَّازِمِ)؟","o":["فَاعِلٌ: فَارِحٌ","فَعِلٌ: فَرِحٌ"],"a":1,"e":"Bait 74: «وَهُوَ قَلِيلٌ فِي فَعُلْتُ وَفَعِلْ غَيْرِ مُعَدًّى بَلْ قِيَاسُهُ فَعِلْ». Pada fi'il lazim wazan fa'ila/fa'ula, bentuk «فَاعِلٌ» jarang; qiyasnya «فَعِلٌ»."},{"b":6,"q":"«صَدْيَانُ» عَلَى وَزْنِ:","o":["أَفْعَلُ","فَعْلَانُ"],"a":1,"e":"Bait 75: «وَأَفْعَلُ فَعْلَانُ نَحْوَ أَشِرْ وَنَحْوَ صَدْيَانَ وَنَحْوَ الْأَجْهَرْ». «صَدْيَانُ» = «فَعْلَانُ» dan «أَجْهَرُ» = «أَفْعَلُ»."},{"b":6,"q":"«ضَخْمٌ» وَ«جَمِيلٌ» اسْمَا فَاعِلٍ مِنْ فِعْلٍ عَلَى وَزْنِ:","o":["فَعُلَ","فَعَلَ"],"a":0,"e":"Bait 76: «وَفَعْلٌ أَوْلَى وَفَعِيلٌ بِفَعُلْ كَالضَّخْمِ وَالْجَمِيلِ». Dari «ضَخُمَ» dan «جَمُلَ» (wazan fa'ula)."},{"b":6,"q":"مَا اسْمُ الْفَاعِلِ مِنْ «أَكْرَمَ»؟","o":["مُكْرَمٌ","مُكْرِمٌ"],"a":1,"e":"Bait 78–79: dari selain tsulatsi, isim fa'il mengikuti wazan mudhari' dengan mim dhammah dan kasrah pada huruf sebelum akhir: «يُكْرِمُ» → «مُكْرِمٌ»."},{"b":6,"q":"مَا اسْمُ الْمَفْعُولِ مِنْ «اسْتَخْرَجَ»؟","o":["مُسْتَخْرِجٌ","مُسْتَخْرَجٌ"],"a":1,"e":"Bait 80: «وَإِنْ فَتَحْتَ مِنْهُ مَا كَانَ انْكَسَرْ صَارَ اسْمَ مَفْعُولٍ كَمِثْلِ الْمُنْتَظَرْ». Kasrah sebelum akhir difathah menjadi isim maf'ul."},{"b":6,"q":"مَا اسْمُ الْمَفْعُولِ مِنَ الثُّلَاثِيِّ «قَصَدَ»؟","o":["قَصِيدٌ","مَقْصُودٌ"],"a":1,"e":"Bait 81: «وَفِي اسْمِ مَفْعُولِ الثُّلَاثِيِّ اطَّرَدْ زِنَةُ مَفْعُولٍ كَآتٍ مِنْ قَصَدْ»."},{"b":6,"q":"«قَتِيلٌ» بِمَعْنَى:","o":["قَاتِلٌ","مَقْتُولٌ"],"a":1,"e":"Bait 82: «وَنَابَ نَقْلًا عَنْهُ ذُو فَعِيلِ». Wazan «فَعِيلٌ» kadang menggantikan «مَفْعُولٌ» secara sama': «قَتِيلٌ» = «مَقْتُولٌ»، «كَحِيلٌ» = «مَكْحُولٌ»."},{"b":6,"q":"«رَحِيمٌ» عَلَى وَزْنِ «فَعِيلٌ» بِمَعْنَى:","o":["فَاعِلٍ (رَاحِمٌ)","مَفْعُولٍ (مَرْحُومٌ)"],"a":0,"e":"«فَعِيلٌ» dapat bermakna fa'il (مثل «رَحِيمٌ» = «رَاحِمٌ»، «عَلِيمٌ» = «عَالِمٌ») atau maf'ul (مثل «قَتِيلٌ»). Konteks yang menentukan."},{"b":7,"q":"مَاذَا تَدُلُّ عَلَيْهِ الصِّفَةُ الْمُشَبَّهَةُ؟","o":["الْحُدُوثَ وَالتَّجَدُّدَ","الثُّبُوتَ وَالدَّوَامَ"],"a":1,"e":"Bait 83–84: sifat musyabbahah menunjukkan makna tetap/langgeng: «طَاهِرُ الْقَلْبِ جَمِيلُ الظَّاهِرِ». Isim fa'il justru menunjukkan kejadian (hudus)."},{"b":7,"q":"تُصَاغُ الصِّفَةُ الْمُشَبَّهَةُ مِنَ:","o":["الْفِعْلِ اللَّازِمِ","الْفِعْلِ الْمُتَعَدِّي"],"a":0,"e":"Bait 84: «وَصَوْغُهَا مِنْ لَازِمٍ لِحَاضِرِ». Hanya dibentuk dari fi'il lazim, dan untuk keadaan sekarang/tetap."},{"b":7,"q":"تَعْمَلُ الصِّفَةُ الْمُشَبَّهَةُ عَمَلَ:","o":["الْمَصْدَرِ فَقَطْ","اسْمِ الْفَاعِلِ الْمُتَعَدِّي"],"a":1,"e":"Bait 85: «وَعَمَلُ اسْمِ فَاعِلٍ الْمُعَدَّى لَهَا عَلَى الْحَدِّ الَّذِي قَدْ حُدَّا». Ia beramal seperti isim fa'il muta'addi menurut batas yang telah dijelaskan."},{"b":7,"q":"أَيُّ التَّرْكِيبَيْنِ صَحِيحٌ؟","o":["مَرَرْتُ بِرَجُلٍ حَسَنٍ وَجْهُهُ","مَرَرْتُ بِرَجُلٍ حَسَنٍ عَمْرٌو"],"a":0,"e":"Bait 86: «وَكَوْنُهُ ذَا سَبَبِيَّةٍ وَجَبْ». Ma'mul sifat musyabbahah wajib sababi, yaitu terkait dengan maushuf («وَجْهُهُ» milik «رَجُلٍ»), bukan ajnabi seperti «عَمْرٌو»."},{"b":7,"q":"الْمَعْمُولُ السَّبَبِيُّ لِلصِّفَةِ الْمُشَبَّهَةِ لَا يَجُوزُ:","o":["تَقْدِيمُهُ عَلَى الصِّفَةِ","رَفْعُهُ بِهَا"],"a":0,"e":"Bait 86: «وَسَبْقُ مَا تَعْمَلُ فِيهِ مُجْتَنَبْ». Ma'mulnya tidak boleh didahulukan atas sifat."},{"b":7,"q":"لِمَعْمُولِ الصِّفَةِ الْمُشَبَّهَةِ سِتُّ حَالَاتٍ، وَلِكُلٍّ ثَلَاثَةُ أَوْجُهٍ (رَفْعٌ وَنَصْبٌ وَجَرٌّ)، فَجُمْلَةُ الصُّوَرِ:","o":["اثْنَتَا عَشْرَةَ صُورَةً","ثَمَانِيَ عَشْرَةَ صُورَةً"],"a":1,"e":"Bait 87–88: enam keadaan ma'mul (ber-al, mudhaf ke ber-al, mudhaf ke dhamir, mudhaf ke mudhaf dhamir, mujarrad, mudhaf ke mujarrad) × tiga i'rab = 18 bentuk; sebagian terlarang, sebagian jaiz, sebagian hasan."},{"b":7,"q":"أَيُّ التَّرْكِيبَيْنِ مَمْنُوعٌ؟","o":["الْحَسَنُ وَجْهٍ","الْحَسَنُ الْوَجْهِ"],"a":0,"e":"Bait 88–89: sifat ber-al tidak boleh menjarkan ma'mul yang tanpa al dan tanpa idhafah ke yang ber-al («الْحَسَنُ وَجْهٍ» terlarang). «الْحَسَنُ الْوَجْهِ» dibolehkan."},{"b":8,"q":"مَا الصِّيغَتَانِ الْقِيَاسِيَّتَانِ لِلتَّعَجُّبِ؟","o":["«مَا أَفْعَلَهُ!» وَ«أَفْعِلْ بِهِ!»","«مَا فَعَلَهُ!» وَ«أَفْعَلُ بِهِ!»"],"a":0,"e":"Bait 90: «بِأَفْعَلَ انْطِقْ بَعْدَ مَا تَعَجُّبَا أَوْ جِئْ بِأَفْعِلْ قَبْلَ مَجْرُورٍ بِبَا». Contoh: «مَا أَحْسَنَ زَيْدًا!» dan «أَحْسِنْ بِزَيْدٍ!»."},{"b":8,"q":"إِعْرَابُ «زَيْدًا» فِي «مَا أَحْسَنَ زَيْدًا!»:","o":["مَفْعُولٌ بِهِ مَنْصُوبٌ","فَاعِلٌ مَرْفُوعٌ"],"a":0,"e":"Bait 91: «وَتِلْوَ أَفْعَلَ انْصِبَنَّهُ». «أَحْسَنَ» fi'il madhi dan fa'ilnya dhamir mustatir; yang kagum (muta'ajjab minhu) dinashabkan."},{"b":8,"q":"مَاذَا يَجِبُ بَعْدَ صِيغَةِ «أَفْعِلْ» فِي التَّعَجُّبِ؟","o":["نَصْبُ الْمُتَعَجَّبِ مِنْهُ","جَرُّ الْمُتَعَجَّبِ مِنْهُ بِالْبَاءِ"],"a":1,"e":"Bait 90 dan 97: «أَفْعِلْ» harus diikuti muta'ajjab minhu yang dijarkan dengan ba': «أَحْسِنْ بِزَيْدٍ!»."},{"b":8,"q":"هَلْ يَجُوزُ حَذْفُ الْمُتَعَجَّبِ مِنْهُ؟","o":["نَعَمْ، إِذَا ظَهَرَ الْمَعْنَى؛ نَحْوُ «أَسْمِعْ بِهِمْ وَأَبْصِرْ»","لَا، مَمْنُوعٌ مُطْلَقًا"],"a":0,"e":"Bait 92: «وَحَذْفُ مَا مِنْهُ تَعَجَّبْتَ اسْتَبِحْ إِنْ كَانَ عِنْدَ الْحَذْفِ مَعْنَاهُ يَضِحْ». Dalam QS. Maryam ayat 38, «بِهِمْ» setelah «أَبْصِرْ» dibuang."},{"b":8,"q":"فِعْلَا التَّعَجُّبِ (أَفْعَلَ وَأَفْعِلْ):","o":["جَامِدَانِ لَا يَتَصَرَّفَانِ","مُتَصَرِّفَانِ كَسَائِرِ الْأَفْعَالِ"],"a":0,"e":"Bait 93: «مَنْعُ تَصَرُّفٍ بِحُكْمٍ حَتَمَا». Keduanya tidak dibentuk mudhari'/amar dan sebagainya."},{"b":8,"q":"أَيُّ الْأَفْعَالِ الْآتِيَةِ لَا يُصَاغُ مِنْهُ فِعْلُ التَّعَجُّبِ مُبَاشَرَةً؟","o":["«حَسُنَ»","«احْمَرَّ» (لَوْنٌ وَصْفُهُ عَلَى «أَفْعَلَ»)"],"a":1,"e":"Bait 94–95: syaratnya tsulatsi, mutasharrif, qabil fadhl, tam, tidak manfi, dan «وَغَيْرِ ذِي وَصْفٍ يُضَاهِي أَشْهَلَا» yakni tidak berupa warna/cacat yang sifatnya «أَفْعَلُ»."},{"b":8,"q":"كَيْفَ نَتَعَجَّبُ مِنْ «اسْتَخْرَجَ» (فِعْلٌ فَقَدَ شَرْطًا)؟","o":["مَا أَسْتَخْرَجَهُ!","مَا أَشَدَّ اسْتِخْرَاجَهُ!"],"a":1,"e":"Bait 96–97: «وَأَشْدِدْ أَوْ أَشَدَّ… يَخْلُفُ». Gunakan pengganti «أَشَدَّ/أَشْدِدْ» lalu mashdar fi'il tersebut dinashabkan (atau dijarkan dengan ba' setelah «أَفْعِلْ»)."},{"b":8,"q":"«مَا زَيْدًا أَحْسَنَ!» لَا يَصِحُّ لِأَنَّ:","o":["مَعْمُولَ فِعْلِ التَّعَجُّبِ لَا يَتَقَدَّمُ عَلَيْهِ","«مَا» لَا تَدْخُلُ عَلَى الْأَسْمَاءِ"],"a":0,"e":"Bait 99: «وَفِعْلُ هَذَا الْبَابِ لَنْ يُقَدَّمَا مَعْمُولُهُ». Ma'mul tidak boleh didahulukan dan tidak boleh dipisah dengan ajnabi."},{"b":8,"q":"الْفَصْلُ بَيْنَ فِعْلِ التَّعَجُّبِ وَمَعْمُولِهِ بِظَرْفٍ أَوْ جَارٍّ وَمَجْرُورٍ:","o":["مَمْنُوعٌ بِالْإِجْمَاعِ","مُسْتَعْمَلٌ وَفِيهِ خِلَافٌ"],"a":1,"e":"Bait 100: «وَفَصْلُهُ بِظَرْفٍ أَوْ بِحَرْفِ جَرْ مُسْتَعْمَلٌ وَالْخُلْفُ فِي ذَاكَ اسْتَقَرْ». Dipakai dalam bahasa Arab, namun ulama berbeda pendapat tentang kebolehannya."},{"b":9,"q":"إِعْرَابُ «الرَّجُلُ» فِي «نِعْمَ الرَّجُلُ زَيْدٌ»:","o":["فَاعِلٌ مَرْفُوعٌ","مُبْتَدَأٌ"],"a":0,"e":"Bait 101–102: «نِعْمَ وَبِئْسَ رَافِعَانِ اسْمَيْنِ مُقَارِنَيْ أَلْ». Fa'ilnya isim yang ber-al, atau mudhaf kepada yang ber-al."},{"b":9,"q":"«نِعْمَ» وَ«بِئْسَ»:","o":["اسْمَانِ مُعْرَبَانِ","فِعْلَانِ جَامِدَانِ"],"a":1,"e":"Bait 101: «فِعْلَانِ غَيْرُ مُتَصَرِّفَيْنِ». Keduanya fi'il madhi jamid untuk pujian dan celaan."},{"b":9,"q":"إِعْرَابُ «رَجُلًا» فِي «نِعْمَ رَجُلًا زَيْدٌ»:","o":["حَالٌ","تَمْيِيزٌ يُفَسِّرُ الْفَاعِلَ الْمُضْمَرَ"],"a":1,"e":"Bait 103: «وَيَرْفَعَانِ مُضْمَرًا يُفَسِّرُهْ مُمَيِّزٌ». Fa'il berupa dhamir mustatir «هُوَ», dijelaskan oleh tamyiz."},{"b":9,"q":"إِعْرَابُ «مَا» فِي «نِعْمَ مَا يَقُولُ الْفَاضِلُ»:","o":["تَمْيِيزٌ (وَقِيلَ فَاعِلٌ)","حَرْفُ نَفْيٍ"],"a":0,"e":"Bait 105: «وَمَا مُمَيِّزٌ وَقِيلَ فَاعِلُ فِي نَحْوِ نِعْمَ مَا يَقُولُ الْفَاضِلُ»."},{"b":9,"q":"إِعْرَابُ «زَيْدٌ» (الْمَخْصُوصُ بِالْمَدْحِ) فِي «نِعْمَ الرَّجُلُ زَيْدٌ»:","o":["مُبْتَدَأٌ مُؤَخَّرٌ، أَوْ خَبَرٌ لِمُبْتَدَإٍ مَحْذُوفٍ","فَاعِلٌ ثَانٍ"],"a":0,"e":"Bait 106: «وَيُذْكَرُ الْمَخْصُوصُ بَعْدُ مُبْتَدَا أَوْ خَبَرَ اسْمٍ لَيْسَ يَبْدُو أَبَدَا». Jumlah «نِعْمَ الرَّجُلُ» menjadi khabar yang didahulukan."},{"b":9,"q":"فِي «الْعِلْمُ نِعْمَ الْمُقْتَنَى» هَلْ يَجُوزُ حَذْفُ الْمَخْصُوصِ؟","o":["جَائِزٌ لِأَنَّ مَا يُشْعِرُ بِهِ تَقَدَّمَ","لَا، يَجِبُ ذِكْرُهُ دَائِمًا"],"a":0,"e":"Bait 107: «وَإِنْ يُقَدَّمْ مُشْعِرٌ بِهِ كَفَى». Makhshush «الْعِلْمُ» sudah disebut sebelumnya, sehingga boleh dibuang setelah «نِعْمَ»."},{"b":9,"q":"«سَاءَ» فِي بَابِ الذَّمِّ تَعْمَلُ عَمَلَ:","o":["بِئْسَ","نِعْمَ"],"a":0,"e":"Bait 108: «وَاجْعَلْ كَبِئْسَ سَاءَ». Adapun fi'il tsulatsi wazan «فَعُلَ» boleh dijadikan seperti «نِعْمَ»."},{"b":9,"q":"كَيْفَ نَذُمُّ بِـ«حَبَّذَا»؟","o":["حَبَّذَا لَا","لَا حَبَّذَا"],"a":1,"e":"Bait 109: «وَإِنْ تُرِدْ ذَمًّا فَقُلْ لَا حَبَّذَا». «حَبَّذَا» untuk pujian seperti «نِعْمَ»."},{"b":9,"q":"أَيُّ التَّرْكِيبَيْنِ صَحِيحٌ؟","o":["حَبَّذَا هِنْدٌ","حَبَّذِهِ هِنْدٌ"],"a":0,"e":"Bait 110: «لَا تَعْدِلْ بِذَا فَهْوَ يُضَاهِي الْمَثَلَا». «ذَا» tidak berubah walaupun makhshush mu'annats, karena ia menyerupai peribahasa."},{"b":9,"q":"إِذَا جَاءَ بَعْدَ «حَبَّ» اسْمٌ غَيْرُ «ذَا» فَحُكْمُهُ:","o":["يُنْصَبُ فَقَطْ","يُرْفَعُ أَوْ يُجَرُّ بِالْبَاءِ: «حَبَّ زَيْدٌ / حَبَّ بِزَيْدٍ»"],"a":1,"e":"Bait 111: «وَمَا سِوَى ذَا ارْفَعْ بِحُبَّ أَوْ فَجُرْ بِالْبَا»."},{"b":10,"q":"مِنْ أَيِّ فِعْلٍ يُصَاغُ «أَفْعَلُ التَّفْضِيلِ»؟","o":["مِنَ الْفِعْلِ الَّذِي يُصَاغُ مِنْهُ التَّعَجُّبُ","مِنْ أَيِّ فِعْلٍ دُونَ شَرْطٍ"],"a":0,"e":"Bait 112: «صُغْ مِنْ مَصُوغٍ مِنْهُ لِلتَّعَجُّبِ أَفْعَلَ لِلتَّفْضِيلِ». Syaratnya sama dengan syarat fi'il ta'ajjub."},{"b":10,"q":"كَيْفَ نَصُوغُ التَّفْضِيلَ مِنْ «اسْتَخْرَجَ» (فِعْلٌ فَقَدَ شَرْطًا)؟","o":["هُوَ أَسْتَخْرَجُ","هُوَ أَشَدُّ اسْتِخْرَاجًا"],"a":1,"e":"Bait 113: «وَمَا بِهِ إِلَى تَعَجُّبٍ وُصِلْ لِمَانِعٍ بِهِ إِلَى التَّفْضِيلِ صِلْ». Gunakan «أَشَدُّ/أَكْثَرُ» + mashdar yang ditamyizkan."},{"b":10,"q":"«أَفْعَلُ التَّفْضِيلِ» الْمُجَرَّدُ مِنْ «أَلْ» وَالْإِضَافَةِ يُوصَلُ بِـ:","o":["عَنْ","مِنْ"],"a":1,"e":"Bait 114: «وَأَفْعَلَ التَّفْضِيلِ صِلْهُ أَبَدَا تَقْدِيرًا أَوْ لَفْظًا بِمِنْ إِنْ جُرِّدَا». Contoh: «زَيْدٌ أَفْضَلُ مِنْ عَمْرٍو»."},{"b":10,"q":"«اللَّهُ أَكْبَرُ» مَاذَا فِي تَقْدِيرِهَا؟","o":["«أَكْبَرُ» فِعْلٌ مَاضٍ","حُذِفَتْ «مِنْ» وَمَجْرُورُهَا لِلْعِلْمِ بِهِمَا"],"a":1,"e":"Bait 114: «تَقْدِيرًا». «اللَّهُ أَكْبَرُ» = «اللَّهُ أَكْبَرُ مِنْ كُلِّ شَيْءٍ»; «مِنْ» dengan majrurnya dibuang karena sudah dipahami."},{"b":10,"q":"أَيُّ الْجُمْلَتَيْنِ صَحِيحَةٌ؟","o":["هِنْدٌ فُضْلَى امْرَأَةٍ","هِنْدٌ أَفْضَلُ امْرَأَةٍ"],"a":1,"e":"Bait 115: «وَإِنْ لِمَنْكُورٍ يُضَفْ أَوْ جُرِّدَا أَلْزِمْ تَذْكِيرًا وَأَنْ يُوَحَّدَا». Bila mujarrad atau mudhaf ke nakirah, tetap mufrad dan mudzakkar."},{"b":10,"q":"أَيُّ التَّرْكِيبَيْنِ صَحِيحٌ؟","o":["هِنْدٌ الْفُضْلَى","هِنْدٌ الْأَفْضَلُ"],"a":0,"e":"Bait 116: «وَتِلْوَ أَلْ طَبِّقْ». Bila ber-al, harus mencocokkan jenis dan jumlah mausuf: «هِنْدٌ الْفُضْلَى»، «الزَّيْدَانِ الْأَفْضَلَانِ»."},{"b":10,"q":"إِذَا أُضِيفَ «أَفْعَلُ» إِلَى مَعْرِفَةٍ وَنُوِيَ مَعْنَى «مِنْ» فَأَيُّهُمَا يَصِحُّ؟","o":["هِنْدٌ فُضْلَى النِّسَاءِ","هِنْدٌ أَفْضَلُ النِّسَاءِ"],"a":1,"e":"Bait 116–117: «هَذَا إِذَا نَوَيْتَ مَعْنَى مِنْ، وَإِنْ لَمْ تَنْوِ فَهْوَ طِبْقُ مَا بِهِ قُرِنْ». Dengan niat «مِنْ» tetap mufrad mudzakkar; tanpa niat «مِنْ», ia mencocokkan."},{"b":10,"q":"كَيْفَ تَتَقَدَّمُ «مِنْ» إِذَا كَانَ مَجْرُورُهَا اسْمَ اسْتِفْهَامٍ؟","o":["مِمَّنْ أَنْتَ أَفْضَلُ؟","أَنْتَ أَفْضَلُ مِمَّنْ؟"],"a":0,"e":"Bait 118: «وَإِنْ تَكُنْ بِتِلْوِ مِنْ مُسْتَفْهِمَا فَلَهُمَا كُنْ أَبَدًا مُقَدِّمَا». «مِنْ» beserta majrurnya wajib didahulukan."},{"b":10,"q":"رَفْعُ «أَفْعَلِ التَّفْضِيلِ» الِاسْمَ الظَّاهِرَ:","o":["كَثِيرٌ دَائِمًا","قَلِيلٌ، وَيَكْثُرُ إِذَا صَلَحَ الْفِعْلُ مَكَانَهُ"],"a":1,"e":"Bait 119: «وَرَفْعُهُ الظَّاهِرَ نَزْرٌ وَمَتَى عَاقَبَ فِعْلًا فَكَثِيرًا ثَبَتَا». Contoh: «مَا رَأَيْتُ رَجُلًا أَحْسَنَ فِي عَيْنِهِ الْكُحْلُ مِنْهُ فِي عَيْنِ زَيْدٍ»."}],"bab":{"1":"Al-Idhafah (Penyandaran Kata)","2":"Isim yang Diidhafahkan kepada Ya' Mutakallim","3":"I'mal al-Mashdar (Beramalnya Mashdar)","4":"I'mal Isim Fa'il (Beramalnya Isim Fa'il)","5":"Abniyat al-Mashadir (Wazan-wazan Mashdar)","6":"Wazan Isim Fa'il dan Isim Maf'ul","7":"Ash-Shifah al-Musyabbahah bi Isim al-Fa'il","8":"At-Ta'ajjub (Kalimat Kekaguman)","9":"Ni'ma, Bi'sa, dan yang Berlaku Seperti Keduanya","10":"Af'al at-Tafdhil (Bentuk Perbandingan)"}};
+const ITEMS = DATA.items, N = ITEMS.length;
+const BAB = DATA.bab;
+const $ = (id) => document.getElementById(id);
+const setIcon = (btn, cls) => { btn.innerHTML = '<i class="fa-solid ' + cls + '" aria-hidden="true"></i>'; };
+const AR_LETTERS = ['أ', 'ب'];
+const AR_DIG = '٠١٢٣٤٥٦٧٨٩';
+const arNum = (n) => String(n).replace(/\d/g, (d) => AR_DIG[d]);
+
+const S = {
+  limit: 10000,
+  i: 0,
+  ans: new Array(N).fill(null),   // null = belum, 0/1 = pilihan, -1 = waktu habis
+  to: [], mute: false, rate: 0.85, voiceURI: '', autoExp: false, tick: true, audio: null, advT: 0, lastSec: 0,
+  token: 0, timerId: 0, remain: 10000, last: 0, speaking: false
+};
+
+/* ============================ SUARA ============================ */
+const synth = ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) ? window.speechSynthesis : null;
+let voices = [];
+const isAr = (v) => /^ar([-_]|$)/i.test(v.lang) || /arab|عرب/i.test(v.name);
+const isId = (v) => /^id([-_]|$)/i.test(v.lang);
+
+function refreshVoices() {
+  if (!synth) return;
+  voices = synth.getVoices();
+  const sel = $('voiceSel'), keep = sel.value || S.voiceURI;
+  sel.innerHTML = '<option value="">Otomatis (suara Arab)</option>';
+  voices.filter(isAr).concat(voices.filter((v) => !isAr(v))).forEach((v) => {
+    const o = document.createElement('option');
+    o.value = v.voiceURI; o.textContent = v.name + ' — ' + v.lang;
+    sel.appendChild(o);
+  });
+  sel.value = keep;
+  const n = voices.filter(isAr).length;
+  const note = $('voiceNote');
+  if (n) { note.className = 'note ok'; note.textContent = 'Suara Arab ditemukan (' + n + '). Soal akan dibacakan otomatis setelah kamu menekan Mulai.'; }
+  else { note.className = 'note'; note.textContent = 'Suara Arab belum terdeteksi di perangkat ini. Pasang suara Arab di pengaturan teks-ke-suara (text-to-speech) perangkat; jika tidak, soal tetap berjalan tanpa suara.'; }
+}
+if (synth) { refreshVoices(); synth.addEventListener('voiceschanged', refreshVoices); }
+else { const n = $('voiceNote'); n.textContent = 'Browser ini tidak mendukung suara (Speech Synthesis). Ujian tetap bisa dikerjakan tanpa suara.'; }
+
+function pickVoice(lang) {
+  if (lang === 'ar') {
+    if (S.voiceURI) { const v = voices.find((x) => x.voiceURI === S.voiceURI); if (v) return v; }
+    return voices.find(isAr) || null;
+  }
+  return voices.find(isId) || null;
+}
+function stopSpeech() {
+  S.token++; S.speaking = false;
+  if (synth) { try { synth.cancel(); } catch (e) {} }
+}
+/* Bacakan beberapa potongan teks berurutan; done() dipanggil sekali saat selesai / gagal.
+   report(hasil) opsional: 'ok' | 'senyap' | 'galat:<kode>' */
+function say(parts, lang, done, report) {
+  const busy = !!(synth && (synth.speaking || synth.pending));
+  stopSpeech();
+  const my = S.token;
+  let finished = false, started = false, err = '';
+  const finish = () => {
+    if (finished || my !== S.token) return;
+    finished = true; S.speaking = false; clearTimeout(guard); clearTimeout(boot);
+    if (report) report(started ? 'ok' : (err ? 'galat:' + err : 'senyap'));
+    done && done();
+  };
+  const guard = setTimeout(finish, 6000 + parts.join(' ').length * 130);   // pengaman bila onend tidak terpanggil
+  const boot = setTimeout(() => { if (!started && !synth.speaking) finish(); }, 2500);
+  if (!synth || S.mute) { clearTimeout(guard); clearTimeout(boot); setTimeout(finish, 0); return; }
+  S.speaking = true;
+  const go = (k) => {
+    if (my !== S.token) return;
+    if (k >= parts.length) { finish(); return; }
+    const u = new SpeechSynthesisUtterance(parts[k]);
+    u.lang = lang === 'ar' ? 'ar-SA' : 'id-ID';
+    const v = pickVoice(lang); if (v) { u.voice = v; u.lang = v.lang; }
+    u.rate = lang === 'ar' ? S.rate : 1;
+    u.onstart = () => { started = true; };
+    u.onend = () => go(k + 1);
+    u.onerror = (e) => {
+      if (my !== S.token) return;
+      err = (e && e.error) || 'error';
+      if (err === 'not-allowed') toast('Suara diblokir browser — ketuk tombol bacakan ulang (ikon panah)');
+      go(k + 1);
+    };
+    synth.speak(u);
+  };
+  // Chrome kadang membuang ucapan yang dipanggil tepat setelah cancel(): beri jeda hanya bila tadi sedang bicara
+  if (busy) setTimeout(() => go(0), 80); else go(0);
+}
+const clean = (t) => t.replace(/[«»"]/g, '').replace(/\(([٠-٩0-9]+)\)/g, ' $1 ');
+const ONES = ['', 'وَاحِدٍ', 'اثْنَيْنِ', 'ثَلَاثَةٍ', 'أَرْبَعَةٍ', 'خَمْسَةٍ', 'سِتَّةٍ', 'سَبْعَةٍ', 'ثَمَانِيَةٍ', 'تِسْعَةٍ', 'عَشَرَةٍ',
+  'أَحَدَ عَشَرَ', 'اثْنَيْ عَشَرَ', 'ثَلَاثَةَ عَشَرَ', 'أَرْبَعَةَ عَشَرَ', 'خَمْسَةَ عَشَرَ', 'سِتَّةَ عَشَرَ', 'سَبْعَةَ عَشَرَ', 'ثَمَانِيَةَ عَشَرَ', 'تِسْعَةَ عَشَرَ'];
+const TENS = ['', '', 'عِشْرِينَ', 'ثَلَاثِينَ', 'أَرْبَعِينَ', 'خَمْسِينَ', 'سِتِّينَ', 'سَبْعِينَ', 'ثَمَانِينَ', 'تِسْعِينَ'];
+function arNumber(n) {
+  if (n < 20) return ONES[n];
+  const t = Math.floor(n / 10), u = n % 10;
+  return u ? ONES[u].replace(/ٍ$/, '') + ' وَ' + TENS[t] : TENS[t];
+}
+const numPhrase = (i) => 'السُّؤَالُ رَقْمُ ' + arNumber(i + 1);
+
+function speakQuestion(i, done) {
+  const it = ITEMS[i];
+  say([numPhrase(i), clean(it.q), 'الْخِيَارُ الْأَوَّلُ: ' + clean(it.o[0]), 'الْخِيَارُ الثَّانِي: ' + clean(it.o[1])], 'ar', done);
+}
+
+/* ============================ TIMER ============================ */
+function stopTimer() { clearInterval(S.timerId); S.timerId = 0; }
+function beep(freq, dur) {
+  if (!S.audio || !S.tick || S.mute) return;
+  try {
+    const a = S.audio, o = a.createOscillator(), g = a.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, a.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.12, a.currentTime + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + dur);
+    o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + dur + 0.02);
+  } catch (e) {}
+}
+function setRing(ms, text) {
+  const p = Math.max(0, Math.min(100, ms / S.limit * 100));
+  $('ring').style.setProperty('--p', p);
+  $('ring').classList.toggle('low', ms <= 3000);
+  $('sec').textContent = Math.ceil(ms / 1000);
+  if (text) $('tstate').textContent = text;
+}
+function startTimer(i) {
+  stopTimer();
+  S.remain = S.limit; S.last = performance.now(); S.lastSec = Math.round(S.limit / 1000);
+  setRing(S.remain, 'Waktu menjawab berjalan…');
+  S.timerId = setInterval(() => {
+    if (S.i !== i || S.ans[i] !== null) { stopTimer(); return; }
+    const now = performance.now();
+    if (!document.hidden) S.remain -= now - S.last;
+    S.last = now;
+    setRing(S.remain);
+    const sec = Math.max(0, Math.ceil(S.remain / 1000));
+    if (sec !== S.lastSec) { S.lastSec = sec; if (sec > 0) beep(sec <= 3 ? 988 : 660, sec <= 3 ? 0.16 : 0.07); }
+    if (S.remain <= 0) { stopTimer(); onTimeout(i); }
+  }, 100);
+}
+function onTimeout(i) {
+  if (S.ans[i] !== null) return;
+  stopSpeech(); clearTimeout(S.advT);
+  const it = ITEMS[i];
+  S.ans[i] = 1 - it.a;       // dijawab otomatis dengan pilihan yang salah
+  S.to[i] = true;            // ditandai: waktu habis (dihitung salah)
+  beep(300, 0.35);
+  if (S.i === i) render(i);
+  updateGrid();
+  $('sec').textContent = '0';
+  $('tstate').textContent = 'Waktu habis — dijawab otomatis (salah). Jawaban benar dibacakan…';
+  const letter = AR_LETTERS[it.a];
+  const lanjut = (wait) => {
+    S.advT = setTimeout(() => { if (S.i !== i) return; if (i < N - 1) go(i + 1); else showResult(); }, wait);
+  };
+  say(['الْجَوَابُ الصَّحِيحُ: ' + clean(it.o[it.a])], 'ar', () => {
+    const heard = S.heard;                 // bila tanpa suara, beri waktu membaca jawaban di layar
+    if (S.autoExp) { $('tstate').textContent = 'Penjelasan dibacakan…'; say([it.e], 'id', () => lanjut(S.heard2 ? 900 : (heard ? 900 : 4000)), (h) => { S.heard2 = h === 'ok'; }); }
+    else lanjut(heard ? 900 : 2600);
+  }, (h) => { S.heard = h === 'ok'; });
+}
+
+/* ============================ TAMPILAN ============================ */
+let toastT = 0;
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), 1600); }
+
+function statusOf(i) { const a = S.ans[i]; if (a === null) return 'na'; if (S.to[i]) return 'to'; return a === ITEMS[i].a ? 'ok' : 'bad'; }
+
+function render(i) {
+  const it = ITEMS[i], a = S.ans[i];
+  $('cur').textContent = i + 1;
+  $('babChip').textContent = 'Bab ' + it.b;
+  $('babName').textContent = 'Bab ' + it.b + ' · ' + BAB[it.b];
+  $('prog').style.width = ((i + 1) / N * 100) + '%';
+  $('qtext').textContent = it.q;
+  const box = $('opts'); box.innerHTML = '';
+  it.o.forEach((t, k) => {
+    const b = document.createElement('button');
+    b.className = 'opt'; b.type = 'button';
+    b.innerHTML = '<span class="lt"></span><span class="tx"></span>';
+    b.querySelector('.lt').textContent = AR_LETTERS[k];
+    b.querySelector('.tx').textContent = t;
+    b.addEventListener('click', () => answer(i, k));
+    if (a !== null) {
+      b.disabled = true;
+      if (k === it.a) b.classList.add('is-ok');
+      else if (k === a) b.classList.add('is-bad');
+      else b.classList.add('is-dim');
+    }
+    box.appendChild(b);
+  });
+  const exp = $('exp');
+  if (a === null) { exp.hidden = true; }
+  else {
+    exp.hidden = false;
+    const st = statusOf(i);
+    exp.className = 'exp ' + (st === 'ok' ? 'ok' : st === 'bad' ? 'bad' : 'warn');
+    $('expH').innerHTML = st === 'ok' ? '<i class="fa-solid fa-circle-check"></i> Jawaban benar'
+      : st === 'bad' ? '<i class="fa-solid fa-circle-xmark"></i> Jawaban salah'
+      : '<i class="fa-solid fa-hourglass-end"></i> Waktu habis — dijawab otomatis, dihitung salah';
+    $('expA').innerHTML = 'Jawaban yang benar: <b class="ar"></b>';
+    $('expA').querySelector('b').textContent = AR_LETTERS[it.a] + ' — ' + it.o[it.a];
+    $('expP').textContent = it.e;
+  }
+  $('btnPrev').disabled = i === 0;
+  $('btnNext').disabled = i === N - 1;
+  $('btnNext').classList.toggle('btn--main', true);
+  updateGrid();
+}
+
+function go(i) {
+  stopTimer(); stopSpeech(); clearTimeout(S.advT);
+  S.i = Math.max(0, Math.min(N - 1, i));
+  render(S.i);
+  window.scrollTo({ top: 0 });
+  if (S.ans[S.i] === null) {
+    setRing(S.limit, 'Soal sedang dibacakan…');
+    const my = S.i;
+    speakQuestion(my, () => { if (S.i === my && S.ans[my] === null) startTimer(my); });
+  } else {
+    setRing(0, S.to[S.i] ? 'Waktu habis pada soal ini (dihitung salah)' : 'Sudah dijawab');
+    $('sec').textContent = '–';
+  }
+}
+
+function answer(i, k) {
+  if (S.ans[i] !== null) return;
+  stopTimer(); stopSpeech();
+  S.ans[i] = k;
+  render(i);
+  setRing(S.remain > 0 ? S.remain : 0, 'Dijawab — baca penjelasannya');
+  if (S.autoExp) speakExp(i);
+}
+function speakExp(i) { say([ITEMS[i].e], 'id', null); }
+
+function updateGrid() {
+  const g = $('grid');
+  if (!g.children.length) {
+    for (let i = 0; i < N; i++) {
+      const b = document.createElement('button');
+      b.className = 'cell'; b.type = 'button'; b.textContent = i + 1;
+      b.addEventListener('click', () => { $('dlgGrid').close(); if ($('result').hidden === false) showQuiz(); go(i); });
+      g.appendChild(b);
+    }
+  }
+  for (let i = 0; i < N; i++) {
+    const st = statusOf(i);
+    g.children[i].className = 'cell' + (st === 'na' ? '' : ' ' + st) + (i === S.i ? ' cur' : '');
+  }
+}
+
+function showQuiz() { $('start').hidden = true; $('result').hidden = true; $('quiz').hidden = false; }
+function showResult() {
+  stopTimer(); stopSpeech();
+  const c = { ok: 0, bad: 0, to: 0, na: 0 };
+  for (let i = 0; i < N; i++) c[statusOf(i)]++;
+  $('quiz').hidden = true; $('start').hidden = true; $('result').hidden = false;
+  $('score').textContent = Math.round(c.ok / N * 100);
+  $('sOk').textContent = c.ok; $('sBad').textContent = c.bad + c.to; $('sTo').textContent = c.na;
+  $('resNote').textContent = 'Waktu habis (dijawab otomatis, dihitung salah): ' + c.to + ' soal';
+  const L = $('rlist'); L.innerHTML = '';
+  const label = { ok: 'Benar', bad: 'Salah', to: 'Waktu habis (salah)', na: 'Belum' };
+  for (let i = 0; i < N; i++) {
+    const st = statusOf(i);
+    const r = document.createElement('button'); r.type = 'button'; r.className = 'rrow';
+    r.innerHTML = '<span class="n"></span><span class="t"></span><span class="s ' + st + '"></span>';
+    r.querySelector('.n').textContent = i + 1;
+    r.querySelector('.t').textContent = ITEMS[i].q;
+    r.querySelector('.s').textContent = label[st];
+    r.addEventListener('click', () => { showQuiz(); go(i); });
+    L.appendChild(r);
+  }
+  window.scrollTo({ top: 0 });
+}
+
+/* ============================ EVENT ============================ */
+$('nSoal').textContent = N; $('tot').textContent = N;
+function setLimit(sec) {
+  sec = Math.round(Number(sec));
+  if (!isFinite(sec) || sec < 1) sec = 1;
+  if (sec > 300) sec = 300;
+  S.limit = sec * 1000;
+  $('infoLim').textContent = sec + ' detik';
+  $('limNum').value = sec; $('limQuick').value = sec;
+  const known = [...$('limSel').options].some((o) => o.value === String(sec));
+  $('limSel').value = known ? String(sec) : 'custom';
+  $('limNum').hidden = known;
+  saveSet();
+  return sec;
+}
+$('limSel').addEventListener('change', (e) => {
+  if (e.target.value === 'custom') { $('limNum').hidden = false; $('limNum').focus(); $('limNum').select(); }
+  else setLimit(e.target.value);
+});
+$('limNum').addEventListener('input', (e) => { if (e.target.value !== '') { const sec = Math.max(1, Math.min(300, Math.round(Number(e.target.value)) || 1)); S.limit = sec * 1000; $('infoLim').textContent = sec + ' detik'; $('limQuick').value = sec; } });
+$('limNum').addEventListener('change', (e) => setLimit(e.target.value));
+$('limQuick').addEventListener('change', (e) => setLimit(e.target.value));
+$('limQuick').addEventListener('keydown', (e) => e.stopPropagation());
+$('limNum').addEventListener('keydown', (e) => e.stopPropagation());
+$('rateSel').addEventListener('change', (e) => { S.rate = parseFloat(e.target.value); saveSet(); });
+$('voiceSel').addEventListener('change', (e) => { S.voiceURI = e.target.value; saveSet(); });
+function setAutoExp(v, notify) {
+  S.autoExp = !!v;
+  $('autoExp').checked = S.autoExp;
+  $('btnExpT').setAttribute('aria-pressed', String(S.autoExp));
+  $('btnExpT').title = 'Bacakan penjelasan otomatis: ' + (S.autoExp ? 'aktif' : 'mati');
+  if (notify) toast('Penjelasan dibacakan otomatis: ' + (S.autoExp ? 'aktif' : 'mati'));
+  saveSet();
+}
+$('autoExp').addEventListener('change', (e) => setAutoExp(e.target.checked));
+$('btnExpT').addEventListener('click', () => setAutoExp(!S.autoExp, true));
+$('tickOn').addEventListener('change', (e) => { S.tick = e.target.checked; saveSet(); });
+
+$('btnTest').addEventListener('click', () => {
+  S.rate = parseFloat($('rateSel').value); S.voiceURI = $('voiceSel').value; S.mute = false;
+  const r = $('testRes'); r.style.color = 'var(--muted)'; r.textContent = 'Memutar…';
+  const v = pickVoice('ar');
+  say(['مَرْحَبًا بِكُمْ فِي اخْتِبَارِ شَرْحِ ابْنِ عَقِيلٍ'], 'ar', null, (h) => {
+    if (h === 'ok') { r.style.color = 'var(--ok)'; r.textContent = 'Terbaca' + (v ? ' (' + v.name + ')' : ' (suara bawaan)'); }
+    else if (h === 'senyap') { r.style.color = 'var(--warn)'; r.textContent = 'Tidak ada suara keluar — pilih suara lain atau pasang suara Arab di perangkat'; }
+    else { r.style.color = 'var(--bad)'; r.textContent = 'Gagal: ' + h.slice(6) + (h.indexOf('language') > -1 ? ' (suara Arab belum terpasang)' : ''); }
+  });
+});
+$('btnStart').addEventListener('click', () => {
+  S.rate = parseFloat($('rateSel').value); S.voiceURI = $('voiceSel').value; S.tick = $('tickOn').checked; setAutoExp($('autoExp').checked);
+  setLimit($('limSel').value === 'custom' ? $('limNum').value : $('limSel').value);
+  try { const AC = window.AudioContext || window.webkitAudioContext; if (AC && !S.audio) S.audio = new AC(); if (S.audio && S.audio.state === 'suspended') S.audio.resume(); } catch (e) {}
+  if (synth) { try { synth.cancel(); const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch (e) {} }  // buka izin suara lewat klik
+  showQuiz(); go(0);
+});
+$('btnPrev').addEventListener('click', () => go(S.i - 1));
+$('btnNext').addEventListener('click', () => go(S.i + 1));
+$('btnFinish').addEventListener('click', () => {
+  const left = S.ans.filter((a) => a === null).length;
+  if (!left || confirm('Masih ada ' + left + ' soal yang belum dijawab. Tetap selesai?')) showResult();
+});
+$('btnRead').addEventListener('click', () => {
+  if (S.ans[S.i] !== null) { speakQuestion(S.i, null); return; }
+  stopTimer(); setRing(S.limit, 'Soal sedang dibacakan…');
+  const my = S.i;
+  speakQuestion(my, () => { if (S.i === my && S.ans[my] === null) startTimer(my); });
+});
+$('btnMute').addEventListener('click', () => {
+  S.mute = !S.mute;
+  $('btnMute').setAttribute('aria-pressed', String(!S.mute));
+  setIcon($('btnMute'), S.mute ? 'fa-volume-xmark' : 'fa-volume-high');
+  if (S.mute) stopSpeech();
+  saveSet();
+});
+$('btnGrid').addEventListener('click', () => { updateGrid(); $('dlgGrid').showModal(); });
+$('gridX').addEventListener('click', () => $('dlgGrid').close());
+$('dlgGrid').addEventListener('click', (e) => { const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close(); });
+$('btnRedo').addEventListener('click', () => { S.ans.fill(null); S.to = []; clearTimeout(S.advT); $('grid').innerHTML = ''; showQuiz(); go(0); });
+$('btnBack').addEventListener('click', () => { showQuiz(); go(S.i); });
+
+/* layar penuh */
+const fsEl = document.documentElement;
+const fsOK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+if (!fsOK) $('btnFull').hidden = true;
+$('btnFull').addEventListener('click', () => {
+  const on = document.fullscreenElement || document.webkitFullscreenElement;
+  if (on) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  else (fsEl.requestFullscreen || fsEl.webkitRequestFullscreen).call(fsEl);
+});
+const fsChange = () => setIcon($('btnFull'), (document.fullscreenElement || document.webkitFullscreenElement) ? 'fa-compress' : 'fa-expand');
+document.addEventListener('fullscreenchange', fsChange);
+document.addEventListener('webkitfullscreenchange', fsChange);
+
+/* papan ketik: 1/2 atau A/B memilih, panah pindah soal, spasi = bacakan lagi */
+document.addEventListener('keydown', (e) => {
+  if ($('quiz').hidden || $('dlgGrid').open) return;
+  if (e.key === '1' || e.key.toLowerCase() === 'a') answer(S.i, 0);
+  else if (e.key === '2' || e.key.toLowerCase() === 'b') answer(S.i, 1);
+  else if (e.key === 'ArrowRight') go(S.i + 1);
+  else if (e.key === 'ArrowLeft') go(S.i - 1);
+  else if (e.key === ' ') { e.preventDefault(); $('btnRead').click(); }
+});
+/* ---- pengaturan tersimpan di browser ---- */
+const KEY = 'syarhibnuaqil.pengaturan';
+function saveSet() {
+  try { localStorage.setItem(KEY, JSON.stringify({ rate: S.rate, limit: Math.round(S.limit / 1000), autoExp: S.autoExp, tick: S.tick, mute: S.mute, voiceURI: S.voiceURI })); } catch (e) {}
+}
+function loadSet() {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (!o) return;
+  if (o.rate && [...$('rateSel').options].some((x) => x.value === String(o.rate))) { $('rateSel').value = String(o.rate); S.rate = o.rate; }
+  if (o.limit) setLimit(o.limit);
+  S.tick = o.tick !== false; $('tickOn').checked = S.tick;
+  setAutoExp(!!o.autoExp);
+  if (o.mute) { S.mute = true; $('btnMute').setAttribute('aria-pressed', 'false'); setIcon($('btnMute'), 'fa-volume-xmark'); }
+  if (o.voiceURI) { S.voiceURI = o.voiceURI; $('voiceSel').value = o.voiceURI; }
+}
+loadSet();
+document.addEventListener('visibilitychange', () => { S.last = performance.now(); });
+window.addEventListener('beforeunload', stopSpeech);
+</script>
+</body>
+</html>
