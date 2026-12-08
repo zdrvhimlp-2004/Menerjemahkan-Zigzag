@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latihan Tarikh al-Adab al-'Arabi 5 — Bab 1–8 (Maudhu'at)</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  :root {
+    --bg: #071225; --bg2: #0d2347; --card: #10223f; --card2: #17325c; --border: #25416d;
+    --text: #eaf3ff; --muted: #8fb0d9; --accent: #7cc4ff; --accent2: #4da3f5; --on-accent: #06182f;
+    --ok: #34d399; --ok-bg: rgba(52, 211, 153, .16); --bad: #fb7185; --bad-bg: rgba(251, 113, 133, .16);
+    --warn: #fbbf24; --warn-bg: rgba(251, 191, 36, .14);
+  }
+  html, body { height: 100%; }
+  body { background: radial-gradient(900px 500px at 50% -150px, var(--bg2), transparent 70%), var(--bg); color: var(--text); font-family: 'Poppins', system-ui, -apple-system, sans-serif; line-height: 1.55; -webkit-tap-highlight-color: transparent; }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  [hidden] { display: none !important; }
+  .ar { font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif; direction: rtl; }
+
+  .app { max-width: 860px; margin: 0 auto; min-height: 100%; display: flex; flex-direction: column; padding: 0.9rem 1rem 1.2rem; }
+
+  /* ---------- tombol umum ---------- */
+  .btn { border: 1px solid var(--border); background: var(--card); border-radius: 12px; padding: 0.65rem 1rem; font-weight: 500; font-size: 0.92rem; transition: background .15s, border-color .15s, transform .1s; }
+  .btn:hover:not(:disabled) { background: var(--card2); border-color: var(--accent); }
+  .btn:active:not(:disabled) { transform: scale(.97); }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .btn--main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .btn--main:hover:not(:disabled) { background: #a2d6ff; }
+  .icon { width: 2.5rem; height: 2.5rem; display: inline-grid; place-items: center; border-radius: 12px; border: 1px solid var(--border); background: var(--card); font-size: 1.1rem; }
+  .icon:hover { background: var(--card2); border-color: var(--accent); }
+  .icon[aria-pressed="false"] { opacity: .55; }
+
+  /* ---------- layar mulai ---------- */
+  .start { margin: auto; width: 100%; max-width: 560px; text-align: center; padding: 1.5rem 0; }
+  .start .logo { width: 84px; height: 84px; margin: 0 auto 1rem; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(145deg, var(--accent), var(--accent2)); color: var(--on-accent); font-size: 2.7rem; font-weight: 700; box-shadow: 0 8px 30px rgba(77, 163, 245, .35); }
+  .start h1 { font-size: clamp(1.9rem, 1.2rem + 3vw, 2.6rem); line-height: 1.8; }
+  .start .sub { color: var(--muted); font-size: 0.95rem; margin-bottom: 1.2rem; }
+  .info { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; margin: 1.2rem 0; text-align: left; }
+  .info div { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 0.7rem 0.9rem; font-size: 0.85rem; color: var(--muted); }
+  .info b { display: block; color: var(--text); font-size: 1.15rem; font-weight: 600; }
+  .set { text-align: left; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 0.9rem 1rem; margin-bottom: 1.2rem; display: grid; gap: 0.7rem; }
+  .set label { display: grid; gap: 0.25rem; font-size: 0.8rem; color: var(--muted); }
+  .set select { height: 2.5rem; border-radius: 10px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font: inherit; padding: 0 0.7rem; }
+  .set .chk { display: flex; align-items: center; gap: 0.6rem; font-size: 0.88rem; color: var(--text); }
+  .set .chk input { width: 1.1rem; height: 1.1rem; accent-color: var(--accent); }
+  .note { font-size: 0.8rem; color: var(--warn); background: var(--warn-bg); border-radius: 10px; padding: 0.55rem 0.8rem; text-align: left; margin-bottom: 1rem; }
+  .note.ok { color: var(--ok); background: var(--ok-bg); }
+  .start .btn--main { padding: 0.95rem; font-size: 1.05rem; border-radius: 14px; display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem; }
+
+  /* ---------- layar ujian ---------- */
+  .top { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.7rem; }
+  .top .spacer { flex: 1; }
+  .count { font-weight: 600; font-size: 0.95rem; }
+  .count small { color: var(--muted); font-weight: 400; }
+  .chip { display: inline-block; padding: 0.15rem 0.7rem; border-radius: 999px; background: rgba(124, 196, 255, .14); color: var(--accent); font-size: 0.74rem; font-weight: 500; }
+  .bar { height: 6px; background: var(--card); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .25s; }
+
+  .timer { display: flex; align-items: center; gap: 0.8rem; margin: 0.9rem 0 0.5rem; }
+  .ring { --p: 100; width: 3.4rem; height: 3.4rem; border-radius: 50%; display: grid; place-items: center; font-weight: 600; font-size: 1.15rem; background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--card) 0); position: relative; flex: none; }
+  .ring::before { content: ''; position: absolute; inset: 5px; border-radius: 50%; background: var(--bg); }
+  .ring span { position: relative; }
+  .ring.low { background: conic-gradient(var(--bad) calc(var(--p) * 1%), var(--card) 0); color: var(--bad); }
+  .tstate { font-size: 0.85rem; color: var(--muted); flex: 1; }
+  .lim { display: flex; align-items: center; gap: 0.35rem; font-size: 0.8rem; color: var(--muted); }
+  .lim input { width: 4.2rem; height: 2.2rem; border-radius: 10px; border: 1px solid var(--border); background: var(--card); color: var(--text); font: inherit; text-align: center; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: clamp(1rem, 3.5vw, 1.8rem); }
+  .qno { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-bottom: 0.4rem; }
+  .qtext { font-size: clamp(1.7rem, 1.2rem + 2.4vw, 2.5rem); line-height: 2.2; text-align: right; font-weight: 700; padding: 0.3rem 0 0.9rem; }
+  .opts { display: grid; gap: 0.7rem; }
+  .opt { display: flex; align-items: center; gap: 0.9rem; flex-direction: row-reverse; text-align: right; width: 100%; padding: 0.9rem 1.1rem; min-height: 4.4rem; border: 1.5px solid var(--border); border-radius: 16px; background: var(--card2); transition: border-color .15s, background .15s, transform .1s; }
+  .opt:hover:not(:disabled) { border-color: var(--accent); }
+  .opt:active:not(:disabled) { transform: scale(.99); }
+  .opt .lt { flex: none; width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center; background: var(--bg); color: var(--accent); font-size: 1.5rem; font-weight: 700; font-family: 'Amiri', serif; }
+  .opt .tx { flex: 1; font-family: 'Amiri', serif; font-weight: 700; font-size: clamp(1.4rem, 1.1rem + 1.6vw, 1.95rem); line-height: 2.1; direction: rtl; }
+  .opt:disabled { cursor: default; }
+  .opt.is-ok { border-color: var(--ok); background: var(--ok-bg); }
+  .opt.is-ok .lt { background: var(--ok); color: #05261a; }
+  .opt.is-bad { border-color: var(--bad); background: var(--bad-bg); }
+  .opt.is-bad .lt { background: var(--bad); color: #2a0610; }
+  .opt.is-dim { opacity: .55; }
+
+  .exp { margin-top: 1rem; border-radius: 16px; padding: 0.9rem 1.05rem; border: 1px solid var(--border); background: var(--bg); }
+  .exp.ok { border-color: var(--ok); }
+  .exp.bad { border-color: var(--bad); }
+  .exp.warn { border-color: var(--warn); }
+  .exp h3 { font-size: 0.95rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; }
+  .exp.ok h3 { color: var(--ok); } .exp.bad h3 { color: var(--bad); } .exp.warn h3 { color: var(--warn); }
+  .exp p { font-size: 0.95rem; color: var(--text); }
+  .exp .row { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.6rem; }
+  .exp .ans { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.4rem; }
+  .exp .ans b { color: var(--ok); font-family: 'Amiri', serif; font-size: 1.2rem; font-weight: 700; margin-left: 0.3rem; direction: rtl; unicode-bidi: isolate; }
+
+  #quiz { padding-bottom: 5.6rem; }
+  .nav, .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; padding: 0.9rem 1rem calc(0.9rem + env(safe-area-inset-bottom)); background: linear-gradient(to bottom, rgba(7, 18, 37, 0), var(--bg) 38%); }
+  .nav { display: flex; gap: 0.6rem; justify-content: center; }
+  .nav .btn { flex: 1; max-width: 300px; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.8rem 0.8rem; box-shadow: 0 6px 18px rgba(0, 0, 0, .35); }
+  .nav .mid { flex: 0 0 auto; }
+  .dock { display: flex; justify-content: center; }
+  .dock .btn { width: 100%; max-width: 560px; box-shadow: 0 8px 24px rgba(0, 0, 0, .4); }
+  .start { padding-bottom: 6rem; }
+  .toast { position: fixed; left: 50%; bottom: 5.8rem; transform: translateX(-50%) translateY(20px); background: var(--card2); border: 1px solid var(--warn); color: var(--warn); padding: 0.6rem 1.1rem; border-radius: 999px; font-size: 0.88rem; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; z-index: 60; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* ---------- daftar soal (dialog) ---------- */
+  dialog { border: none; border-radius: 20px; padding: 0; background: var(--card); color: var(--text); width: min(560px, 94vw); max-height: 86vh; overflow: auto; box-shadow: 0 24px 70px rgba(0, 0, 0, .55); }
+  dialog::backdrop { background: rgba(3, 9, 20, .72); }
+  .dh { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.2rem; border-bottom: 1px solid var(--border); font-weight: 600; position: sticky; top: 0; background: var(--card); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 0.45rem; padding: 1rem 1.2rem; }
+  .cell { height: 2.7rem; border-radius: 10px; border: 1.5px solid var(--border); background: var(--card2); font-weight: 600; font-size: 0.9rem; }
+  .cell.ok { background: var(--ok-bg); border-color: var(--ok); color: var(--ok); }
+  .cell.bad { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+  .cell.to { background: var(--warn-bg); border-color: var(--warn); color: var(--warn); }
+  .cell.cur { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; padding: 0 1.2rem 1rem; font-size: 0.75rem; color: var(--muted); }
+  .legend i { display: inline-block; width: .75rem; height: .75rem; border-radius: 4px; margin-right: .35rem; vertical-align: -1px; }
+
+  /* ---------- hasil ---------- */
+  .res { max-width: 640px; margin: auto; width: 100%; text-align: center; padding: 1rem 0; }
+  .score { font-size: clamp(3.4rem, 2rem + 8vw, 5.5rem); font-weight: 600; color: var(--accent); line-height: 1.1; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; margin: 1.2rem 0; }
+  .stats div { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 0.8rem; font-size: 0.8rem; color: var(--muted); }
+  .stats b { display: block; font-size: 1.6rem; color: var(--text); }
+  .stats .ok b { color: var(--ok); } .stats .bad b { color: var(--bad); } .stats .to b { color: var(--warn); }
+  .rlist { text-align: left; display: grid; gap: 0.4rem; margin: 1rem 0; }
+  .rrow { display: grid; grid-template-columns: 2.6rem 1fr auto; gap: 0.7rem; align-items: center; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0.5rem 0.8rem; width: 100%; text-align: left; }
+  .rrow:hover { border-color: var(--accent); }
+  .rrow .n { font-weight: 600; color: var(--muted); }
+  .rrow .t { font-family: 'Amiri', serif; direction: rtl; text-align: right; font-size: 1.15rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rrow .s { font-size: 0.75rem; font-weight: 600; }
+  .rrow .s.ok { color: var(--ok); } .rrow .s.bad { color: var(--bad); } .rrow .s.to { color: var(--warn); } .rrow .s.na { color: var(--muted); }
+  .res .acts { display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
+
+  @media (max-width: 520px) {
+    .app { padding: 0.7rem 0.7rem 1rem; }
+    .info { grid-template-columns: 1fr 1fr; }
+    .nav .btn { padding: 0.75rem 0.4rem; font-size: 0.85rem; }
+    .nav .btn span { white-space: nowrap; }
+  }
+  :fullscreen body, body:fullscreen { background: var(--bg); }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- MULAI -->
+  <section class="start" id="start">
+    <div class="logo ar">ع</div>
+    <h1 class="ar">اخْتِبَارُ تَارِيخِ الْأَدَبِ الْعَرَبِيِّ (٥)</h1>
+    <p class="sub">Sastra Era Pertengahan &middot; Latihan pilihan ganda &middot; Seluruh maudhu'at (Bab 1–8) &middot; Semester 5</p>
+    <div class="info">
+      <div><b id="nSoal">100</b>soal</div>
+      <div><b>2</b>pilihan jawaban</div>
+      <div><b id="infoLim">10 detik</b>waktu menjawab</div>
+      <div><b>Suara</b>dibacakan otomatis</div>
+    </div>
+    <div class="set">
+      <label>Suara pembaca (suara Arab dari browser)
+        <select id="voiceSel"><option value="">Otomatis (suara Arab)</option></select>
+      </label>
+      <label>Waktu menjawab per soal (detik)
+        <span style="display:flex;gap:.5rem">
+          <select id="limSel" style="flex:1">
+            <option value="3">3 detik</option><option value="5">5 detik</option><option value="7">7 detik</option>
+            <option value="10" selected>10 detik</option><option value="15">15 detik</option><option value="20">20 detik</option>
+            <option value="30">30 detik</option><option value="60">60 detik</option><option value="custom">Atur sendiri…</option>
+          </select>
+          <input type="number" id="limNum" min="1" max="300" step="1" value="10" inputmode="numeric" aria-label="Detik" style="width:6rem;height:2.5rem;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text);font:inherit;padding:0 .7rem" hidden>
+        </span>
+      </label>
+      <label>Kecepatan baca
+        <select id="rateSel"><option value="0.7">Pelan</option><option value="0.85" selected>Sedang</option><option value="1">Normal</option><option value="1.3">Cepat</option><option value="1.7">Cepat sekali</option></select>
+      </label>
+      <label class="chk"><input type="checkbox" id="autoExp"> Bacakan penjelasan otomatis (setelah menjawab atau waktu habis)</label>
+      <label class="chk"><input type="checkbox" id="tickOn" checked> Bunyi detik saat hitung mundur berganti angka</label>
+      <div><button class="btn" id="btnTest" type="button"><i class="fa-solid fa-volume-high" aria-hidden="true"></i> Tes suara Arab</button> <span id="testRes" style="font-size:.82rem;color:var(--muted);margin-left:.5rem"></span></div>
+    </div>
+    <div class="note" id="voiceNote">Memeriksa suara Arab di browser…</div>
+    <div class="dock"><button class="btn btn--main" id="btnStart"><i class="fa-solid fa-play" aria-hidden="true"></i> Mulai Ujian</button></div>
+  </section>
+
+  <!-- UJIAN -->
+  <section id="quiz" hidden style="display:flex;flex-direction:column;flex:1;">
+    <div class="top">
+      <button class="icon" id="btnGrid" title="Daftar soal" aria-label="Daftar soal"><i class="fa-solid fa-table-cells" aria-hidden="true"></i></button>
+      <div class="count"><span id="cur">1</span><small> / <span id="tot">100</span></small></div>
+      <span class="chip" id="babChip">Bab 1</span>
+      <div class="spacer"></div>
+      <button class="icon" id="btnExpT" title="Bacakan penjelasan otomatis: aktif / mati" aria-label="Bacakan penjelasan otomatis" aria-pressed="false"><i class="fa-solid fa-book-open" aria-hidden="true"></i></button>
+      <button class="icon" id="btnMute" title="Suara aktif / mati" aria-label="Suara" aria-pressed="true"><i class="fa-solid fa-volume-high" aria-hidden="true"></i></button>
+      <button class="icon" id="btnFull" title="Layar penuh" aria-label="Layar penuh"><i class="fa-solid fa-expand" aria-hidden="true"></i></button>
+    </div>
+    <div class="bar"><i id="prog"></i></div>
+
+    <div class="timer">
+      <div class="ring" id="ring"><span id="sec">10</span></div>
+      <div class="tstate" id="tstate">Menyiapkan…</div>
+      <label class="lim" title="Waktu menjawab per soal; berlaku mulai hitungan berikutnya"><input type="number" id="limQuick" min="1" max="300" step="1" value="10" inputmode="numeric" aria-label="Detik per soal"> dtk</label>
+    </div>
+
+    <div class="card">
+      <div class="qno">
+        <span class="chip" id="babName"></span>
+        <button class="icon" id="btnRead" title="Bacakan lagi" aria-label="Bacakan lagi"><i class="fa-solid fa-rotate-right" aria-hidden="true"></i></button>
+      </div>
+      <div class="qtext ar" id="qtext"></div>
+      <div class="opts" id="opts"></div>
+      <div class="exp" id="exp" hidden>
+        <h3 id="expH"></h3>
+        <div class="ans" id="expA"></div>
+        <p id="expP"></p>
+      </div>
+    </div>
+
+    <div class="nav">
+      <button class="btn" id="btnPrev"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> <span>Sebelumnya</span></button>
+      <button class="btn mid" id="btnFinish"><i class="fa-solid fa-flag-checkered" aria-hidden="true"></i> <span>Selesai</span></button>
+      <button class="btn btn--main" id="btnNext"><span>Berikutnya</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+    </div>
+  </section>
+
+  <!-- HASIL -->
+  <section class="res" id="result" hidden>
+    <h1 class="ar" style="font-size:2rem;line-height:1.8">نَتِيجَةُ الِاخْتِبَارِ</h1>
+    <div class="score" id="score">0</div>
+    <div style="color:var(--muted)">dari 100</div>
+    <div class="stats">
+      <div class="ok"><b id="sOk">0</b>benar</div>
+      <div class="bad"><b id="sBad">0</b>salah</div>
+      <div class="to"><b id="sTo">0</b>belum dijawab</div>
+    </div>
+    <p id="resNote" style="color:var(--muted);font-size:.85rem;margin-bottom:1rem"></p>
+    <div class="acts">
+      <button class="btn btn--main" id="btnRedo"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> Ulangi dari awal</button>
+      <button class="btn" id="btnBack"><i class="fa-solid fa-arrow-left" aria-hidden="true"></i> Kembali ke soal</button>
+    </div>
+    <div class="rlist" id="rlist"></div>
+  </section>
+</div>
+
+<dialog id="dlgGrid">
+  <div class="dh"><span>Daftar soal</span><button class="icon" id="gridX" aria-label="Tutup"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>
+  <div class="grid" id="grid"></div>
+  <div class="legend">
+    <span><i style="background:var(--ok-bg);border:1px solid var(--ok)"></i>benar</span>
+    <span><i style="background:var(--bad-bg);border:1px solid var(--bad)"></i>salah</span>
+    <span><i style="background:var(--warn-bg);border:1px solid var(--warn)"></i>waktu habis (dihitung salah)</span>
+    <span><i style="background:var(--card2);border:1px solid var(--border)"></i>belum</span>
+  </div>
+</dialog>
+<div class="toast" id="toast"></div>
+
+<script>
+const DATA = {"items":[{"b":1,"q":"يُقْصَدُ بِأَدَبِ الدُّوَلِ الْمُتَتَابِعَةِ (الْعَصْرِ الْوَسِيطِ) الْأَدَبُ الَّذِي نَشَأَ مَا بَيْنَ سَنَةِ:","o":["٥٦٧ هـ وَ١٢١٣ هـ","٦٥٦ هـ وَ٩٢٣ هـ"],"a":0,"e":"Dimulai 567 H (berdirinya Dinasti Ayyubiyah oleh Shalahuddin) hingga 1213 H (Napoleon menduduki Mesir), lalu dimulai sastra modern."},{"b":1,"q":"أَسَّسَ الدَّوْلَةَ الْأَيُّوبِيَّةَ سَنَةَ ٥٦٧ هـ:","o":["نُورُ الدِّينِ زِنْكِي","صَلَاحُ الدِّينِ الْأَيُّوبِيُّ ذُو الْأُصُولِ الْكُرْدِيَّةِ"],"a":1,"e":"Nuruddin Zanki wafat tahun 569 H, dan setelah itu Shalahuddin menguasai Syam."},{"b":1,"q":"قَامَتِ الدَّوْلَةُ الْأَيُّوبِيَّةُ عَلَى أَنْقَاضِ:","o":["الْعَبَّاسِيِّينَ بِبَغْدَادَ","الْفَاطِمِيِّينَ بِمِصْرَ وَالزِّنْكِيِّينَ بِالشَّامِ"],"a":1,"e":"Berakhir tahun 648 H."},{"b":1,"q":"سُمِّيَ الْمَمَالِيكُ «الْبَحْرِيَّةَ» لِأَنَّ:","o":["الْمَلِكَ الصَّالِحَ أَيُّوبَ بَنَى لَهُمْ قَلْعَةً فِي جَزِيرَةِ الرَّوْضَةِ عَلَى النِّيلِ","أَصْلَهُمْ مِنْ سَوَاحِلِ الْبَحْرِ الْمُتَوَسِّطِ"],"a":0,"e":"Dinamai Mamalik Bahriyyah karena tinggal di benteng di pulau Raudhah di sungai Nil."},{"b":1,"q":"أَوَّلُ امْرَأَةٍ تَوَلَّتْ عَرْشَ بَلَدٍ إِسْلَامِيٍّ فِي هَذَا الْعَصْرِ هِيَ:","o":["زَوْجَةُ قُطُزَ؛ حَكَمَتْ سَنَةً كَامِلَةً","شَجَرَةُ الدُّرِّ؛ حَكَمَتْ نَحْوَ ثَمَانِينَ يَوْمًا ثُمَّ تَزَوَّجَتْ عِزَّ الدِّينِ أَيْبَكَ"],"a":1,"e":"Syajarat ad-Durr adalah istri Ash-Shalih Ayyub, sultan Mamluk pertama (648 H)."},{"b":1,"q":"قَالَ الْخَلِيفَةُ الْعَبَّاسِيُّ الْمُسْتَعْصِمُ لِلْمَمَالِيكِ: «إِنْ كَانَتِ الرِّجَالُ قَدْ عُدِمَتْ عِنْدَكُمْ...» وَذَلِكَ لِأَنَّ:","o":["الْخَلِيفَةَ كَانَ يَرْغَبُ فِي إِرْسَالِ الْجُنُودِ","امْرَأَةً (شَجَرَةَ الدُّرِّ) تَوَلَّتِ الْحُكْمَ"],"a":1,"e":"Pernyataan itu sindiran atas naiknya perempuan ke tampuk kekuasaan."},{"b":1,"q":"كَانَتْ سَنَةُ ٦٩٩ هـ هِيَ السَّنَةَ الْأُولَى لِقِيَامِ:","o":["الدَّوْلَةِ الْعُثْمَانِيَّةِ عَلَى أَنْقَاضِ الدَّوْلَةِ السَّلْجُوقِيَّةِ","الدَّوْلَةِ الْمَمْلُوكِيَّةِ"],"a":0,"e":"Utsmaniyah awalnya imarah kecil, lalu meluas hingga merebut Konstantinopel."},{"b":1,"q":"فَتَحَ الْقُسْطَنْطِينِيَّةَ السُّلْطَانُ:","o":["مُحَمَّدٌ الثَّانِي الْمُلَقَّبُ بِالْفَاتِحِ سَنَةَ ٨٥٧ هـ","عُثْمَانُ الْأَوَّلُ"],"a":0,"e":"Utsman I adalah sultan pertama; Muhammad Rasyad yang terakhir."},{"b":1,"q":"نُعِتَتِ الدَّوْلَةُ الْعُثْمَانِيَّةُ فِي أَوَاخِرِ عَهْدِهَا بِـ:","o":["«الْخَلِيفَةِ الْعَادِلِ»","«الرَّجُلِ الْمَرِيضِ» وَانْفَرَطَ عِقْدُهَا سَنَةَ ١٣٥١ هـ إِثْرَ الْحَرْبِ الْعَالَمِيَّةِ الْأُولَى"],"a":1,"e":"Sultan terakhir adalah Muhammad Rasyad."},{"b":1,"q":"عَمَلُ صَلَاحِ الدِّينِ فِي الْمَدَارِسِ كَانَ لِـ:","o":["إِزَالَةِ الْفِكْرِ الشِّيعِيِّ وَنَشْرِ الْمَذْهَبِ السُّنِّيِّ","تَقْلِيلِ الْعُلُومِ الْعَقْلِيَّةِ"],"a":0,"e":"Contohnya Madrasah Shalahiyyah, Qamhiyyah, dan Suyufiyyah; kurikulumnya mencakup sastra, nahwu, ilmu kalam, astronomi, dan hitung."},{"b":1,"q":"مَوْقِفُ الْعُثْمَانِيِّينَ مِنَ الْمَدَارِسِ فِي الْبِلَادِ الْعَرَبِيَّةِ:","o":["لَمْ يُوَلُوهَا اهْتِمَامًا بِعَكْسِ تُرْكِيَا الَّتِي نَهَضَتْ عِلْمِيًّا","اهْتَمُّوا بِهَا أَكْثَرَ مِنَ الْمَمَالِيكِ"],"a":0,"e":"Banyak madrasah Ayyubi-Mamluk terlantar, dirawat sebagian kalangan khusus."},{"b":1,"q":"دَخَلَتْ أَوَّلُ مَطْبَعَةٍ بِالْحُرُوفِ الْعَرَبِيَّةِ إِلَى:","o":["الْقَاهِرَةِ سَنَةَ ١٢١٣ هـ","حَلَبَ نَحْوَ سَنَةِ ١١١٨ هـ"],"a":1,"e":"Mesir mengenal percetakan tahun 1213 H lewat Napoleon, lalu berdirilah percetakan Bulaq."},{"b":2,"q":"اسْتَمَرَّتِ الْحُرُوبُ الصَّلِيبِيَّةُ نَحْوَ:","o":["قَرْنَيْنِ (٤٩٠ - ٦٩٠ هـ)","قَرْنٍ وَاحِدٍ"],"a":0,"e":"Perang Salib terjadi di Syam dan Mesir selama dua abad."},{"b":2,"q":"أَغْرَاضُ الشِّعْرِ فِي الْحُرُوبِ الصَّلِيبِيَّةِ:","o":["الدَّعْوَةُ إِلَى الْجِهَادِ وَوَصْفُ الْمَعَارِكِ وَالْمَدِيحُ وَالرِّثَاءُ","الْهِجَاءُ وَالْخَمْرِيَّاتُ فَقَطْ"],"a":0,"e":"Dakwah jihad adalah inti syair pada masa ini."},{"b":2,"q":"يَمْتَازُ الْمَدِيحُ وَالرِّثَاءُ فِي زَمَنِ الْحُرُوبِ الصَّلِيبِيَّةِ بِأَنَّهُ:","o":["صَادِقٌ يَنْبُعُ مِنْ إِعْجَابٍ بِالْبُطُولَةِ لَا مِنْ طَلَبِ الْمَالِ غَالِبًا","تَكَسُّبٌ فَقَطْ"],"a":0,"e":"Dicontohkan syair untuk Imaduddin, Nuruddin, dan Shalahuddin."},{"b":2,"q":"الرِّثَاءُ فِي هَذِهِ الْفَتْرَةِ شَمِلَ:","o":["رِثَاءَ الْأَشْخَاصِ وَالْمُدُنِ الَّتِي سَقَطَتْ كَبَيْتِ الْمَقْدِسِ","رِثَاءَ الْأَشْخَاصِ فَقَطْ"],"a":0,"e":"Jatuhnya Baitul Maqdis membangkitkan syair penuh duka dan ajakan menuntut balas, dan Allah menyelesaikannya di tangan Shalahuddin."},{"b":2,"q":"قُسِّمَ سُكَّانُ مِصْرَ فِي الْعَصْرِ الْمَمْلُوكِيِّ إِلَى:","o":["ثَمَانِي طَبَقَاتٍ أَوَّلُهَا الْمَمَالِيكُ وَثَانِيهَا الْمُعَمَّمُونَ","ثَلَاثِ طَبَقَاتٍ فَقَطْ"],"a":0,"e":"Delapan lapisan: mamalik, mu'ammamun, pedagang, pengrajin, ahlu dzimmah, petani, badui, dan minoritas asing."},{"b":2,"q":"الْمُعَمَّمُونَ هُمْ:","o":["أَرْبَابُ السُّيُوفِ","أَرْبَابُ الْوَظَائِفِ الدِّيوَانِيَّةِ وَالْعُلَمَاءُ وَالْأُدَبَاءُ (أَرْبَابُ الْأَقْلَامِ)"],"a":1,"e":"Mereka dihormati sultan dan menikmati gaji besar, tetapi kadang dihina oleh kelompok Mamluk tertentu."},{"b":2,"q":"التُّجَّارُ فِي عَهْدِ الْمَمَالِيكِ:","o":["فُقَرَاءُ مُهْمَلُونَ","أَثْرِيَاءُ مُقَرَّبُونَ مِنَ السَّلَاطِينِ لَكِنَّهُمْ مَطْمَعٌ لِلرُّسُومِ وَالْمُصَادَرَةِ"],"a":1,"e":"Mesir saat itu pusat dagang antara timur dan barat."},{"b":2,"q":"الْفَلَّاحُونَ فِي الْعَصْرِ الْمَمْلُوكِيِّ:","o":["الطَّبَقَةُ الْحَاكِمَةُ","السَّوَادُ الْأَعْظَمُ وَنَصِيبُهُمُ الِاحْتِقَارُ وَالْإِهْمَالُ"],"a":1,"e":"Kelompok petani adalah mayoritas masyarakat tetapi paling diabaikan."},{"b":2,"q":"الْعُنْصُرُ الْبَارِزُ فِي الْمُجْتَمَعِ الْأَيُّوبِيِّ:","o":["الْعُنْصُرُ الْعَرَبِيُّ الْبَدَوِيُّ","الْعُنْصُرُ التُّرْكِيُّ مَعَ كَثْرَةِ الْعُلَمَاءِ الْفُرْسِ كَالْحَافِظِ السَّلَفِيِّ"],"a":1,"e":"Unsur Arab berperan lebih kecil dalam sastra dan ilmu saat itu."},{"b":2,"q":"قَسَّمَ الْمُجْتَمَعُ الْعُثْمَانِيُّ إِلَى:","o":["ثَمَانِي طَبَقَاتٍ كَالْمَمَالِيكِ","طَبَقَةٍ حَاكِمَةٍ تُرْكِيَّةٍ وَرِجَالِ دِينٍ وَعَامَّةِ النَّاسِ"],"a":1,"e":"Pada masa Utsmani tasawuf menyebar luas dan ilmu nujum laku."},{"b":2,"q":"أَسَّسَ نِظَامُ الْمُلْكِ:","o":["الْمَدْرَسَةَ النِّظَامِيَّةَ بِبَغْدَادَ، أَوَّلَ جَامِعَةٍ إِسْلَامِيَّةٍ كُبْرَى","الْمَدْرَسَةَ الظَّاهِرِيَّةَ"],"a":0,"e":"Madrasah Nizhamiyyah mencetak banyak ulama pada abad 6 dan 7 H."},{"b":2,"q":"أَثَّرَتْ فِي الْأَدَبِ فِي هَذَا الْعَصْرِ أَخْلَاقُ:","o":["الزُّهْدِ فِي الدُّنْيَا فَقَطْ","الْمَلَقِ وَالرِّيَاءِ وَالْوُصُولِيَّةِ وَانْتِشَارِ الْوَقِيعَةِ"],"a":1,"e":"Dampak kondisi sosial dan politik tampak dalam syair dan prosa masa itu."},{"b":3,"q":"مِنْ عَوَامِلِ ضَعْفِ الشِّعْرِ فِي الْعَصْرِ الْوَسِيطِ:","o":["اهْتِمَامُ السَّلَاطِينِ بِالشُّعَرَاءِ الْفُصَحَاءِ","كَوْنُ السُّلْطَةِ السِّيَاسِيَّةِ أَعْجَمِيَّةً لَمْ تَدْعَمِ الشِّعْرَ الْفَصِيحَ"],"a":1,"e":"Sultan non-Arab bahkan mendorong syair berbahasa 'ammiyyah."},{"b":3,"q":"بَعْضُ الشُّعَرَاءِ تَرَكُوا الشِّعْرَ وَامْتَهَنُوا حِرَفًا بَسِيطَةً فَنُسِبُوا إِلَيْهَا مِثْلَ:","o":["الْكَاتِبِ وَالْقَاضِي","الدَّهَّانِ وَالْجَزَّارِ"],"a":1,"e":"Karena penguasa tidak memperhatikan penyair."},{"b":3,"q":"دُخُولُ جِنْسِيَّاتٍ غَيْرِ عَرَبِيَّةٍ فِي الْمُجْتَمَعِ أَدَّى إِلَى:","o":["قُوَّةِ الْفُصْحَى","تَفَشِّي الْعَامِّيَّةِ وَانْحِسَارِ مُتَكَلِّمِي الْفُصْحَى"],"a":1,"e":"Ini penyebab melemahnya bahasa syair dan prosa."},{"b":3,"q":"تَسِيرُ الْقَصِيدَةُ التَّقْلِيدِيَّةُ فِي هَذَا الْعَصْرِ بِبَدْءٍ بِـ:","o":["الْمَوْضُوعِ مُبَاشَرَةً","مُقَدِّمَةٍ طَلَلِيَّةٍ فَوَصْفِ الرِّحْلَةِ فَحُسْنِ التَّخَلُّصِ فَالْمَوْضُوعِ فَالْخَاتِمَةِ"],"a":1,"e":"Contoh: Al-Baha' Al-'Amili yang memulai dengan muqaddimah tholaliyyah."},{"b":3,"q":"عَارَضَ الْبُوصِيرِيُّ قَصِيدَةَ:","o":["كَعْبِ بْنِ زُهَيْرٍ فِي مَدْحِ الرَّسُولِ ﷺ","امْرِئِ الْقَيْسِ فِي وَصْفِ اللَّيْلِ"],"a":0,"e":"Mu'aradhah ialah menandingi qasidah penyair terkemuka dengan wazan dan qafiyah yang sama."},{"b":3,"q":"التَّشْطِيرُ هُوَ:","o":["أَنْ يَأْتِيَ الشَّاعِرُ بِشَطْرٍ مِنْ إِبْدَاعِهِ وَالشَّطْرُ الْآخَرُ لِقَصِيدَةٍ قَدِيمَةٍ","قَصِيدَةٌ بِلَا قَافِيَةٍ"],"a":0,"e":"Contohnya tasythir terhadap qasidah Ka'ab bin Zuhair «Banat Su'ad»."},{"b":3,"q":"وَزْنُ السِّلْسِلَةِ مِنَ الْأَوْزَانِ الَّتِي:","o":["مِنْ بُحُورِ الْخَلِيلِ","خَرَجَتْ عَنِ الْعَرُوضِ الْخَلِيلِيَّةِ (تَنْ مُسْتَفْعِلُنْ ×٣)"],"a":1,"e":"Termasuk bentuk syair populer yang muncul pada masa ini."},{"b":3,"q":"أُخِذَ الدُّوبَيْتُ مِنَ الثَّقَافَةِ الْفَارِسِيَّةِ، وَانْتَقَلَتِ الْمُوَشَّحَاتُ وَالْأَزْجَالُ إِلَى مِصْرَ وَالشَّامِ عَنْ طَرِيقِ:","o":["الْفُرْسِ","الْأَنْدَلُسِيِّينَ"],"a":1,"e":"Ini penyebab banyaknya jenis syair."},{"b":3,"q":"شَبَّهَ النَّقْدُ الْقَصِيدَةَ الْمُثْقَلَةَ بِالْبَدِيعِ بِـ:","o":["الْعَرُوسِ الَّتِي نَقَصَتْ زِينَتُهَا","الْعَرُوسِ الَّتِي أُثْقِلَتْ بِالزِّينَةِ وَالْحُلِيِّ"],"a":1,"e":"Pada masa Mamluk berlebihan dalam badi' mencapai puncaknya; Ibnu Abil Ishba', Ibnu Abil Hadid, dan As-Subki mengkritiknya."},{"b":3,"q":"الْمَدِيحُ فِي هَذَا الْعَصْرِ:","o":["غَرَضٌ مَفْقُودٌ","أَضْخَمُ الْمَوْضُوعَاتِ نَظْمًا، وَمِنْهُ مَدْحُ ابْنِ سَنَاءِ الْمُلْكِ لِصَلَاحِ الدِّينِ"],"a":1,"e":"Makna pujian tidak berubah dari syair klasik."},{"b":3,"q":"مِنْ صُوَرِ الرِّثَاءِ: رِثَاءُ الْعِمَادِ الْأَصْبَهَانِيِّ لِـ:","o":["الْقُدْسِ","صَلَاحِ الدِّينِ، وَرِثَاءُ ابْنِ نُبَاتَةَ لِابْنِهِ الصَّغِيرِ"],"a":1,"e":"Rithaa' al-mudun misalnya syair tentang Al-Quds dan Masjid Al-Aqsha."},{"b":3,"q":"الْبَهَاءُ زُهَيْرٌ تَغَزَّلَ بِالْمَرْأَةِ وَانْتَقَدَ:","o":["الْغَزَلَ بِالْمَرْأَةِ","الْغَزَلَ بِالْمُذَكَّرِ وَالْأَصْحَابَ الَّذِينَ سَلَكُوهُ"],"a":1,"e":"Contoh gazal mudzakkar adalah Ibnu Munir Ath-Tharabulusi (mengagumi pemuda bernama Tatar)."},{"b":3,"q":"مِنَ الرَّكَاكَةِ اللُّغَوِيَّةِ فِي الشِّعْرِ قَوْلُ:","o":["مُصْطَفَى اللُّقَيْمِيِّ «دَعُونِي مِنْ رَوْضِ الْغَرَامِ وَظِلِّهِ»","الْبُحْتُرِيِّ"],"a":0,"e":"Contoh kelemahan pada tingkat bahasa: kedangkalan susunan dan kesalahan nahwu."},{"b":3,"q":"اسْتِخْدَامُ شُعَرَاءِ الْعَصْرِ لِأَلْفَاظٍ دَارِجَةٍ وَأَعْجَمِيَّةٍ يَظْهَرُ فِي شِعْرِ:","o":["ابْنِ الْفَارِضِ","الْجَزَّارِ (ظَبْيٌ مِنَ التُّرْكِ... التَّرَاكِيشُ)"],"a":1,"e":"Kamus syair masa itu bercampur kata sehari-hari dan asing."},{"b":4,"q":"تَمَيَّزَ شُعَرَاءُ هَذَا الْعَصْرِ وَتَفَوَّقُوا فِي مَوْضُوعَيْنِ:","o":["الْهِجَاءِ وَالْغَزَلِ","الشِّعْرِ الْحَرْبِيِّ وَالشِّعْرِ الدِّينِيِّ"],"a":1,"e":"Dua tema ini berkembang pesat pada masa itu."},{"b":4,"q":"ذُرْوَةُ الشِّعْرِ الْحَرْبِيِّ كَانَتْ بَعْدَ:","o":["مَعْرَكَةِ عَيْنِ جَالُوتَ","مَعْرَكَةِ حِطِّينَ وَاسْتِرْجَاعِ الْقُدْسِ"],"a":1,"e":"Contoh: Ibnu Sana' al-Mulk «Lastu adri bi-ayyi fathin tuhanna»."},{"b":4,"q":"شَبَّهَ أَحَدُ الشُّعَرَاءِ الْقُدْسَ فِي حَثِّهِ لِصَلَاحِ الدِّينِ بِـ:","o":["أَسَدٍ","غَادَةٍ بِكْرٍ حَسْنَاءَ"],"a":1,"e":"Pada bait «Iyh Shalahaddin khudzha ghadatan bikran»."},{"b":4,"q":"مِنْ عَوَامِلِ شُيُوعِ الشِّعْرِ الدِّينِيِّ:","o":["ضَعْفُ الدِّينِ","الصَّحْوَةُ الدِّينِيَّةُ بَعْدَ الْحَمَلَاتِ الصَّلِيبِيَّةِ وَالْمَدِّ التَّتَرِيِّ وَالْكَوَارِثِ وَالْأَوْبِئَةِ"],"a":1,"e":"Sebagian orang menganggap musibah itu hukuman Ilahi, maka kembali ke ajaran agama."},{"b":4,"q":"النِّبْرَاسُ الَّذِي اسْتَنَارَ بِهِ شُعَرَاءُ الْمَدَائِحِ النَّبَوِيَّةِ:","o":["قَصِيدَةُ «بَانَتْ سُعَادُ» لِكَعْبِ بْنِ زُهَيْرٍ","قَصِيدَةُ «قِفَا نَبْكِ» لِامْرِئِ الْقَيْسِ"],"a":0,"e":"Qasidah Banat Su'ad (Al-Burdah milik Ka'ab) menjadi teladan syair madah nabawi."},{"b":4,"q":"سَبَبُ كَثْرَةِ الْمَدَائِحِ النَّبَوِيَّةِ:","o":["مَنْعُ الْمَدِيحِ","كَثْرَةُ الِاحْتِفَالَاتِ الدِّينِيَّةِ كَالْمَوْلِدِ النَّبَوِيِّ مَعَ طَلَبِ الشَّفَاعَةِ"],"a":1,"e":"Al-Bushiri menyebutkan «Lailatu al-maulid»."},{"b":4,"q":"الْغُلُوُّ فِي الْمَدَائِحِ النَّبَوِيَّةِ يَرْجِعُ إِلَى:","o":["قِلَّةِ الشُّعَرَاءِ","شُيُوعِ التَّصَوُّفِ وَسَيْطَرَتِهِ عَلَى مُعْتَقَدَاتِ الشُّعَرَاءِ (كَابْنِ السَّاعَاتِيِّ)"],"a":1,"e":"Misalnya bait «Wa lawlahu lam tak syamsun wa la qamar»."},{"b":4,"q":"اتِّجَاهَاتُ الْمَدَائِحِ النَّبَوِيَّةِ:","o":["اتِّجَاهٌ وَاحِدٌ","الشَّوْقُ إِلَى الدِّيَارِ الْمُقَدَّسَةِ وَإِظْهَارُ الْبَرَاعَةِ الْبَلَاغِيَّةِ وَطَلَبُ الشَّفَاعَةِ"],"a":1,"e":"Tidak seperti syair dakwah pada masa awal Islam."},{"b":4,"q":"اللَّبِنَةُ الْأُولَى الَّتِي ارْتَكَزَ عَلَيْهَا الشِّعْرُ الصُّوفِيُّ:","o":["الشِّعْرُ الْجَاهِلِيُّ","شِعْرُ الزُّهْدِ فِي الْعَصْرِ الْإِسْلَامِيِّ"],"a":1,"e":"Tasawuf Islam awal bertumpu pada zuhud, kemudian terpengaruh budaya Persia, Kristen, Buddha, dan Cina."},{"b":4,"q":"الْمِحْوَرُ الرَّئِيسُ لِلشِّعْرِ الصُّوفِيِّ:","o":["الْحُبُّ الْإِلَهِيُّ وَالشَّوْقُ إِلَى لِقَائِهِ","الْفَخْرُ بِالْقَبِيلَةِ"],"a":0,"e":"Lugat dan lambang cinta begitu mirip dengan gazal manusiawi sehingga sulit dibedakan."},{"b":4,"q":"مِنْ أَعْلَامِ الصُّوفِيَّةِ فِي هَذَا الْعَصْرِ:","o":["الْمُتَنَبِّي وَأَبُو تَمَّامٍ","السُّهْرَوَرْدِيُّ وَابْنُ عَرَبِيٍّ وَابْنُ سَبْعِينَ وَابْنُ الْفَارِضِ"],"a":1,"e":"Karya: Awarif al-Ma'arif, Fushush al-Hikam, dan lain-lain."},{"b":4,"q":"عَلَى الْمُسْتَوَى الْإِيقَاعِيِّ مَالَ الشُّعَرَاءُ إِلَى:","o":["اسْتِحْدَاثِ إِيقَاعَاتٍ جَدِيدَةٍ وَتَنْوِيعِ الْقَافِيَةِ دَاخِلَ النَّصِّ","الِالْتِزَامِ بِقَافِيَةٍ وَاحِدَةٍ"],"a":0,"e":"Terpengaruh bentuk-bentuk populer baru."},{"b":4,"q":"الْمُسْتَوَى التَّصْوِيرِيُّ فِي شِعْرِ الْعَصْرِ:","o":["يَتَأَرْجَحُ بَيْنَ التَّقْلِيدِ وَالرَّكَاكَةِ الْفَنِّيَّةِ","كُلُّهُ ابْتِكَارٌ"],"a":0,"e":"Contoh: Ibnu 'Arabi meniru gambaran malam milik Imru'ul Qais."},{"b":4,"q":"قَصِيدَةُ ابْنِ عُنَيْنٍ الَّتِي جَعَلَ فِي كُلِّ كَلِمَةٍ فِيهَا حَرْفَ سِينٍ مِثَالٌ عَلَى:","o":["الْمُعَارَضَةِ","الْمُبَالَغَةِ فِي الْبَدِيعِ وَالْجِنَاسِ عَلَى حِسَابِ الْمَعْنَى"],"a":1,"e":"Berlebihan dalam badi' merugikan makna dan khayal."},{"b":4,"q":"الْأَنْوَاعُ الشِّعْرِيَّةُ الشَّعْبِيَّةُ فِي هَذَا الْعَصْرِ:","o":["الدُّوبَيْتُ وَالْمُوَشَّحَاتُ وَالْأَزْجَالُ وَالْكَانَ وَكَانَ وَالْقُومَا","الْقَصِيدَةُ الطَّلَلِيَّةُ فَقَطْ"],"a":0,"e":"Marak karena pertemuan budaya dan menyebarnya 'ammiyyah."},{"b":4,"q":"بِمَاذَا اتَّسَمَتِ الْمَدَائِحُ النَّبَوِيَّةُ عِنْدَ الْبُوصِيرِيِّ؟","o":["الْبَرَاعَةُ الْفَنِّيَّةُ وَرَوْعَةُ الصُّوَرِ مِثْلَ «كَالزَّهْرِ فِي تَرَفٍ وَالْبَدْرِ فِي شَرَفٍ»","الرَّكَاكَةُ"],"a":0,"e":"Al-Bushiri dianggap pelopor dalam seni ini."},{"b":5,"q":"تَوَلَّى ابْنُ النَّبِيهِ (ت ٦١٩ هـ) دِيوَانَ الْإِنْشَاءِ عِنْدَ:","o":["الْأَمِيرِ الْأَيُّوبِيِّ الْأَشْرَفِ مُوسَى ابْنِ الْعَادِلِ","قُطُزَ"],"a":0,"e":"Syairnya halus, indah, dan penuh gambaran."},{"b":5,"q":"عُرِفَ عُمَرُ بْنُ أَبِي الْحَسَنِ بِابْنِ الْفَارِضِ لِأَنَّ:","o":["أَبَاهُ كَانَ فَارِضًا يُثْبِتُ الْفُرُوضَ عَلَى النِّسَاءِ وَالرِّجَالِ","أَبَاهُ كَانَ فَارِسًا"],"a":0,"e":"Lahir di Mesir tahun 576 H, wafat 623 H."},{"b":5,"q":"لُقِّبَ ابْنُ الْفَارِضِ بِـ:","o":["أَمِيرِ الشُّعَرَاءِ","سُلْطَانِ الْعَاشِقِينَ"],"a":1,"e":"Syairnya didominasi cinta ilahi dan gazal sufi."},{"b":5,"q":"احْتَوَى شِعْرُ ابْنِ الْفَارِضِ عَلَى نَظَرِيَّاتٍ صُوفِيَّةٍ كَـ:","o":["الزُّهْدِ الشَّرْعِيِّ فَقَطْ","الْحُلُولِ وَالِاتِّحَادِ وَوَحْدَةِ الْوُجُودِ"],"a":1,"e":"Dalam materi dikatakan bahwa syairnya sarat dengan syathahat."},{"b":5,"q":"الْبُوصِيرِيُّ هُوَ:","o":["مُحَمَّدُ بْنُ سَعِيدٍ الدَّلَاصِيُّ (٦٠٨ - ٦٥٩ هـ) مِنْ بُوصِيرَ بِبَنِي سُوَيْفٍ","أَحْمَدُ بْنُ مُنِيرٍ الطَّرَابُلُسِيُّ"],"a":0,"e":"Berguru pada Asy-Syadzili dan Abul 'Abbas Al-Mursi di Iskandariyah."},{"b":5,"q":"الْهَمْزِيَّةُ لِلْبُوصِيرِيِّ تُعْرَفُ أَيْضًا بِـ:","o":["الْمُنْفَرِجَةِ","أُمِّ الْقُرَى"],"a":1,"e":"Mengisahkan perjalanan hidup Rasulullah ﷺ."},{"b":5,"q":"قَصِيدَتُهُ الشَّهِيرَةُ «الْكَوَاكِبُ الدُّرِّيَّةُ» تُعْرَفُ بِاسْمِ:","o":["الْهَمْزِيَّةِ","الْبُرْدَةِ وَتَقَعُ فِي نَحْوِ ١٦٠ بَيْتًا"],"a":1,"e":"Dibuka dengan «Amin tadzakkuri jiranin bidzi salami»."},{"b":5,"q":"الْأَمِيرُ مِنْجَكُ (١٠٠٧ - ١٠٨٠ هـ) مِنْ شُعَرَاءِ:","o":["دِمَشْقَ فِي الْعَصْرِ الْعُثْمَانِيِّ بَدَّدَ ثَرْوَتَهُ فَطَرَقَ أَبْوَابَ الْبَلَاطِ الْعُثْمَانِيِّ","الْأَنْدَلُسِ"],"a":0,"e":"Syairnya dipengaruhi hilangnya kekayaan dan kekecewaannya."},{"b":5,"q":"ابْنُ النَّقِيبِ الدِّمَشْقِيُّ لُقِّبَ بِذَلِكَ لِأَنَّ:","o":["أَبَاهُ كَانَ قَاضِيًا","أَبَاهُ كَانَ نَقِيبَ الْأَشْرَافِ بِالشَّامِ"],"a":1,"e":"Wafat karena wabah tho'un tahun 1081 H; dikenal dengan gambaran bunga dan alam."},{"b":5,"q":"شِعْرُ ابْنِ النَّقِيبِ يَغْلِبُ عَلَيْهِ:","o":["وَصْفُ الطَّبِيعَةِ وَالْأَزْهَارِ وَوَصْفُ الْعَوَاطِفِ مَعَ قِلَّةِ الْمَدِيحِ","الْهِجَاءُ"],"a":0,"e":"Dalam diwannya tidak ditemukan hija' maupun ritsa'."},{"b":5,"q":"«حَيْصَ بَيْصَ» لَقَبٌ مَعْنَاهُ:","o":["الْعِلْمُ وَالْفَضْلُ","الشِّدَّةُ وَالِاخْتِلَاطُ (تُوُفِّيَ بِبَغْدَادَ ٥٧٤ هـ)"],"a":1,"e":"Orang Arab berkata: «waqa'a an-nas fi hais bais»."},{"b":5,"q":"بُلْبُلُ الْغَرَامِ الْحَاجِرِيُّ نُسِبَ إِلَى حَاجِرٍ لِأَنَّهُ:","o":["وُلِدَ فِيهَا","أَكْثَرَ مِنْ ذِكْرِهَا فِي شِعْرِهِ مَعَ أَنَّهُ مِنْ إِرْبِلَ"],"a":1,"e":"Ia berasal dari Irbil dan berdarah Turki."},{"b":5,"q":"الشَّاعِرُ الَّذِي نَظَمَ شَكْوَى مِهْنَتِهِ فِي «يَا لَيْتَنِي مَا كُنْتُ جَزَّارًا»:","o":["الْجَزَّارُ (أَبُو الْحُسَيْنِ)","الشَّابُّ الظَّرِيفُ"],"a":0,"e":"Syairnya dominan keluhan dan ketidakpuasan."},{"b":5,"q":"ابْنُ الْقَيْسَرَانِيِّ اشْتَهَرَ بِمَدْحِ:","o":["نُورِ الدِّينِ زِنْكِي لِجِهَادِهِ ضِدَّ الصَّلِيبِيِّينَ بَعْدَ فِرَارِهِ مِنْ دِمَشْقَ لِهِجَائِهِ تَاجَ الْمُلُوكِ بُورِي","صَلَاحِ الدِّينِ فِي مِصْرَ"],"a":0,"e":"Tinggal di Aleppo dan mengelola khizanah buku."},{"b":6,"q":"ازْدَهَرَ النَّثْرُ فِي عَهْدَيِ:","o":["الْعُثْمَانِيِّينَ وَحْدَهُمْ","الْأَيُّوبِيِّينَ وَالْمَمَالِيكِ بِعَكْسِ الْعُثْمَانِيِّينَ"],"a":1,"e":"Sebab perhatian para penguasa terhadap para penulis."},{"b":6,"q":"قَالَ صَلَاحُ الدِّينِ: «لَا تَظُنُّوا أَنِّي مَلَكْتُ الْبِلَادَ بِسُيُوفِكُمْ بَلْ بِقَلَمِ»:","o":["ابْنِ الْأَثِيرِ","الْقَاضِي الْفَاضِلِ"],"a":1,"e":"Pengakuan atas peran para penulis."},{"b":6,"q":"نَتِيجَةُ اسْتِبْدَالِ الْعُثْمَانِيِّينَ لُغَةَ دِيوَانِ الْإِنْشَاءِ بِالتُّرْكِيَّةِ:","o":["ازْدِهَارُ الرَّسَائِلِ الدِّيوَانِيَّةِ","ضَعْفُ الْكُتَّابِ الْعَرَبِ وَرَكَاكَةُ النَّثْرِ"],"a":1,"e":"Rasail diwaniyyah kehilangan kedudukannya sama sekali."},{"b":6,"q":"الْخَطَابَةُ الَّتِي كَانَ لَهَا النَّصِيبُ الْأَوْفَرُ:","o":["السِّيَاسِيَّةُ","الدِّينِيَّةُ (خُطَبُ الْجُمُعَةِ وَالْأَعْيَادِ)"],"a":1,"e":"Contoh: khutbah Muhyiddin bin Zaki di Masjid Al-Aqsha 583 H setelah penaklukannya."},{"b":6,"q":"الْخَطَابَةُ السِّيَاسِيَّةُ كَانَتْ:","o":["حَرْبِيَّةً تَحُثُّ عَلَى الْجِهَادِ كَخُطْبَةِ ابْنِ شَدَّادٍ قَبْلَ مَعْرَكَةِ عَكَّا وَخُطْبَةِ قُطُزَ قَبْلَ عَيْنِ جَالُوتَ","نَقْدِيَّةً لِلشُّعَرَاءِ"],"a":0,"e":"Pada masa Utsmani tidak ada khutbah semacam itu."},{"b":6,"q":"الرَّسَائِلُ الدِّيوَانِيَّةُ تَخْتَصُّ بِـ:","o":["الشَّوْقِ وَالْعِتَابِ بَيْنَ الْأَصْدِقَاءِ","شُؤُونِ الدَّوْلَةِ الدَّاخِلِيَّةِ وَالْخَارِجِيَّةِ فِي السِّلْمِ وَالْحَرْبِ"],"a":1,"e":"Pilihan kedua adalah rasail ikhwaniyyah."},{"b":6,"q":"مَدْرَسَةُ التَّصَنُّعِ فِي الرَّسَائِلِ الدِّيوَانِيَّةِ قَادَهَا:","o":["ابْنُ الْأَثِيرِ","الْقَاضِي الْفَاضِلُ فِي أَوَائِلِ الْعَصْرِ الْأَيُّوبِيِّ"],"a":1,"e":"Ciri: sajak, jinas, thibaq, tauriyah, serta banyak mengutip ayat, hadis, syair, hikmah, dan peribahasa."},{"b":6,"q":"الرَّسَائِلُ الْإِخْوَانِيَّةُ فِي الْعَصْرِ الْعُثْمَانِيِّ:","o":["اسْتَمَرَّتْ بِمُفْرَدِهَا بَعْدَ تَوَقُّفِ الْكِتَابَةِ الدِّيوَانِيَّةِ فَعُرِضَتْ لِلتَّكَلُّفِ","تَوَقَّفَتْ تَمَامًا"],"a":0,"e":"Menjadi tempat berlindung satu-satunya bagi para penulis kreatif."},{"b":6,"q":"قِصَّةُ الطَّبِيبِ الْإِفْرَنْجِيِّ وَالْفَارِسِ الْمَرِيضِ فِي كِتَابِ:","o":["الْأَغَانِي","الِاعْتِبَارِ لِأُسَامَةَ بْنِ مُنْقِذٍ"],"a":1,"e":"Contoh cerita pendek dalam sastra prosa pada masa Dinasti-dinasti Berurutan."},{"b":6,"q":"فِي مَقَامَاتِ هَذَا الْعَصْرِ:","o":["الْتَزَمَتْ بِأُصُولِ الْهَمَذَانِيِّ كَامِلَةً","لَمْ تَتَمَسَّكْ بِأُصُولِهَا (الرَّاوِي وَالْبَطَلُ وَالْكُدْيَةُ) مَعَ بَقَاءِ الصَّنْعَةِ اللَّفْظِيَّةِ"],"a":1,"e":"Contoh: Al-Maqamat al-Baghdadiyyah karya Al-Wahrani."},{"b":6,"q":"النَّثْرُ التَّأْلِيفِيُّ وَمِنْ أَهَمِّ خَصَائِصِهِ الْمَنْهَجِيَّةُ كَمَا عِنْدَ:","o":["الْجَاحِظِ","يَاقُوتٍ الْحَمَوِيِّ فِي مُعْجَمِ الْأُدَبَاءِ وَمُعْجَمِ الْبُلْدَانِ بِالتَّرْتِيبِ الْهِجَائِيِّ"],"a":1,"e":"Ia mengurutkan nama berdasarkan huruf pertama, kedua, ketiga, dan seterusnya."},{"b":6,"q":"أَوَّلُ مَنِ اسْتَخْدَمَ أُسْلُوبَ الِاسْتِطْرَادِ فِي التَّأْلِيفِ النَّثْرِيِّ:","o":["الْجَاحِظُ (الْبَيَانُ وَالتَّبْيِينُ وَالْحَيَوَانُ)","ابْنُ مَنْظُورٍ"],"a":0,"e":"Sifat ensiklopedis pada masa itu: Nihayatul Arab, Shubhul A'sya, Lisanul Arab."},{"b":6,"q":"الشَّرْحُ وَالتَّبْسِيطُ ظَهَرَ بِسَبَبِ:","o":["ضَعْفِ الْمُسْتَوَى اللُّغَوِيِّ وَسَيْطَرَةِ الْعَامِّيَّةِ، مِثْلَ تَاجِ الْعَرُوسِ شَرْحِ الْقَامُوسِ","قُوَّةِ الْفُصْحَى"],"a":0,"e":"Contoh lain: At-Tashrih 'ala at-Taudhih, Fathul Bari."},{"b":6,"q":"التَّلْخِيصُ كَمَا فِي:","o":["الْأَلْفِيَّةِ لِابْنِ مَالِكٍ وَالشَّاطِبِيَّةِ فِي الْقِرَاءَاتِ وَتَلْخِيصِ الْمِفْتَاحِ لِلْقَزْوِينِيِّ","الْكَامِلِ لِابْنِ الْأَثِيرِ"],"a":0,"e":"Ringkasan terlalu padat menimbulkan kesulitan sehingga dijelaskan lagi dengan syarah."},{"b":7,"q":"الْقَاضِي الْفَاضِلُ هُوَ:","o":["ضِيَاءُ الدِّينِ بْنُ الْأَثِيرِ","عَبْدُ الرَّحِيمِ بْنُ عَلِيٍّ اللَّخْمِيُّ (٥٢٩ - ٥٩٦ هـ) مِنْ عَسْقَلَانَ"],"a":1,"e":"Ia tidak menghimpun sendiri karyanya."},{"b":7,"q":"جَمَعَ ابْنُ سَنَاءِ الْمُلْكِ مُرَاسَلَاتِهِ مَعَ الْقَاضِي الْفَاضِلِ فِي كِتَابِ:","o":["فُصُوصِ الْفُصُولِ","الدُّرِّ النَّظِيمِ"],"a":0,"e":"«Ad-Durr an-Nazhim min Tarassul 'Abdirrahim» dihimpun oleh Muhyiddin bin Abdizh Zhahir."},{"b":7,"q":"ابْنُ الْأَثِيرِ (٥٥٨ - ٦٣٧ هـ) أَلَّفَ فِي الْأَدَبِ:","o":["تَاجَ الْعَرُوسِ","الْمَثَلَ السَّائِرَ فِي أَدَبِ الْكَاتِبِ وَالشَّاعِرِ وَانْتَقَدَ الصَّنْعَةَ الْمُتَكَلَّفَةَ"],"a":1,"e":"Juga: Al-Jami' al-Kabir dan Kifayatuth Thalib."},{"b":7,"q":"الشِّهَابُ الْخَفَاجِيُّ تُوُفِّيَ بِالْقَاهِرَةِ سَنَةَ:","o":["٥٩٦ هـ","١٠٦٩ هـ"],"a":1,"e":"Lahir 977 H di salah satu desa dekat Kairo."},{"b":7,"q":"سِيرَةُ صَلَاحِ الدِّينِ لِابْنِ شَدَّادٍ بِعُنْوَانِ:","o":["النَّوَادِرِ السُّلْطَانِيَّةِ وَالْمَحَاسِنِ الْيُوسُفِيَّةِ","الْبَرْقِ الشَّامِيِّ"],"a":0,"e":"«Al-Barq asy-Syami» karya Al-'Imad Al-Ashbahani."},{"b":7,"q":"التَّأْرِيخُ الْعَامُّ لِابْنِ الْأَثِيرِ بِعُنْوَانِ:","o":["مِرْآةِ الزَّمَانِ","الْكَامِلِ فِي التَّارِيخِ"],"a":1,"e":"«Mir'atuz Zaman» karya Ibnul Jauzi dalam materi."},{"b":7,"q":"مِنْ مُؤَلِّفِي الْعَصْرِ الْعُثْمَانِيِّ:","o":["ابْنُ مَنْظُورٍ وَالنُّوَيْرِيُّ","الصَّبَّانُ (حَاشِيَةُ الصَّبَّانِ) وَالزَّبِيدِيُّ (تَاجُ الْعَرُوسِ) وَعَبْدُ الْقَادِرِ الْبَغْدَادِيُّ (خِزَانَةُ الْأَدَبِ)"],"a":1,"e":"Dua nama terakhir adalah penulis era Mamluk."},{"b":7,"q":"الْقَلْقَشَنْدِيُّ وَالنُّوَيْرِيُّ مِنْ مُؤَلِّفِي:","o":["لِسَانِ الْعَرَبِ وَالْقَامُوسِ الْمُحِيطِ","صُبْحِ الْأَعْشَى وَنِهَايَةِ الْأَرَبِ فِي فُنُونِ الْأَدَبِ"],"a":1,"e":"Dua kamus itu karya Ibnu Manzhur dan Al-Fairuzabadi."},{"b":8,"q":"مِنْ سِمَاتِ النَّثْرِ الْفَنِّيَّةِ الْعَامَّةِ:","o":["الْمُبَالَغَةُ فِي الْمُحَسِّنَاتِ الْبَدِيعِيَّةِ وَتَدَنِّي مُسْتَوَى الْفَصَاحَةِ وَعَدَمُ الِابْتِكَارِ","الِاعْتِدَالُ فِي الْبَدِيعِ"],"a":0,"e":"Tiga ciri umum prosa masa itu."},{"b":8,"q":"تَأَثَّرَ كُتَّابُ هَذَا الْعَصْرِ بِأُسْلُوبِ:","o":["ابْنِ الْعَمِيدِ وَمَدْرَسَتِهِ وَقَادَهُمْ إِلَيْهِ الْقَاضِي الْفَاضِلُ","الْجَاحِظِ"],"a":0,"e":"Mereka memakai aliran takalluf dan tashannu'."},{"b":8,"q":"الْأَلْفَاظُ الدَّخِيلَةُ الَّتِي شَاعَتْ فِي النَّثْرِ أَغْلَبُهَا:","o":["هِنْدِيَّةٌ","تُرْكِيَّةٌ ثُمَّ فَارِسِيَّةٌ وَإِفْرَنْجِيَّةٌ"],"a":1,"e":"Mamluk berperan besar menyebarkannya, lalu diperkuat dengan berdirinya Utsmani."},{"b":8,"q":"الْخِلَافُ بَيْنَ الْبَاحِثِينَ فِي الِابْتِكَارِ:","o":["الْكُلُّ يَرَى انْحِطَاطًا","بَعْضُهُمْ يَرَى انْحِطَاطًا خُصُوصًا عِنْدَ الْمَمَالِيكِ وَالْعُثْمَانِيِّينَ وَبَعْضُهُمْ يَرَى ابْتِكَارًا عِنْدَ الْقَاضِي الْفَاضِلِ وَابْنِ الْأَثِيرِ"],"a":1,"e":"Materi menyebut perbedaan pendapat peneliti."},{"b":8,"q":"مَعَ ضَعْفِ الشِّعْرِ نَجَحَ هَذَا الْعَصْرُ فِي:","o":["حَرَكَةِ التَّأْلِيفِ وَالْمَوْسُوعَاتِ وَالْكُتُبِ الْمَنْهَجِيَّةِ","تَطْوِيرِ الْمَقَامَاتِ كَمَا فِي الْعَصْرِ الْعَبَّاسِيِّ"],"a":0,"e":"Gerakan penulisan kuat membantah tuduhan kemunduran intelektual."},{"b":8,"q":"بَعْدَ الْمُقَارَنَةِ: أَيُّ الْعُصُورِ أَضْعَفُ فِي النَّثْرِ؟","o":["الْأَيُّوبِيُّ","الْعُثْمَانِيُّ"],"a":1,"e":"Pada masa Utsmani prosa melemah karena dominasi bahasa Turki di diwan."},{"b":8,"q":"مِنْ أَسْبَابِ نَشَاطِ التَّأْلِيفِ بَعْدَ النَّكْبَةِ الْمَغُولِيَّةِ:","o":["تَوَقُّفُ الْمَكْتَبَاتِ","عَزْمُ الْعُلَمَاءِ عَلَى خِدْمَةِ الدِّينِ وَإِعَادَةِ أَمْجَادِهِ"],"a":1,"e":"Musibah Tatar justru memicu semangat menulis."},{"b":8,"q":"مِنْ أَعْمَالِ الْبُوصِيرِيِّ:","o":["الْهَمْزِيَّةُ وَالْبُرْدَةُ","مُعْجَمُ الْأُدَبَاءِ"],"a":0,"e":"Mu'jam al-Udaba' karya Yaqut Al-Hamawi."},{"b":8,"q":"الْعِبَارَةُ الصَّحِيحَةُ عَنِ الشِّعْرِ فِي الْعَصْرِ الْوَسِيطِ:","o":["اخْتَفَى التَّقْلِيدُ تَمَامًا","كَثُرَتِ الْأَنْوَاعُ وَالصَّنْعَةُ وَبَقِيَ التَّقْلِيدُ فِي الْأَغْرَاضِ"],"a":1,"e":"Syair tradisional bertahan, dan pembaruan terjadi pada syair perang dan agama."},{"b":8,"q":"أَيُّ الدُّوَلِ ازْدَهَرَ فِيهَا النَّثْرُ بِرِعَايَةِ السَّلَاطِينِ؟","o":["الْأَيُّوبِيَّةُ وَالْمَمْلُوكِيَّةُ","الْعُثْمَانِيَّةُ"],"a":0,"e":"Penguasa Ayyubi dan Mamluk menarik para penulis ke majelis mereka."}],"bab":{"1":"Zhuruf al-'Ashr al-Wasith wa Ahwaluhu al-'Ammah","2":"Ta'tsur al-Adab bi-Zhuruf al-'Ashr","3":"Asy-Syi'r: Sebab Kelemahan dan Aghradh Taqlidiyyah","4":"Mazhahir at-Tajdid fi asy-Syi'r (Madhmun dan Syakl)","5":"A'lam asy-Syi'r di Era Pertengahan","6":"An-Nasr: Anwa' dan Funun serta Sifat Fanniyyah","7":"A'lam an-Nasr al-Fanni","8":"Muraja'ah 'Ammah"}};
+const ITEMS = DATA.items, N = ITEMS.length;
+const BAB = DATA.bab;
+const $ = (id) => document.getElementById(id);
+const setIcon = (btn, cls) => { btn.innerHTML = '<i class="fa-solid ' + cls + '" aria-hidden="true"></i>'; };
+const AR_LETTERS = ['أ', 'ب'];
+const AR_DIG = '٠١٢٣٤٥٦٧٨٩';
+const arNum = (n) => String(n).replace(/\d/g, (d) => AR_DIG[d]);
+
+const S = {
+  limit: 10000,
+  i: 0,
+  ans: new Array(N).fill(null),   // null = belum, 0/1 = pilihan, -1 = waktu habis
+  to: [], mute: false, rate: 0.85, voiceURI: '', autoExp: false, tick: true, audio: null, advT: 0, lastSec: 0,
+  token: 0, timerId: 0, remain: 10000, last: 0, speaking: false
+};
+
+/* ============================ SUARA ============================ */
+const synth = ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) ? window.speechSynthesis : null;
+let voices = [];
+const isAr = (v) => /^ar([-_]|$)/i.test(v.lang) || /arab|عرب/i.test(v.name);
+const isId = (v) => /^id([-_]|$)/i.test(v.lang);
+
+function refreshVoices() {
+  if (!synth) return;
+  voices = synth.getVoices();
+  const sel = $('voiceSel'), keep = sel.value || S.voiceURI;
+  sel.innerHTML = '<option value="">Otomatis (suara Arab)</option>';
+  voices.filter(isAr).concat(voices.filter((v) => !isAr(v))).forEach((v) => {
+    const o = document.createElement('option');
+    o.value = v.voiceURI; o.textContent = v.name + ' — ' + v.lang;
+    sel.appendChild(o);
+  });
+  sel.value = keep;
+  const n = voices.filter(isAr).length;
+  const note = $('voiceNote');
+  if (n) { note.className = 'note ok'; note.textContent = 'Suara Arab ditemukan (' + n + '). Soal akan dibacakan otomatis setelah kamu menekan Mulai.'; }
+  else { note.className = 'note'; note.textContent = 'Suara Arab belum terdeteksi di perangkat ini. Pasang suara Arab di pengaturan teks-ke-suara (text-to-speech) perangkat; jika tidak, soal tetap berjalan tanpa suara.'; }
+}
+if (synth) { refreshVoices(); synth.addEventListener('voiceschanged', refreshVoices); }
+else { const n = $('voiceNote'); n.textContent = 'Browser ini tidak mendukung suara (Speech Synthesis). Ujian tetap bisa dikerjakan tanpa suara.'; }
+
+function pickVoice(lang) {
+  if (lang === 'ar') {
+    if (S.voiceURI) { const v = voices.find((x) => x.voiceURI === S.voiceURI); if (v) return v; }
+    return voices.find(isAr) || null;
+  }
+  return voices.find(isId) || null;
+}
+function stopSpeech() {
+  S.token++; S.speaking = false;
+  if (synth) { try { synth.cancel(); } catch (e) {} }
+}
+/* Bacakan beberapa potongan teks berurutan; done() dipanggil sekali saat selesai / gagal.
+   report(hasil) opsional: 'ok' | 'senyap' | 'galat:<kode>' */
+function say(parts, lang, done, report) {
+  const busy = !!(synth && (synth.speaking || synth.pending));
+  stopSpeech();
+  const my = S.token;
+  let finished = false, started = false, err = '';
+  const finish = () => {
+    if (finished || my !== S.token) return;
+    finished = true; S.speaking = false; clearTimeout(guard); clearTimeout(boot);
+    if (report) report(started ? 'ok' : (err ? 'galat:' + err : 'senyap'));
+    done && done();
+  };
+  const guard = setTimeout(finish, 6000 + parts.join(' ').length * 130);   // pengaman bila onend tidak terpanggil
+  const boot = setTimeout(() => { if (!started && !synth.speaking) finish(); }, 2500);
+  if (!synth || S.mute) { clearTimeout(guard); clearTimeout(boot); setTimeout(finish, 0); return; }
+  S.speaking = true;
+  const go = (k) => {
+    if (my !== S.token) return;
+    if (k >= parts.length) { finish(); return; }
+    const u = new SpeechSynthesisUtterance(parts[k]);
+    u.lang = lang === 'ar' ? 'ar-SA' : 'id-ID';
+    const v = pickVoice(lang); if (v) { u.voice = v; u.lang = v.lang; }
+    u.rate = lang === 'ar' ? S.rate : 1;
+    u.onstart = () => { started = true; };
+    u.onend = () => go(k + 1);
+    u.onerror = (e) => {
+      if (my !== S.token) return;
+      err = (e && e.error) || 'error';
+      if (err === 'not-allowed') toast('Suara diblokir browser — ketuk tombol bacakan ulang (ikon panah)');
+      go(k + 1);
+    };
+    synth.speak(u);
+  };
+  // Chrome kadang membuang ucapan yang dipanggil tepat setelah cancel(): beri jeda hanya bila tadi sedang bicara
+  if (busy) setTimeout(() => go(0), 80); else go(0);
+}
+const clean = (t) => t.replace(/[«»"]/g, '').replace(/\(([٠-٩0-9]+)\)/g, ' $1 ');
+const ONES = ['', 'وَاحِدٍ', 'اثْنَيْنِ', 'ثَلَاثَةٍ', 'أَرْبَعَةٍ', 'خَمْسَةٍ', 'سِتَّةٍ', 'سَبْعَةٍ', 'ثَمَانِيَةٍ', 'تِسْعَةٍ', 'عَشَرَةٍ',
+  'أَحَدَ عَشَرَ', 'اثْنَيْ عَشَرَ', 'ثَلَاثَةَ عَشَرَ', 'أَرْبَعَةَ عَشَرَ', 'خَمْسَةَ عَشَرَ', 'سِتَّةَ عَشَرَ', 'سَبْعَةَ عَشَرَ', 'ثَمَانِيَةَ عَشَرَ', 'تِسْعَةَ عَشَرَ'];
+const TENS = ['', '', 'عِشْرِينَ', 'ثَلَاثِينَ', 'أَرْبَعِينَ', 'خَمْسِينَ', 'سِتِّينَ', 'سَبْعِينَ', 'ثَمَانِينَ', 'تِسْعِينَ'];
+function arNumber(n) {
+  if (n < 20) return ONES[n];
+  const t = Math.floor(n / 10), u = n % 10;
+  return u ? ONES[u].replace(/ٍ$/, '') + ' وَ' + TENS[t] : TENS[t];
+}
+const numPhrase = (i) => 'السُّؤَالُ رَقْمُ ' + arNumber(i + 1);
+
+function speakQuestion(i, done) {
+  const it = ITEMS[i];
+  say([numPhrase(i), clean(it.q), 'الْخِيَارُ الْأَوَّلُ: ' + clean(it.o[0]), 'الْخِيَارُ الثَّانِي: ' + clean(it.o[1])], 'ar', done);
+}
+
+/* ============================ TIMER ============================ */
+function stopTimer() { clearInterval(S.timerId); S.timerId = 0; }
+function beep(freq, dur) {
+  if (!S.audio || !S.tick || S.mute) return;
+  try {
+    const a = S.audio, o = a.createOscillator(), g = a.createGain();
+    o.type = 'sine'; o.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, a.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.12, a.currentTime + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + dur);
+    o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + dur + 0.02);
+  } catch (e) {}
+}
+function setRing(ms, text) {
+  const p = Math.max(0, Math.min(100, ms / S.limit * 100));
+  $('ring').style.setProperty('--p', p);
+  $('ring').classList.toggle('low', ms <= 3000);
+  $('sec').textContent = Math.ceil(ms / 1000);
+  if (text) $('tstate').textContent = text;
+}
+function startTimer(i) {
+  stopTimer();
+  S.remain = S.limit; S.last = performance.now(); S.lastSec = Math.round(S.limit / 1000);
+  setRing(S.remain, 'Waktu menjawab berjalan…');
+  S.timerId = setInterval(() => {
+    if (S.i !== i || S.ans[i] !== null) { stopTimer(); return; }
+    const now = performance.now();
+    if (!document.hidden) S.remain -= now - S.last;
+    S.last = now;
+    setRing(S.remain);
+    const sec = Math.max(0, Math.ceil(S.remain / 1000));
+    if (sec !== S.lastSec) { S.lastSec = sec; if (sec > 0) beep(sec <= 3 ? 988 : 660, sec <= 3 ? 0.16 : 0.07); }
+    if (S.remain <= 0) { stopTimer(); onTimeout(i); }
+  }, 100);
+}
+function onTimeout(i) {
+  if (S.ans[i] !== null) return;
+  stopSpeech(); clearTimeout(S.advT);
+  const it = ITEMS[i];
+  S.ans[i] = 1 - it.a;       // dijawab otomatis dengan pilihan yang salah
+  S.to[i] = true;            // ditandai: waktu habis (dihitung salah)
+  beep(300, 0.35);
+  if (S.i === i) render(i);
+  updateGrid();
+  $('sec').textContent = '0';
+  $('tstate').textContent = 'Waktu habis — dijawab otomatis (salah). Jawaban benar dibacakan…';
+  const letter = AR_LETTERS[it.a];
+  const lanjut = (wait) => {
+    S.advT = setTimeout(() => { if (S.i !== i) return; if (i < N - 1) go(i + 1); else showResult(); }, wait);
+  };
+  say(['الْجَوَابُ الصَّحِيحُ: ' + clean(it.o[it.a])], 'ar', () => {
+    const heard = S.heard;                 // bila tanpa suara, beri waktu membaca jawaban di layar
+    if (S.autoExp) { $('tstate').textContent = 'Penjelasan dibacakan…'; say([it.e], 'id', () => lanjut(S.heard2 ? 900 : (heard ? 900 : 4000)), (h) => { S.heard2 = h === 'ok'; }); }
+    else lanjut(heard ? 900 : 2600);
+  }, (h) => { S.heard = h === 'ok'; });
+}
+
+/* ============================ TAMPILAN ============================ */
+let toastT = 0;
+function toast(t) { const e = $('toast'); e.textContent = t; e.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove('show'), 1600); }
+
+function statusOf(i) { const a = S.ans[i]; if (a === null) return 'na'; if (S.to[i]) return 'to'; return a === ITEMS[i].a ? 'ok' : 'bad'; }
+
+function render(i) {
+  const it = ITEMS[i], a = S.ans[i];
+  $('cur').textContent = i + 1;
+  $('babChip').textContent = 'Bab ' + it.b;
+  $('babName').textContent = 'Bab ' + it.b + ' · ' + BAB[it.b];
+  $('prog').style.width = ((i + 1) / N * 100) + '%';
+  $('qtext').textContent = it.q;
+  const box = $('opts'); box.innerHTML = '';
+  it.o.forEach((t, k) => {
+    const b = document.createElement('button');
+    b.className = 'opt'; b.type = 'button';
+    b.innerHTML = '<span class="lt"></span><span class="tx"></span>';
+    b.querySelector('.lt').textContent = AR_LETTERS[k];
+    b.querySelector('.tx').textContent = t;
+    b.addEventListener('click', () => answer(i, k));
+    if (a !== null) {
+      b.disabled = true;
+      if (k === it.a) b.classList.add('is-ok');
+      else if (k === a) b.classList.add('is-bad');
+      else b.classList.add('is-dim');
+    }
+    box.appendChild(b);
+  });
+  const exp = $('exp');
+  if (a === null) { exp.hidden = true; }
+  else {
+    exp.hidden = false;
+    const st = statusOf(i);
+    exp.className = 'exp ' + (st === 'ok' ? 'ok' : st === 'bad' ? 'bad' : 'warn');
+    $('expH').innerHTML = st === 'ok' ? '<i class="fa-solid fa-circle-check"></i> Jawaban benar'
+      : st === 'bad' ? '<i class="fa-solid fa-circle-xmark"></i> Jawaban salah'
+      : '<i class="fa-solid fa-hourglass-end"></i> Waktu habis — dijawab otomatis, dihitung salah';
+    $('expA').innerHTML = 'Jawaban yang benar: <b class="ar"></b>';
+    $('expA').querySelector('b').textContent = AR_LETTERS[it.a] + ' — ' + it.o[it.a];
+    $('expP').textContent = it.e;
+  }
+  $('btnPrev').disabled = i === 0;
+  $('btnNext').disabled = i === N - 1;
+  $('btnNext').classList.toggle('btn--main', true);
+  updateGrid();
+}
+
+function go(i) {
+  stopTimer(); stopSpeech(); clearTimeout(S.advT);
+  S.i = Math.max(0, Math.min(N - 1, i));
+  render(S.i);
+  window.scrollTo({ top: 0 });
+  if (S.ans[S.i] === null) {
+    setRing(S.limit, 'Soal sedang dibacakan…');
+    const my = S.i;
+    speakQuestion(my, () => { if (S.i === my && S.ans[my] === null) startTimer(my); });
+  } else {
+    setRing(0, S.to[S.i] ? 'Waktu habis pada soal ini (dihitung salah)' : 'Sudah dijawab');
+    $('sec').textContent = '–';
+  }
+}
+
+function answer(i, k) {
+  if (S.ans[i] !== null) return;
+  stopTimer(); stopSpeech();
+  S.ans[i] = k;
+  render(i);
+  setRing(S.remain > 0 ? S.remain : 0, 'Dijawab — baca penjelasannya');
+  if (S.autoExp) speakExp(i);
+}
+function speakExp(i) { say([ITEMS[i].e], 'id', null); }
+
+function updateGrid() {
+  const g = $('grid');
+  if (!g.children.length) {
+    for (let i = 0; i < N; i++) {
+      const b = document.createElement('button');
+      b.className = 'cell'; b.type = 'button'; b.textContent = i + 1;
+      b.addEventListener('click', () => { $('dlgGrid').close(); if ($('result').hidden === false) showQuiz(); go(i); });
+      g.appendChild(b);
+    }
+  }
+  for (let i = 0; i < N; i++) {
+    const st = statusOf(i);
+    g.children[i].className = 'cell' + (st === 'na' ? '' : ' ' + st) + (i === S.i ? ' cur' : '');
+  }
+}
+
+function showQuiz() { $('start').hidden = true; $('result').hidden = true; $('quiz').hidden = false; }
+function showResult() {
+  stopTimer(); stopSpeech();
+  const c = { ok: 0, bad: 0, to: 0, na: 0 };
+  for (let i = 0; i < N; i++) c[statusOf(i)]++;
+  $('quiz').hidden = true; $('start').hidden = true; $('result').hidden = false;
+  $('score').textContent = Math.round(c.ok / N * 100);
+  $('sOk').textContent = c.ok; $('sBad').textContent = c.bad + c.to; $('sTo').textContent = c.na;
+  $('resNote').textContent = 'Waktu habis (dijawab otomatis, dihitung salah): ' + c.to + ' soal';
+  const L = $('rlist'); L.innerHTML = '';
+  const label = { ok: 'Benar', bad: 'Salah', to: 'Waktu habis (salah)', na: 'Belum' };
+  for (let i = 0; i < N; i++) {
+    const st = statusOf(i);
+    const r = document.createElement('button'); r.type = 'button'; r.className = 'rrow';
+    r.innerHTML = '<span class="n"></span><span class="t"></span><span class="s ' + st + '"></span>';
+    r.querySelector('.n').textContent = i + 1;
+    r.querySelector('.t').textContent = ITEMS[i].q;
+    r.querySelector('.s').textContent = label[st];
+    r.addEventListener('click', () => { showQuiz(); go(i); });
+    L.appendChild(r);
+  }
+  window.scrollTo({ top: 0 });
+}
+
+/* ============================ EVENT ============================ */
+$('nSoal').textContent = N; $('tot').textContent = N;
+function setLimit(sec) {
+  sec = Math.round(Number(sec));
+  if (!isFinite(sec) || sec < 1) sec = 1;
+  if (sec > 300) sec = 300;
+  S.limit = sec * 1000;
+  $('infoLim').textContent = sec + ' detik';
+  $('limNum').value = sec; $('limQuick').value = sec;
+  const known = [...$('limSel').options].some((o) => o.value === String(sec));
+  $('limSel').value = known ? String(sec) : 'custom';
+  $('limNum').hidden = known;
+  saveSet();
+  return sec;
+}
+$('limSel').addEventListener('change', (e) => {
+  if (e.target.value === 'custom') { $('limNum').hidden = false; $('limNum').focus(); $('limNum').select(); }
+  else setLimit(e.target.value);
+});
+$('limNum').addEventListener('input', (e) => { if (e.target.value !== '') { const sec = Math.max(1, Math.min(300, Math.round(Number(e.target.value)) || 1)); S.limit = sec * 1000; $('infoLim').textContent = sec + ' detik'; $('limQuick').value = sec; } });
+$('limNum').addEventListener('change', (e) => setLimit(e.target.value));
+$('limQuick').addEventListener('change', (e) => setLimit(e.target.value));
+$('limQuick').addEventListener('keydown', (e) => e.stopPropagation());
+$('limNum').addEventListener('keydown', (e) => e.stopPropagation());
+$('rateSel').addEventListener('change', (e) => { S.rate = parseFloat(e.target.value); saveSet(); });
+$('voiceSel').addEventListener('change', (e) => { S.voiceURI = e.target.value; saveSet(); });
+function setAutoExp(v, notify) {
+  S.autoExp = !!v;
+  $('autoExp').checked = S.autoExp;
+  $('btnExpT').setAttribute('aria-pressed', String(S.autoExp));
+  $('btnExpT').title = 'Bacakan penjelasan otomatis: ' + (S.autoExp ? 'aktif' : 'mati');
+  if (notify) toast('Penjelasan dibacakan otomatis: ' + (S.autoExp ? 'aktif' : 'mati'));
+  saveSet();
+}
+$('autoExp').addEventListener('change', (e) => setAutoExp(e.target.checked));
+$('btnExpT').addEventListener('click', () => setAutoExp(!S.autoExp, true));
+$('tickOn').addEventListener('change', (e) => { S.tick = e.target.checked; saveSet(); });
+
+$('btnTest').addEventListener('click', () => {
+  S.rate = parseFloat($('rateSel').value); S.voiceURI = $('voiceSel').value; S.mute = false;
+  const r = $('testRes'); r.style.color = 'var(--muted)'; r.textContent = 'Memutar…';
+  const v = pickVoice('ar');
+  say(['مَرْحَبًا بِكُمْ فِي اخْتِبَارِ تَارِيخِ الْأَدَبِ'], 'ar', null, (h) => {
+    if (h === 'ok') { r.style.color = 'var(--ok)'; r.textContent = 'Terbaca' + (v ? ' (' + v.name + ')' : ' (suara bawaan)'); }
+    else if (h === 'senyap') { r.style.color = 'var(--warn)'; r.textContent = 'Tidak ada suara keluar — pilih suara lain atau pasang suara Arab di perangkat'; }
+    else { r.style.color = 'var(--bad)'; r.textContent = 'Gagal: ' + h.slice(6) + (h.indexOf('language') > -1 ? ' (suara Arab belum terpasang)' : ''); }
+  });
+});
+$('btnStart').addEventListener('click', () => {
+  S.rate = parseFloat($('rateSel').value); S.voiceURI = $('voiceSel').value; S.tick = $('tickOn').checked; setAutoExp($('autoExp').checked);
+  setLimit($('limSel').value === 'custom' ? $('limNum').value : $('limSel').value);
+  try { const AC = window.AudioContext || window.webkitAudioContext; if (AC && !S.audio) S.audio = new AC(); if (S.audio && S.audio.state === 'suspended') S.audio.resume(); } catch (e) {}
+  if (synth) { try { synth.cancel(); const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch (e) {} }  // buka izin suara lewat klik
+  showQuiz(); go(0);
+});
+$('btnPrev').addEventListener('click', () => go(S.i - 1));
+$('btnNext').addEventListener('click', () => go(S.i + 1));
+$('btnFinish').addEventListener('click', () => {
+  const left = S.ans.filter((a) => a === null).length;
+  if (!left || confirm('Masih ada ' + left + ' soal yang belum dijawab. Tetap selesai?')) showResult();
+});
+$('btnRead').addEventListener('click', () => {
+  if (S.ans[S.i] !== null) { speakQuestion(S.i, null); return; }
+  stopTimer(); setRing(S.limit, 'Soal sedang dibacakan…');
+  const my = S.i;
+  speakQuestion(my, () => { if (S.i === my && S.ans[my] === null) startTimer(my); });
+});
+$('btnMute').addEventListener('click', () => {
+  S.mute = !S.mute;
+  $('btnMute').setAttribute('aria-pressed', String(!S.mute));
+  setIcon($('btnMute'), S.mute ? 'fa-volume-xmark' : 'fa-volume-high');
+  if (S.mute) stopSpeech();
+  saveSet();
+});
+$('btnGrid').addEventListener('click', () => { updateGrid(); $('dlgGrid').showModal(); });
+$('gridX').addEventListener('click', () => $('dlgGrid').close());
+$('dlgGrid').addEventListener('click', (e) => { const r = e.currentTarget.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close(); });
+$('btnRedo').addEventListener('click', () => { S.ans.fill(null); S.to = []; clearTimeout(S.advT); $('grid').innerHTML = ''; showQuiz(); go(0); });
+$('btnBack').addEventListener('click', () => { showQuiz(); go(S.i); });
+
+/* layar penuh */
+const fsEl = document.documentElement;
+const fsOK = !!(document.fullscreenEnabled || document.webkitFullscreenEnabled);
+if (!fsOK) $('btnFull').hidden = true;
+$('btnFull').addEventListener('click', () => {
+  const on = document.fullscreenElement || document.webkitFullscreenElement;
+  if (on) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+  else (fsEl.requestFullscreen || fsEl.webkitRequestFullscreen).call(fsEl);
+});
+const fsChange = () => setIcon($('btnFull'), (document.fullscreenElement || document.webkitFullscreenElement) ? 'fa-compress' : 'fa-expand');
+document.addEventListener('fullscreenchange', fsChange);
+document.addEventListener('webkitfullscreenchange', fsChange);
+
+/* papan ketik: 1/2 atau A/B memilih, panah pindah soal, spasi = bacakan lagi */
+document.addEventListener('keydown', (e) => {
+  if ($('quiz').hidden || $('dlgGrid').open) return;
+  if (e.key === '1' || e.key.toLowerCase() === 'a') answer(S.i, 0);
+  else if (e.key === '2' || e.key.toLowerCase() === 'b') answer(S.i, 1);
+  else if (e.key === 'ArrowRight') go(S.i + 1);
+  else if (e.key === 'ArrowLeft') go(S.i - 1);
+  else if (e.key === ' ') { e.preventDefault(); $('btnRead').click(); }
+});
+/* ---- pengaturan tersimpan di browser ---- */
+const KEY = 'tarikhadab5.v2.pengaturan';
+function saveSet() {
+  try { localStorage.setItem(KEY, JSON.stringify({ rate: S.rate, limit: Math.round(S.limit / 1000), autoExp: S.autoExp, tick: S.tick, mute: S.mute, voiceURI: S.voiceURI })); } catch (e) {}
+}
+function loadSet() {
+  let o = null;
+  try { o = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+  if (!o) return;
+  if (o.rate && [...$('rateSel').options].some((x) => x.value === String(o.rate))) { $('rateSel').value = String(o.rate); S.rate = o.rate; }
+  if (o.limit) setLimit(o.limit);
+  S.tick = o.tick !== false; $('tickOn').checked = S.tick;
+  setAutoExp(!!o.autoExp);
+  if (o.mute) { S.mute = true; $('btnMute').setAttribute('aria-pressed', 'false'); setIcon($('btnMute'), 'fa-volume-xmark'); }
+  if (o.voiceURI) { S.voiceURI = o.voiceURI; $('voiceSel').value = o.voiceURI; }
+}
+loadSet();
+document.addEventListener('visibilitychange', () => { S.last = performance.now(); });
+window.addEventListener('beforeunload', stopSpeech);
+</script>
+</body>
+</html>
