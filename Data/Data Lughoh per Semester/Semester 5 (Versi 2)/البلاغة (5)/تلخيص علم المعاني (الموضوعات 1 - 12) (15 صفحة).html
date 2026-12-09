@@ -22,9 +22,21 @@
     --k: #1f5fae;  --k-bg: #e2edfb;
     --w: #b4531a;  --w-bg: #fbe4d2;
     --g: #2f6b4f;  --g-bg: #e6f1e8;
+    --bar-h: 96px; --zoom: 1;
+  }
+  :root[data-theme="dark"] {
+    --bg: #16181a; --card: #1f2124; --border: #33363a;
+    --ink: #e9e6dc; --muted: #a39d8e; --head: #7fc9a6; --soft: #1c2420;
+    --q: #e6b850;  --q-bg: #33280f;
+    --b: #d6c4fa;  --b-bg: #2a2140;
+    --c: #ff9cbc;  --c-bg: #4a2132;
+    --k: #b5d3fb;  --k-bg: #172a44;
+    --w: #f2a06b;  --w-bg: #3a2414;
+    --g: #7fc9a6;  --g-bg: #1b2a22;
+    color-scheme: dark;
   }
   @media (prefers-color-scheme: dark) {
-    :root {
+    :root:not([data-theme="light"]) {
       --bg: #16181a; --card: #1f2124; --border: #33363a;
       --ink: #e9e6dc; --muted: #a39d8e; --head: #7fc9a6; --soft: #1c2420;
       --q: #e6b850;  --q-bg: #33280f;
@@ -33,6 +45,7 @@
       --k: #b5d3fb;  --k-bg: #172a44;
       --w: #f2a06b;  --w-bg: #3a2414;
       --g: #7fc9a6;  --g-bg: #1b2a22;
+      color-scheme: dark;
     }
   }
 
@@ -40,17 +53,18 @@
   .ar, .lembar { font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif; }
 
   /* ---------- lembar (halaman) ---------- */
-  .lembar { width: calc(100% - 1.5rem); max-width: 880px; margin: 1.2rem auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: clamp(1rem, 3.5vw, 2rem); box-shadow: 0 10px 36px rgba(70, 55, 20, 0.08); font-size: 1.12rem; line-height: 2.05; scroll-margin-top: 0.8rem; }
-  .lh { display: flex; align-items: center; gap: 0.8rem; border-bottom: 2px solid var(--head); padding-bottom: 0.45rem; margin-bottom: 0.7rem; }
-  .no { flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border-radius: 999px; background: var(--head); color: var(--card); display: grid; place-items: center; font-weight: 700; font-size: 1.35rem; line-height: 1; }
+  .lembar { width: calc(100% - 1.5rem); max-width: 880px; margin: 1.2rem auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: clamp(1rem, 3.5vw, 2rem); box-shadow: 0 10px 36px rgba(70, 55, 20, 0.08); font-size: calc(1.12rem * var(--zoom)); line-height: 2.05; scroll-margin-top: calc(var(--bar-h) + 0.6rem); }
+  .lh { display: flex; align-items: flex-start; gap: 0.8rem; border-bottom: 2px solid var(--head); padding-bottom: 0.45rem; margin-bottom: 0.7rem; }
+  .no { flex: 0 0 auto; margin-top: 0.15rem; width: 2.5rem; height: 2.5rem; border-radius: 999px; background: var(--head); color: var(--card); display: grid; place-items: center; font-weight: 700; font-size: 1.35rem; line-height: 1; }
   .lh-t { flex: 1; min-width: 0; }
   .jd { font-weight: 700; font-size: 1.5rem; line-height: 1.55; color: var(--head); }
   .idn-t { direction: ltr; text-align: right; font-family: 'Poppins', system-ui, sans-serif; font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
-  .mr { flex: 0 0 auto; direction: rtl; font-size: 0.82rem; line-height: 1.5; color: var(--muted); border: 1px solid var(--border); background: var(--soft); border-radius: 999px; padding: 0.1rem 0.7rem; white-space: nowrap; }
+  .mr { display: inline-block; direction: rtl; margin: 0.1rem 0 0.05rem; font-size: 0.8rem; line-height: 1.55; color: var(--head); border: 1px solid var(--border); background: var(--soft); border-radius: 999px; padding: 0 0.75rem; }
 
-  h3.s { font-size: 1.22rem; line-height: 1.7; color: var(--head); margin: 0.55rem 0 0.1rem; display: flex; align-items: baseline; gap: 0.5rem; }
-  h3.s::before { content: ''; flex: 0 0 auto; width: 0.55rem; height: 0.55rem; border-radius: 3px; background: var(--head); transform: translateY(-0.1rem); }
-  h3.s small { font-family: 'Poppins', system-ui, sans-serif; font-weight: 400; font-size: 0.7rem; color: var(--muted); direction: ltr; }
+  h3.s { font-size: 1.22rem; line-height: 1.7; color: var(--head); margin: 0.55rem 0 0.1rem; display: flex; align-items: center; gap: 0.5rem; }
+  h3.s::before { content: ''; flex: 0 0 auto; width: 0.55rem; height: 0.55rem; border-radius: 3px; background: var(--head); align-self: center; }
+  h3.s { flex-wrap: wrap; row-gap: 0; }
+  h3.s small { font-family: 'Poppins', 'Amiri', system-ui, sans-serif; font-weight: 400; font-size: 0.68rem; line-height: 1.6; color: var(--muted); direction: rtl; unicode-bidi: isolate; border: 1px solid var(--border); background: var(--soft); border-radius: 999px; padding: 0 0.55rem; }
   p { margin: 0.1rem 0; }
   b, strong { font-weight: 700; color: var(--head); }
   ul.pt, ol.pt { margin: 0.1rem 0; padding-inline-start: 1.3rem; }
@@ -85,8 +99,10 @@
   /* ---------- catatan Indonesia ---------- */
   .idn { direction: ltr; text-align: left; font-family: 'Poppins', system-ui, sans-serif; font-size: 0.8rem; line-height: 1.6; margin: 0.4rem 0 0.1rem; padding: 0.35rem 0.8rem; border-radius: 10px; background: var(--soft); border: 1px dashed var(--border); color: var(--muted); }
   .idn b { color: var(--head); }
-  .pf { direction: ltr; display: flex; justify-content: space-between; margin-top: 0.5rem; padding-top: 0.25rem; border-top: 1px solid var(--border); font-family: 'Poppins', system-ui, sans-serif; font-size: 0.68rem; line-height: 1.5; color: var(--muted); }
-  .pf a { color: var(--head); }
+  .pf { direction: ltr; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 0.6rem; padding-top: 0.35rem; border-top: 1px solid var(--border); font-family: 'Poppins', system-ui, sans-serif; font-size: 0.74rem; line-height: 1.5; color: var(--muted); }
+  .pf a { color: var(--head); font-weight: 500; padding: 0.1rem 0.6rem; border-radius: 999px; border: 1px solid var(--border); background: var(--soft); }
+  .pf a:hover { background: var(--head); color: var(--card); }
+  .pf .pn { font-weight: 600; }
 
   /* ---------- sampul ---------- */
   .cover-t { text-align: center; padding: 0.3rem 0 0.2rem; }
@@ -108,6 +124,47 @@
   .legend .l-g { background: var(--g-bg); border-color: var(--g); color: var(--g); }
   .legend .l-w { background: var(--w-bg); border-color: var(--w); color: var(--w); }
 
+
+  /* ---------- bar alat (layar saja) ---------- */
+  .bar { position: sticky; top: 0; z-index: 30; direction: ltr; background: color-mix(in srgb, var(--card) 92%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); font-family: 'Poppins', system-ui, sans-serif; font-size: 0.82rem; line-height: 1.4; }
+  .bar-in { max-width: 880px; margin: 0 auto; padding: 0.45rem 0.75rem 0.4rem; }
+  .bar-row { display: flex; align-items: center; gap: 0.4rem; }
+  .bar-row + .bar-row { margin-top: 0.4rem; }
+  .bar .sp { flex: 1; }
+  .bt { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 2.2rem; min-width: 2.2rem; padding: 0 0.7rem; border: 1px solid var(--border); border-radius: 10px; background: var(--soft); color: var(--head); font: inherit; font-weight: 500; cursor: pointer; white-space: nowrap; }
+  .bt:hover { background: var(--head); color: var(--card); }
+  .bt:active { transform: translateY(1px); }
+  .bt:disabled { opacity: 0.4; cursor: default; background: var(--soft); color: var(--head); }
+  .bt.pr { background: var(--head); color: var(--card); border-color: var(--head); }
+  .bt.pr:hover { filter: brightness(1.12); }
+  .bt svg { width: 1.05rem; height: 1.05rem; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .cur { min-width: 4.4rem; text-align: center; font-weight: 600; color: var(--head); }
+  .chips { display: flex; gap: 0.3rem; overflow-x: auto; scrollbar-width: none; padding: 0.05rem 0; margin: 0 -0.2rem; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { appearance: none; flex: 0 0 auto; min-width: 2rem; height: 1.9rem; padding: 0 0.5rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font: inherit; font-size: 0.78rem; font-weight: 500; cursor: pointer; }
+  .chip:hover { border-color: var(--head); color: var(--head); }
+  .chip[aria-current="true"] { background: var(--head); border-color: var(--head); color: var(--card); font-weight: 600; }
+  .lbl { display: none; }
+  @media (min-width: 560px) { .lbl { display: inline; } }
+
+  .drw-bg { position: fixed; inset: 0; z-index: 40; background: rgba(10, 14, 10, 0.45); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .drw { position: fixed; top: 0; bottom: 0; left: 0; z-index: 41; width: min(25rem, 92vw); direction: ltr; background: var(--card); border-right: 1px solid var(--border); box-shadow: 8px 0 30px rgba(0, 0, 0, 0.18); transform: translateX(-102%); transition: transform 0.22s ease; display: flex; flex-direction: column; font-family: 'Poppins', system-ui, sans-serif; }
+  body.open .drw { transform: none; }
+  body.open .drw-bg { opacity: 1; pointer-events: auto; }
+  .drw-h { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); font-weight: 600; color: var(--head); }
+  .drw-l { overflow-y: auto; padding: 0.4rem 0.5rem 1rem; flex: 1; }
+  .it { display: flex; align-items: center; gap: 0.7rem; width: 100%; padding: 0.45rem 0.55rem; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+  .it:hover { background: var(--soft); }
+  .it[aria-current="true"] { background: var(--soft); outline: 1px solid var(--head); }
+  .it .n { flex: 0 0 auto; width: 1.9rem; height: 1.9rem; border-radius: 999px; background: var(--head); color: var(--card); display: grid; place-items: center; font-size: 0.8rem; font-weight: 600; }
+  .it .t { flex: 1; min-width: 0; }
+  .it .a { display: block; direction: rtl; text-align: right; font-family: 'Amiri', serif; font-size: 1.05rem; line-height: 1.7; color: var(--head); }
+  .it .i { display: block; font-size: 0.72rem; line-height: 1.4; color: var(--muted); }
+  .toast { position: fixed; left: 50%; bottom: 1.2rem; z-index: 50; transform: translate(-50%, 150%); max-width: 92vw; padding: 0.6rem 1rem; border-radius: 12px; background: var(--head); color: var(--card); font-family: 'Poppins', system-ui, sans-serif; font-size: 0.82rem; line-height: 1.5; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25); transition: transform 0.25s; direction: ltr; text-align: center; }
+  .toast.on { transform: translate(-50%, 0); }
+  .totop { position: fixed; right: 0.9rem; bottom: 0.9rem; z-index: 25; width: 2.6rem; height: 2.6rem; padding: 0; border-radius: 999px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .totop.on { opacity: 1; pointer-events: auto; }
+
   /* ---------- cetak: tepat 15 halaman A4 ---------- */
   @page { size: A4; margin: 9mm 10mm; }
   @media print {
@@ -117,12 +174,40 @@
     .no { width: 1.9rem; height: 1.9rem; font-size: 1.05rem; }
     .jd { font-size: 1.28rem; }
     .pf a { display: none; }
+    .bar, .drw, .drw-bg, .toast, .totop { display: none !important; }
+    .lembar { zoom: var(--fit, 1); padding-top: 1.5mm; }
+    :root { --zoom: 1 !important; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     :root { --bg: #fff; --card: #fff; --border: #d7d0bd; --ink: #1d2a1a; --muted: #5d5747; --head: #1f4d3a; --soft: #eef2ea; --q: #8a5a15; --q-bg: #fbf0cf; --b: #4b2a80; --b-bg: #f0eaf9; --c: #a8204f; --c-bg: #fddce8; --k: #1f5fae; --k-bg: #e2edfb; --w: #b4531a; --w-bg: #fbe4d2; --g: #2f6b4f; --g-bg: #e6f1e8; }
   }
 </style>
 </head>
 <body>
+<header class="bar" id="bar">
+  <div class="bar-in">
+    <div class="bar-row">
+      <button class="bt" id="b-toc" type="button" aria-label="Buka daftar isi" title="Daftar isi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lbl">Daftar isi</span></button>
+      <span class="sp"></span>
+      <button class="bt" id="b-prev" type="button" aria-label="Halaman sebelumnya" title="Halaman sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <span class="cur" id="b-cur" aria-live="polite">1 / 15</span>
+      <button class="bt" id="b-next" type="button" aria-label="Halaman berikutnya" title="Halaman berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <span class="sp"></span>
+      <button class="bt" id="b-sm" type="button" aria-label="Perkecil huruf" title="Perkecil huruf">A&minus;</button>
+      <button class="bt" id="b-lg" type="button" aria-label="Perbesar huruf" title="Perbesar huruf">A+</button>
+      <button class="bt" id="b-th" type="button" aria-label="Ganti tema terang/gelap" title="Terang / gelap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="bt pr" id="b-pdf" type="button" aria-label="Unduh PDF" title="Unduh sebagai PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19h14"/></svg><span class="lbl">PDF</span></button>
+    </div>
+    <div class="bar-row"><nav class="chips" id="chips" aria-label="Loncat ke halaman"></nav></div>
+  </div>
+</header>
+<div class="drw-bg" id="drw-bg"></div>
+<aside class="drw" id="drw" aria-label="Daftar isi" aria-hidden="true">
+  <div class="drw-h"><span>Daftar isi &middot; 15 halaman</span><button class="bt" id="drw-x" type="button" aria-label="Tutup daftar isi">&times;</button></div>
+  <div class="drw-l" id="drw-l"></div>
+</aside>
+<button class="bt pr totop" id="b-top" type="button" aria-label="Ke atas" title="Ke halaman 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+<div class="toast" id="toast" role="status"></div>
+
 
 <!-- ============ ١: السبّورة / الفهرس ============ -->
 <section class="lembar" id="p1">
@@ -165,12 +250,12 @@
     <span class="l-q">﴿آيَةٌ﴾</span><span class="l-b">شِعْرٌ / حَدِيثٌ</span><span class="l-c">مِثَالٌ</span><span class="l-g">قَاعِدَةٌ</span><span class="l-w">تَنْبِيهٌ / خَطَأٌ شَائِعٌ</span>
   </div>
   <div class="idn"><b>Cara pakai:</b> setiap halaman = satu maudhu&rsquo; (kecuali yang dijelaskan di tabel). Pola hafalan: <b>istilah &rarr; sebab balaghi &rarr; syahid</b>. Kotak abu-abu bergaris putus di akhir tiap halaman adalah poin ujian dalam bahasa Indonesia. Cetak langsung dari browser (A4) &mdash; hasilnya tepat 15 halaman.</div>
-  <div class="pf"><span>تلخيص علم المعاني</span><span>1 / 15</span></div>
+  <div class="pf"><span></span><a href="#p1">☰ Daftar isi</a><span class="pn">1 / 15</span><a href="#p2">Hal 2 ›</a></div>
 </section>
 
 <!-- ============ ٢: الموضوع ١ ============ -->
 <section class="lembar" id="p2">
-  <div class="lh"><div class="no">١</div><div class="lt lh-t"><div class="jd">أَحْوَالُ التَّرَاكِيبِ</div><div class="idn-t">Ahwal al-tarakib: jumlah ismiyyah/fi&rsquo;liyyah, musnad mufrad/murakkab</div></div><div class="mr">ف٣ · ص١٨٣–١٨٨</div></div>
+  <div class="lh"><div class="no">١</div><div class="lt lh-t"><div class="jd">أَحْوَالُ التَّرَاكِيبِ</div><div class="mr">ف٣ · ص١٨٣–١٨٨</div><div class="idn-t">Ahwal al-tarakib: jumlah ismiyyah/fi&rsquo;liyyah, musnad mufrad/murakkab</div></div></div>
 
   <h3 class="s">أَرْكَانُ الْجُمْلَةِ <small>ص٩٧</small></h3>
   <p>تَتَكَوَّنُ الْجُمْلَةُ مِنْ <b>مُسْنَدٍ</b> وَ<b>مُسْنَدٍ إِلَيْهِ</b> وَأَحَدِ <b>الْمُتَعَلِّقَاتِ</b> إِنْ وُجِدَ (كَالْمَفْعُولِ وَالظَّرْفِ وَالْمَصْدَرِ وَالْجَارِّ وَالْمَجْرُورِ). وَالْمَقَامُ هُوَ الَّذِي يُحَدِّدُ نَوْعَ التَّرْكِيبِ الَّذِي يَسْتَعْمِلُهُ الْمُتَكَلِّمُ.</p>
@@ -200,12 +285,12 @@
   <div class="sy q">﴿سَوَاءٌ عَلَيْكُمْ أَدَعَوْتُمُوهُمْ أَمْ <b>أَنْتُمْ صَامِتُونَ</b>﴾ [الأعراف: ١٩٣] <span class="n">— الصَّمْتُ اسْمِيَّةٌ (عَادَتُهُمْ)، وَالدُّعَاءُ فِعْلِيَّةٌ (غَيْرُ مُعْتَادٍ).</span> &nbsp;·&nbsp; ﴿قَالُوا <b>سَلَامًا</b> قَالَ <b>سَلَامٌ</b>﴾ [هود: ٦٩] <span class="n">— تَحِيَّةُ إِبْرَاهِيمَ اسْمِيَّةٌ فَهِيَ أَحْسَنُ مِنْ تَحِيَّتِهِمْ.</span></div>
 
   <div class="idn"><b>Poin ujian:</b> (1) Musnad: <i>mufrad</i> (sekadar mengabarkan) &middot; <i>jumlah sababiyyah</i> (dhamir kembali ke mubtada&rsquo; tapi bukan musnad ilaih; menyambung dengan leluhur) &middot; <i>jumlah ghairu sababiyyah</i> (menguatkan hukum). (2) Fi&rsquo;l = hudus &amp; tajaddud (+zaman); ism = tsubut &amp; dawam. (3) Jumlah ismiyyah lebih kuat (akad) daripada fi&rsquo;liyyah. Syahid kunci: <i>yarzuqukum</i>, <i>basith</i>, <i>amanna</i> vs <i>inna ma&rsquo;akum</i>.</div>
-  <div class="pf"><a href="#p1">↑ الفهرس</a><span>2 / 15</span></div>
+  <div class="pf"><a href="#p1">‹ Hal 1</a><a href="#p1">☰ Daftar isi</a><span class="pn">2 / 15</span><a href="#p3">Hal 3 ›</a></div>
 </section>
 
 <!-- ============ ٣: الموضوع ٢ — التعريف ============ -->
 <section class="lembar" id="p3">
-  <div class="lh"><div class="no">٢</div><div class="lh-t"><div class="jd">التَّعْرِيفُ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(تَعْرِيفُ الْمُسْنَدِ إِلَيْهِ)</span></div><div class="idn-t">Ta&rsquo;rif: enam cara memakrifatkan musnad ilaih &amp; tujuan balaghinya</div></div><div class="mr">ف٢ · ص١١٠–١٣٤</div></div>
+  <div class="lh"><div class="no">٢</div><div class="lh-t"><div class="jd">التَّعْرِيفُ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(تَعْرِيفُ الْمُسْنَدِ إِلَيْهِ)</span></div><div class="mr">ف٢ · ص١١٠–١٣٤</div><div class="idn-t">Ta&rsquo;rif: enam cara memakrifatkan musnad ilaih &amp; tujuan balaghinya</div></div></div>
 
   <p>يَرِدُ الْمُسْنَدُ إِلَيْهِ مَعْرِفَةً وَنَكِرَةً، وَلِكُلٍّ مَقَامٌ يَقْتَضِيهِ. وَيُعَرَّفُ: <b>بِنَفْسِ اللَّفْظِ</b> (الْعَلَمِيَّةُ)، أَوْ <b>بِقَرِينَةِ</b> التَّكَلُّمِ وَالْخِطَابِ وَالْغَيْبَةِ (الضَّمَائِرُ)، أَوْ بِقَرِينَةٍ <b>حِسِّيَّةٍ</b> (الْإِشَارَةُ)، أَوْ بِنِسْبَةٍ <b>مَعْهُودَةٍ</b> (الْمَوْصُولُ)، أَوْ بِحَرْفٍ (أَلْ)، أَوْ بِإِضَافَةٍ مَعْنَوِيَّةٍ.</p>
 
@@ -235,12 +320,12 @@
   <div class="warn"><b>تَنْبِيهٌ:</b> الْغَرَضُ الَّذِي لَهُ الْأَوْلَوِيَّةُ فِي التَّحْلِيلِ هُوَ «<b>مَا الَّذِي تُفِيدُهُ هَذِهِ الصِّيغَةُ هُنَا وَلَا يُفِيدُهُ غَيْرُهَا؟</b>» — قَارِنْ دَائِمًا بِالْبَدِيلِ (مِثْلَ: «وَرَاوَدَتْهُ امْرَأَةُ الْعَزِيزِ» بَدَلَ الْمَوْصُولِ).</div>
 
   <div class="idn"><b>Poin ujian:</b> Enam cara ta&rsquo;rif beserta tujuan khasnya: <i>dhamir</i> (mutakallim: uns/fakhr; mukhathab: &lsquo;itab; ghaib: sudah disebut), <i>&lsquo;alam</i> (menghadirkan dzat, ta&rsquo;zhim/ihanah lewat kunyah &amp; laqab, tabarruk, tafa&rsquo;ul/tathayyur), <i>maushul</i> (taqrir, istihjan, tanbih, iimaa&rsquo; ke wajh bina&rsquo; khabar, tafkhim), <i>isyarah</i> (kamal tamyiz, ta&rsquo;zhim/tahqir, tajsid), <i>al</i> (&lsquo;ahd/jins/istighraq), <i>idhafah</i> (ijaz dsb).</div>
-  <div class="pf"><a href="#p1">↑ الفهرس</a><span>3 / 15</span></div>
+  <div class="pf"><a href="#p2">‹ Hal 2</a><a href="#p1">☰ Daftar isi</a><span class="pn">3 / 15</span><a href="#p4">Hal 4 ›</a></div>
 </section>
 
 <!-- ============ ٤: الموضوع ٢ — التنكير ============ -->
 <section class="lembar" id="p4">
-  <div class="lh"><div class="no">٢</div><div class="lh-t"><div class="jd">التَّنْكِيرُ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(تَنْكِيرُ الْمُسْنَدِ إِلَيْهِ · تَنْكِيرُ الْمُسْنَدِ وَتَعْرِيفُهُ)</span></div><div class="idn-t">Tankir musnad ilaih; tankir &amp; ta&rsquo;rif musnad</div></div><div class="mr">ف٢ ص١٣٤ · ف٣ ص١٨٨</div></div>
+  <div class="lh"><div class="no">٢</div><div class="lh-t"><div class="jd">التَّنْكِيرُ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(تَنْكِيرُ الْمُسْنَدِ إِلَيْهِ · تَنْكِيرُ الْمُسْنَدِ وَتَعْرِيفُهُ)</span></div><div class="mr">ف٢ ص١٣٤ · ف٣ ص١٨٨</div><div class="idn-t">Tankir musnad ilaih; tankir &amp; ta&rsquo;rif musnad</div></div></div>
 
   <h3 class="s">أ) تَنْكِيرُ الْمُسْنَدِ إِلَيْهِ <small>ص١٣٤</small></h3>
   <p>يَأْتِي الْمُسْنَدُ إِلَيْهِ نَكِرَةً لِإِفَادَةِ أَنَّهُ <b>فَرْدٌ غَيْرُ مُعَيَّنٍ</b> مِنْ أَفْرَادِ جِنْسِهِ، أَوْ لِإِفَادَةِ <b>النَّوْعِيَّةِ</b> (جَاءَنِي رَجُلٌ: لَا رَجُلَانِ / لَا امْرَأَةٌ). وَقَدْ تَتَمَحَّضُ لِلْعَدَدِ إِذَا وُصِفَتْ بِهِ (﴿إِلَهَيْنِ اثْنَيْنِ﴾ [النحل: ٥١])، وَلِلنَّوْعِيَّةِ (﴿وَمَا مِنْ دَابَّةٍ فِي الْأَرْضِ وَلَا طَائِرٍ يَطِيرُ بِجَنَاحَيْهِ﴾ [الأنعام: ٣٨]). وَمِنْ أَغْرَاضِهِ الْبَلَاغِيَّةِ:</p>
@@ -272,12 +357,12 @@
   <div class="rule"><b>قَاعِدَةٌ:</b> النَّكِرَةُ مُسْنَدًا إِلَيْهِ = <b>فَرْدِيَّةٌ/نَوْعِيَّةٌ أَصْلًا</b>، ثُمَّ تَعْظِيمٌ أَوْ تَحْقِيرٌ أَوْ تَكْثِيرٌ أَوْ تَقْلِيلٌ بِالسِّيَاقِ. وَالْمُسْنَدُ النَّكِرَةُ = <b>إِخْبَارٌ مُجَرَّدٌ</b> (أَوْ تَفْخِيمٌ/تَحْقِيرٌ)، وَالْمُسْنَدُ الْمُعَرَّفُ = <b>عَهْدٌ أَوْ قَصْرٌ</b>.</div>
 
   <div class="idn"><b>Poin ujian:</b> Tankir musnad ilaih: fard ghairu mu&rsquo;ayyan (tanpa tujuan menentukan), ta&rsquo;zhim, tahqir, taktsir, taqlil (bisa bergabung: <i>hajib</i>). Tankir musnad: tidak bermaksud qashr/&lsquo;ahd, tafkhim (<i>hudan</i>), tahqir. Ta&rsquo;rif musnad: &lsquo;ahd (<i>Zaid al-munthaliq</i>) dan qashr idda&rsquo;i (<i>Zaid asy-syair</i>). Kesalahan klasik: <i>Zaid al-munthaliq wa &lsquo;Amr</i> (tanaqudh).</div>
-  <div class="pf"><a href="#p1">↑ الفهرس</a><span>4 / 15</span></div>
+  <div class="pf"><a href="#p3">‹ Hal 3</a><a href="#p1">☰ Daftar isi</a><span class="pn">4 / 15</span><a href="#p5">Hal 5 ›</a></div>
 </section>
 
 <!-- ============ ٥: الموضوع ٣ ============ -->
 <section class="lembar" id="p5">
-  <div class="lh"><div class="no">٣</div><div class="lh-t"><div class="jd">الذِّكْرُ وَالْحَذْفُ</div><div class="idn-t">Dzikr &amp; hadzf: musnad ilaih dan musnad</div></div><div class="mr">ف٢ ص٩٧–١١٠ · ف٣ ص١٦٧–١٨٣</div></div>
+  <div class="lh"><div class="no">٣</div><div class="lh-t"><div class="jd">الذِّكْرُ وَالْحَذْفُ</div><div class="mr">ف٢ ص٩٧–١١٠ · ف٣ ص١٦٧–١٨٣</div><div class="idn-t">Dzikr &amp; hadzf: musnad ilaih dan musnad</div></div></div>
 
   <h3 class="s">أ) حَذْفُ الْمُسْنَدِ إِلَيْهِ <small>ص٩٧–١٠٧</small></h3>
   <p><b>شَرْطَا كُلِّ حَذْفٍ:</b> ١) <b>قَرِينَةٌ</b> تَدُلُّ عَلَى الْمَحْذُوفِ، ٢) <b>سِرٌّ بَلَاغِيٌّ</b> يُرَجِّحُهُ عَلَى الذِّكْرِ. <b>وَثَلَاثُ مَزَايَا</b> وَرَاءَ كُلِّ حَذْفٍ: <b>الْإِيجَازُ</b> · <b>إِثَارَةُ خَيَالِ الْمُخَاطَبِ</b> وَإِيقَاظُ مَشَاعِرِهِ · <b>الِاحْتِرَازُ عَنِ الْعَبَثِ بِنَاءً عَلَى الظَّاهِرِ</b>. قَالَ عَبْدُ الْقَاهِرِ: «هُوَ بَابٌ دَقِيقُ الْمَسْلَكِ، لَطِيفُ الْمَأْخَذِ، عَجِيبُ الْأَمْرِ، شَبِيهٌ بِالسِّحْرِ».</p>
@@ -312,12 +397,12 @@
   <p>التَّعْرِيضُ بِغَبَاوَةِ السَّامِعِ (<span class="q-t">﴿قَالَ بَلْ فَعَلَهُ كَبِيرُهُمْ هَذَا﴾ [الأنبياء: ٦٣]</span>) · ضَعْفُ التَّعْوِيلِ عَلَى الْقَرِينَةِ (عَنْتَرَةُ أَشْجَعُ الْجَاهِلِيِّينَ وَحَاتِمٌ أَجْوَدُهُمْ) · تَعَيُّنُ كَوْنِهِ اسْمًا (ثُبُوتٌ) أَوْ فِعْلًا (تَجَدُّدٌ): <span class="c-t">زَيْدٌ مُنْطَلِقٌ وَعَمْرٌو يَنْطَلِقُ</span> · التَّعَجُّبُ مِنْ شَأْنِ الْمُسْنَدِ إِلَيْهِ · زِيَادَةُ التَّقْرِيرِ (<span class="q-t">﴿لَيَقُولُنَّ خَلَقَهُنَّ الْعَزِيزُ الْعَلِيمُ﴾ [الزخرف: ٩]</span>).</p>
 
   <div class="idn"><b>Poin ujian:</b> Syarat hadzf = qarinah + sirr balaghi. Tiga faedah umum: ijaz, membangkitkan imajinasi mukhathab, menghindari &lsquo;abats. Sirr hadzf musnad ilaih: atlal/madh/fakhr, dhiq al-maqam, ta&rsquo;ayyun, zhuhur, ittiba&rsquo; isti&rsquo;mal, bina&rsquo; lil-maf&rsquo;ul. Dzikr: taqrir, tasjil, ithalah, taladzdzudz, ta&rsquo;ridh bi-ghabawah. Hadzf musnad: dhiq, ta&rsquo;zhim, ittiba&rsquo; isti&rsquo;mal, ta&rsquo;kid/ikhtishash, bina&rsquo; kalam di atas satu kata.</div>
-  <div class="pf"><a href="#p1">↑ الفهرس</a><span>5 / 15</span></div>
+  <div class="pf"><a href="#p4">‹ Hal 4</a><a href="#p1">☰ Daftar isi</a><span class="pn">5 / 15</span><a href="#p6">Hal 6 ›</a></div>
 </section>
 
 <!-- ============ ٦: الموضوع ٤ (أ) ============ -->
 <section class="lembar" id="p6">
-  <div class="lh"><div class="no">٤</div><div class="lh-t"><div class="jd">التَّقْدِيمُ وَالتَّأْخِيرُ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(١) تَقْدِيمُ الْمُسْنَدِ إِلَيْهِ</span></div><div class="idn-t">Taqdim wa ta&rsquo;khir (1): mendahulukan musnad ilaih</div></div><div class="mr">ف٢ · ص١٥١–١٦٥</div></div>
+  <div class="lh"><div class="no">٤</div><div class="lh-t"><div class="jd">التَّقْدِيمُ وَالتَّأْخِيرُ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(١) تَقْدِيمُ الْمُسْنَدِ إِلَيْهِ</span></div><div class="mr">ف٢ · ص١٥١–١٦٥</div><div class="idn-t">Taqdim wa ta&rsquo;khir (1): mendahulukan musnad ilaih</div></div></div>
 
   <p>الْمُبْتَدَأُ رُتْبَتُهُ التَّقْدِيمُ، وَالْفَاعِلُ رُتْبَتُهُ التَّأْخِيرُ؛ فَإِذَا قُدِّمَ الْمُسْنَدُ إِلَيْهِ عَلَى خَبَرِهِ الْفِعْلِيِّ — نَحْوَ «مَا أَنَا فَعَلْتُ» وَ«أَنَا مَا فَعَلْتُ» وَ«أَنَا فَعَلْتُ» — فَلِأَسْرَارٍ بَلَاغِيَّةٍ، وَأَهَمُّهَا <b>الِاخْتِصَاصُ</b> أَوِ <b>التَّوْكِيدُ وَتَقْوِيَةُ الْحُكْمِ</b>.</p>
 
@@ -348,12 +433,12 @@
     <tr><td><b>نَفْيٌ + كُلٌّ</b></td><td><b>سَلْبُ الْعُمُومِ:</b> ثُبُوتُ الْبَعْضِ وَنَفْيُ الْبَعْضِ (لِأَنَّ الْكُلِّيَّةَ قَيْدٌ، وَالنَّفْيُ إِذَا اتَّجَهَ إِلَى مُقَيَّدٍ انْصَبَّ عَلَى الْقَيْدِ).</td><td><span class="b-t"><b>مَا كُلُّ</b> مَا يَتَمَنَّى الْمَرْءُ يُدْرِكُهُ</span> · مَا جَاءَ كُلُّ الْقَوْمِ</td></tr>
   </table></div>
   <div class="idn"><b>Poin ujian:</b> <i>Ma ana qultu</i> = ikhtishash (menafikan dari yang didahulukan, menetapkan untuk selainnya) &mdash; tidak boleh diikuti <i>wa la ghairi</i>. Taqdim musnad ilaih pada itsbat = ikhtishash <u>atau</u> taukid (ditentukan siyaq). <i>Kullu&hellip; lam</i> = &lsquo;umum as-salb; <i>lam&hellip; kullu</i> = salb al-&lsquo;umum. Enam maqam taukid: ingkar, takdzib, mustab&rsquo;ad, gharib, wa&rsquo;d, madh/fakhr/ritsa&rsquo;.</div>
-  <div class="pf"><a href="#p1">↑ الفهرس</a><span>6 / 15</span></div>
+  <div class="pf"><a href="#p5">‹ Hal 5</a><a href="#p1">☰ Daftar isi</a><span class="pn">6 / 15</span><a href="#p7">Hal 7 ›</a></div>
 </section>
 
 <!-- ============ ٧: الموضوع ٤ (ب) ============ -->
 <section class="lembar" id="p7">
-  <div class="lh"><div class="no">٤</div><div class="lh-t"><div class="jd">التَّقْدِيمُ وَالتَّأْخِيرُ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(٢) تَقْدِيمُ الْمُسْنَدِ وَالْمُتَعَلِّقَاتِ</span></div><div class="idn-t">Taqdim wa ta&rsquo;khir (2): musnad dan muta&rsquo;alliqat (maf&rsquo;ul, jar-majrur, dll.)</div></div><div class="mr">ف٣ ص١٩٤ · ف٤ ص٢٣٧–٢٤٥</div></div>
+  <div class="lh"><div class="no">٤</div><div class="lh-t"><div class="jd">التَّقْدِيمُ وَالتَّأْخِيرُ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(٢) تَقْدِيمُ الْمُسْنَدِ وَالْمُتَعَلِّقَاتِ</span></div><div class="mr">ف٣ ص١٩٤ · ف٤ ص٢٣٧–٢٤٥</div><div class="idn-t">Taqdim wa ta&rsquo;khir (2): musnad dan muta&rsquo;alliqat (maf&rsquo;ul, jar-majrur, dll.)</div></div></div>
 
   <h3 class="s">أ) تَقْدِيمُ الْمُسْنَدِ <small>ص١٩٤ — الْأَصْلُ تَأَخُّرُهُ عَنِ الْمُبْتَدَإِ</small></h3>
   <div class="tbl-wrap"><table class="tbl nofirst">
@@ -377,12 +462,12 @@
   <p>الْأَصْلُ: الْفَاعِلُ قَبْلَ الْمَفْعُولِ، وَالْأَوَّلُ قَبْلَ الثَّانِي. وَيُخَالَفُ لِأَسْرَارٍ: <b>١)</b> انْشِغَالُ النَّاسِ بِالْمَفْعُولِ (قَتَلَ الْخَارِجِيَّ عَمْرٌو) · <b>٢)</b> <b>عِنَايَةٌ وَاهْتِمَامٌ بِحَسَبِ الْمَقَامِ:</b> <span class="q-t">﴿نَحْنُ نَرْزُقُكُمْ وَإِيَّاهُمْ﴾ [الأنعام: ١٥١]</span> (لِلْفُقَرَاءِ «مِنْ إِمْلَاقٍ» فَرِزْقُهُمْ أَهَمُّ) مُقَابِلَ <span class="q-t">﴿نَحْنُ نَرْزُقُهُمْ وَإِيَّاكُمْ﴾ [الإسراء: ٣١]</span> (لِلْأَغْنِيَاءِ «خَشْيَةَ إِمْلَاقٍ» فَرِزْقُ الْأَوْلَادِ هُوَ الْمَطْلُوبُ) · <b>٣)</b> أَنَّ تَأْخِيرَهُ يُخِلُّ بِالْمَعْنَى: <span class="q-t">﴿رَجُلٌ مُؤْمِنٌ <b>مِنْ آلِ فِرْعَوْنَ</b> يَكْتُمُ إِيمَانَهُ﴾ [غافر: ٢٨]</span> (لَوْ أُخِّرَ لَتُوُهِّمَ تَعَلُّقُهُ بِـ«يَكْتُمُ») · <b>٤)</b> الِاخْتِصَاصُ · <b>٥)</b> التَّبْكِيتُ وَالتَّوْبِيخُ: <span class="q-t">﴿وَجَعَلُوا <b>لِلَّهِ</b> شُرَكَاءَ الْجِنَّ﴾ [الأنعام: ١٠٠]</span> (مَحَلُّ الْإِنْكَارِ «لِلَّهِ» فَقُدِّمَ) · <b>٦)</b> الْمُحَافَظَةُ عَلَى الْفَاصِلَةِ وَالنَّسَقِ · <b>٧)</b> فَضْلُ الْمُقَدَّمِ.</p>
 
   <div class="idn"><b>Poin ujian:</b> Taqdim musnad: qashr (<i>lakum dinukum</i>), tanbih bahwa ia khabar bukan na&rsquo;t, tasywiq, tafa&rsquo;ul, ta&rsquo;allum. Taqdim maf&rsquo;ul/jar-majrur &lsquo;ala al-&lsquo;amil = ikhtishash (+ taukid/ihtimam/fashilah). Pola <i>zaidan a&lsquo;rafthu</i>: mufassir sesudah = ikhtishash, sebelum = taukid. Taqdim sebagian muta&rsquo;alliq atas sebagian: ihtimam sesuai maqam (<i>nahnu narzuqukum wa iyyahum</i> vs <i>wa iyyakum</i>), mencegah salah paham, tabkit.</div>
-  <div class="pf"><a href="#p1">↑ الفهرس</a><span>7 / 15</span></div>
+  <div class="pf"><a href="#p6">‹ Hal 6</a><a href="#p1">☰ Daftar isi</a><span class="pn">7 / 15</span><a href="#p8">Hal 8 ›</a></div>
 </section>
 
 <!-- ============ ٨: الموضوع ٥ ============ -->
 <section class="lembar" id="p8">
-  <div class="lh"><div class="no">٥</div><div class="lh-t"><div class="jd">التَّقْيِيدُ بِالْمَفْعُولِ وَالشَّرْطِ</div><div class="idn-t">Taqyid fi&rsquo;l dengan maf&rsquo;ul &amp; syarth (in, idza, law)</div></div><div class="mr">ف٤ ص٢١٧–٢٣٧ · ف٣ ص١٩٧–٢١٤</div></div>
+  <div class="lh"><div class="no">٥</div><div class="lh-t"><div class="jd">التَّقْيِيدُ بِالْمَفْعُولِ وَالشَّرْطِ</div><div class="mr">ف٤ ص٢١٧–٢٣٧ · ف٣ ص١٩٧–٢١٤</div><div class="idn-t">Taqyid fi&rsquo;l dengan maf&rsquo;ul &amp; syarth (in, idza, law)</div></div></div>
 
   <h3 class="s">أ) تَقْيِيدُ الْفِعْلِ بِمَفْعُولٍ وَنَحْوِهِ <small>ص٢١٧</small></h3>
   <p>الْفِعْلُ الْمُطْلَقُ: خَبَرٌ عَنْ وُقُوعِ الْحَدَثِ فَقَطْ (وَقَعَ ضَرْبٌ). وَمَعَ الْفَاعِلِ: نِسْبَةُ الْحَدَثِ إِلَيْهِ. وَمَعَ الْمَفْعُولِ: <b>الْتِبَاسُ الْحَدَثِ الْوَاقِعِ مِنَ الْفَاعِلِ بِالْمَفْعُولِ</b> وَوُقُوعُهُ عَلَيْهِ — «هُوَ يُعْطِي الدَّنَانِيرَ» بَيَانٌ لِجِنْسِ الْمُعْطَى لَا لِلْإِعْطَاءِ فِي نَفْسِهِ (عَبْدُ الْقَاهِرِ). وَالْغَرَضُ مِنَ الْقُيُودِ: <b>تَرْبِيَةُ الْفَائِدَةِ</b> أَيْ تَكْثِيرُهَا؛ كُلَّمَا زِدْتَ قَيْدًا ازْدَادَتِ الْفَائِدَةُ، وَالْمَقَامُ هُوَ الَّذِي يَقْتَضِيهِ.</p>
@@ -416,12 +501,12 @@
   <p><b>الْمَاضِي مَعَ إِنْ</b> (ص٢٠٩): لِإِبْرَازِ غَيْرِ الْحَاصِلِ فِي صُورَةِ الْحَاصِلِ: <b>التَّفَاؤُلُ</b> (إِنْ ظَفِرْنَا بِالْأَعْدَاءِ تَحَقَّقَ الْأَمَانُ) · <b>التَّعْرِيضُ بِمَا هُوَ وَاقِعٌ</b> (﴿فَإِنْ زَلَلْتُمْ مِنْ بَعْدِ مَا جَاءَتْكُمُ الْبَيِّنَاتُ﴾ [البقرة: ٢٠٩]) · <b>الرَّغْبَةُ فِي وُقُوعِ الشَّرْطِ</b> (﴿إِنْ أَرَدْنَ تَحَصُّنًا﴾ [النور: ٣٣]) · الْإِشَارَةُ إِلَى وُقُوعِهِ لَا مَحَالَةَ. &nbsp;<b>لَوْ</b> (ص٢١٢) لَا تَدْخُلُ عَلَى الْمُضَارِعِ إِلَّا لِنُكْتَةٍ: <b>اسْتِمْرَارُ الْفِعْلِ فِيمَا مَضَى</b> (﴿لَوْ يُطِيعُكُمْ فِي كَثِيرٍ مِنَ الْأَمْرِ لَعَنِتُّمْ﴾ [الحجرات: ٧]) أَوْ <b>تَنْزِيلُهُ مَنْزِلَةَ الْمَاضِي</b> لِتَحَقُّقِ الْوُقُوعِ (﴿وَلَوْ تَرَى إِذْ وُقِفُوا عَلَى النَّارِ﴾ [الأنعام: ٢٧]).</p>
 
   <div class="idn"><b>Poin ujian:</b> Taqyid maf&rsquo;ul = tarbiyat al-fa&rsquo;idah. Hadzf maf&rsquo;ul: itsbat makna untuk fa&rsquo;il tanpa maf&rsquo;ul tertentu (<i>yu&rsquo;thi wa yamna&rsquo;</i>), idhah ba&rsquo;da ibham, ta&rsquo;mim, istihjan, ikhtishar, ta&rsquo;ayyun, shaun al-lisan. <i>Idza</i> = pasti terjadi (biasanya fi&rsquo;l madhi); <i>in</i> = ragu/jarang (mudhari&rsquo;); <i>law</i> = madhi, imtina&rsquo; syarth wa jawab. <i>In</i> menggantikan <i>idza</i>: istib&rsquo;ad/taubikh; madhi setelah <i>in</i>: tafa&rsquo;ul/ta&rsquo;ridh/raghbah.</div>
-  <div class="pf"><a href="#p1">↑ الفهرس</a><span>8 / 15</span></div>
+  <div class="pf"><a href="#p7">‹ Hal 7</a><a href="#p1">☰ Daftar isi</a><span class="pn">8 / 15</span><a href="#p9">Hal 9 ›</a></div>
 </section>
 
 <!-- ============ ٩: الموضوعان ٦ و٧ ============ -->
 <section class="lembar" id="p9">
-  <div class="lh"><div class="no">٦</div><div class="lh-t"><div class="jd">التَّخْصِيصُ بِالْإِضَافَةِ وَالْوَصْفِ</div><div class="idn-t">Takhshish musnad dengan idhafah &amp; washf</div></div><div class="mr">ف٣ ص١٩٣ · ف٢ ص١٤١</div></div>
+  <div class="lh"><div class="no">٦</div><div class="lh-t"><div class="jd">التَّخْصِيصُ بِالْإِضَافَةِ وَالْوَصْفِ</div><div class="mr">ف٣ ص١٩٣ · ف٢ ص١٤١</div><div class="idn-t">Takhshish musnad dengan idhafah &amp; washf</div></div></div>
 
   <p>الْغَرَضُ مِنْ تَخْصِيصِ الْمُسْنَدِ بِالْوَصْفِ أَوْ بِالْإِضَافَةِ <b>تَرْبِيَةُ الْفَائِدَةِ وَتَكْثِيرُهَا</b>، وَجَعْلُهَا أَتَمَّ وَأَكْمَلَ — لِأَنَّ <b>زِيَادَةَ الْمَبْنَى تَدُلُّ عَلَى كَثْرَةِ الْمَعْنَى</b>. <span class="c-t">امْرُؤُ الْقَيْسِ شَاعِرٌ <b>فَارِسٌ</b></span> (وَصْفٌ) · <span class="c-t">زُهَيْرٌ شَاعِرُ <b>حِكْمَةٍ</b></span> (إِضَافَةٌ).</p>
   <div class="cols">
@@ -431,7 +516,7 @@
   <div class="sy q">﴿مَا كَانَ مُحَمَّدٌ <b>أَبَا أَحَدٍ مِنْ رِجَالِكُمْ</b> وَلَكِنْ <b>رَسُولَ اللَّهِ وَخَاتَمَ النَّبِيِّينَ</b>﴾ [الأحزاب: ٤٠] <span class="n">— خُصِّصَ الْمُسْنَدُ بِالْإِضَافَةِ لِتَكْثِيرِ الْفَائِدَةِ، ثُمَّ عُرِّفَ بِالْإِضَافَةِ لِلتَّعْظِيمِ وَشُهْرَةِ الِاتِّصَافِ.</span></div>
   <p><b>وَوَصْفُ الْمُسْنَدِ إِلَيْهِ</b> (ص١٤١) لِأَغْرَاضٍ: كَشْفُ الْمَوْصُوفِ وَتَفْسِيرُهُ · التَّخْصِيصُ (تَحْدِيدُهُ وَرَفْعُ احْتِمَالِ غَيْرِهِ فِي الْمَعَارِفِ، وَتَقْلِيلُ الِاشْتِرَاكِ فِي النَّكِرَاتِ: <span class="c-t">زَيْدٌ التَّاجِرُ حَضَرَ</span>) · الْإِشْعَارُ بِمَدْحٍ · الْبَيَانُ وَتَحْدِيدُ الْمُرَادِ · الْتِرَحُّمُ وَطَلَبُ الْمَغْفِرَةِ.</p>
 
-  <div class="lh" style="margin-top:0.7rem"><div class="no">٧</div><div class="lh-t"><div class="jd">التَّأْكِيدُ</div><div class="idn-t">Ta&rsquo;kid: adhrub al-khabar, takhrij &lsquo;ala khilaf muqtadha, taukid tabi&rsquo;, taukid dengan taqdim</div></div><div class="mr">ف١ ص٤٤–٦٠ · ف٢ ص١٤٣، ١٥٧</div></div>
+  <div class="lh" style="margin-top:0.7rem"><div class="no">٧</div><div class="lh-t"><div class="jd">التَّأْكِيدُ</div><div class="mr">ف١ ص٤٤–٦٠ · ف٢ ص١٤٣، ١٥٧</div><div class="idn-t">Ta&rsquo;kid: adhrub al-khabar, takhrij &lsquo;ala khilaf muqtadha, taukid tabi&rsquo;, taukid dengan taqdim</div></div></div>
 
   <h3 class="s">أ) أَضْرُبُ الْخَبَرِ <small>ص٤٤ — الْمُؤَكِّدُ بِقَدْرِ حَالِ الْمُخَاطَبِ</small></h3>
   <div class="tbl-wrap"><table class="tbl nofirst">
@@ -453,12 +538,12 @@
   <p><b>تَقْدِيمُ الْمُسْنَدِ إِلَيْهِ</b> عَلَى الْخَبَرِ الْفِعْلِيِّ (ص١٥٤، ١٥٧ — انْظُرِ الصَّفْحَةَ ٦) · <b>ذِكْرُ الْمُسْنَدِ إِلَيْهِ وَتَكْرَارُهُ</b> لِزِيَادَةِ التَّقْرِيرِ (ص١٠٨) · <b>الْجُمْلَةُ الِاسْمِيَّةُ</b> أَكْدُ مِنَ الْفِعْلِيَّةِ (ص١٨٧) · <b>الْقُيُودُ</b> كَـ«بِعَيْنِي» فِي «رَأَيْتُهُ بِعَيْنِي» (ص٢١٨) · <b>ضَمِيرُ الْفَصْلِ</b> إِذَا كَانَ الْقَصْرُ مُفَادًا بِغَيْرِهِ (ص١٥٠).</p>
 
   <div class="idn"><b>Poin ujian:</b> Takhshish dengan washf/idhafah &rarr; memperbanyak faedah (<i>ziyadat al-mabna tadullu &lsquo;ala katsrat al-ma&rsquo;na</i>). Ta&rsquo;kid: tiga adhrub khabar (ibtida&rsquo;i/thalabi/inkari); mukhathab khali dzihn bisa dianggap ragu bila konteks mengundang tanya (<i>innahum mughraqun</i>); taukid tabi&rsquo; untuk mengangkat dugaan majaz/lupa dan mengukuhkan &lsquo;umum; <i>kull</i> = taukid (ma&rsquo;rifah) atau ta&rsquo;sis (nakirah).</div>
-  <div class="pf"><a href="#p1">↑ الفهرس</a><span>9 / 15</span></div>
+  <div class="pf"><a href="#p8">‹ Hal 8</a><a href="#p1">☰ Daftar isi</a><span class="pn">9 / 15</span><a href="#p10">Hal 10 ›</a></div>
 </section>
 
 <!-- ============ ١٠: الموضوع ٨ (أ) ============ -->
 <section class="lembar" id="p10">
-  <div class="lh"><div class="no">٨</div><div class="lh-t"><div class="jd">خُرُوجُ الْكَلَامِ عَلَى خِلَافِ مُقْتَضَى الظَّاهِرِ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(١)</span></div><div class="idn-t">Khuruj al-kalam &lsquo;ala khilaf muqtadha azh-zhahir (1): dhamir&harr;isim zhahir, mukhalafah shiyagh</div></div><div class="mr">ف٤ · ص٢٤٦–٢٥٣ · ٢٧٥–٢٨٠</div></div>
+  <div class="lh"><div class="no">٨</div><div class="lh-t"><div class="jd">خُرُوجُ الْكَلَامِ عَلَى خِلَافِ مُقْتَضَى الظَّاهِرِ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(١)</span></div><div class="mr">ف٤ · ص٢٤٦–٢٥٣ · ٢٧٥–٢٨٠</div><div class="idn-t">Khuruj al-kalam &lsquo;ala khilaf muqtadha azh-zhahir (1): dhamir&harr;isim zhahir, mukhalafah shiyagh</div></div></div>
 
   <h3 class="s">١) وَضْعُ الْمُضْمَرِ مَوْضِعَ الْمُظْهَرِ <small>ص٢٤٦</small></h3>
   <p>الْأَصْلُ فِي ضَمِيرِ الْغَائِبِ أَلَّا يُذْكَرَ إِلَّا إِذَا سَبَقَهُ مَرْجِعٌ لَفْظًا وَرُتْبَةً أَوْ أَحَدَهُمَا — وَلِذَا عِيبَ عَلَى النَّابِغَةِ: <span class="b-t">جَزَى رَبُّهُ عَنِّي عَدِيَّ بْنَ حَاتِمٍ</span> (عَوْدُ الضَّمِيرِ عَلَى مُتَأَخِّرٍ لَفْظًا وَرُتْبَةً: ضَعْفُ تَأْلِيفٍ). وَقَدْ يُخَالَفُ هَذَا الْأَصْلُ <b>لِلْإِيضَاحِ بَعْدَ الْإِبْهَامِ وَالتَّفْصِيلِ بَعْدَ الْإِجْمَالِ</b> حَتَّى يَتَمَكَّنَ الْمَعْنَى فِي النَّفْسِ:</p>
@@ -487,12 +572,12 @@
   </table></div>
 
   <div class="idn"><b>Poin ujian:</b> (a) Dhamir menggantikan isim zhahir: hanya bila ada <i>idhah ba&rsquo;da ibham</i> &mdash; <i>ni&rsquo;ma/bi&rsquo;sa</i> dan <i>dhamir asy-sya&rsquo;n</i> (tafkhim). (b) Isim zhahir/isyarah menggantikan dhamir: kamal &lsquo;inayah, ta&rsquo;ridh bi-ghabawah, kamal zhuhur, tamkin &amp; taqrir. (c) Mukhalafah shiyagh: <i>mustaqbal&rarr;madhi</i> (tahaqquq), <i>madhi&rarr;mudhari&rsquo;</i> (istihdhar ash-shurah), <i>&rarr;amr</i> (inayah/tahaddi).</div>
-  <div class="pf"><a href="#p1">↑ الفهرس</a><span>10 / 15</span></div>
+  <div class="pf"><a href="#p9">‹ Hal 9</a><a href="#p1">☰ Daftar isi</a><span class="pn">10 / 15</span><a href="#p11">Hal 11 ›</a></div>
 </section>
 
 <!-- ============ ١١: الموضوع ٨ (ب) ============ -->
 <section class="lembar" id="p11">
-  <div class="lh"><div class="no">٨</div><div class="lh-t"><div class="jd">خُرُوجُ الْكَلَامِ عَلَى خِلَافِ مُقْتَضَى الظَّاهِرِ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(٢)</span></div><div class="idn-t">Khuruj al-kalam (2): iltifat &amp; uslub al-hakim</div></div><div class="mr">ف٤ · ص٢٥٣–٢٧٤</div></div>
+  <div class="lh"><div class="no">٨</div><div class="lh-t"><div class="jd">خُرُوجُ الْكَلَامِ عَلَى خِلَافِ مُقْتَضَى الظَّاهِرِ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(٢)</span></div><div class="mr">ف٤ · ص٢٥٣–٢٧٤</div><div class="idn-t">Khuruj al-kalam (2): iltifat &amp; uslub al-hakim</div></div></div>
 
   <h3 class="s">٤) أُسْلُوبُ الِالْتِفَاتِ <small>ص٢٥٣</small></h3>
   <div class="cols">
@@ -523,12 +608,12 @@
   </div>
 
   <div class="idn"><b>Poin ujian:</b> Iltifat = berpindah antara takallum, khithab, ghaibah. Jumhur vs Sakaki (tambahan: bila <i>muqtadha azh-zhahir</i> adalah ungkapan lain). Enam bentuk, hafalkan syahidnya: <i>wa ma liya la a&rsquo;budu&hellip; wa ilaihi turja&rsquo;un</i>; <i>fashalli li rabbika</i>; <i>inna rabbi rahim wadud</i>; <i>fa in yashbiru</i>; <i>fa suqnahu</i>; <i>iyyaka na&rsquo;budu</i>. Uslub al-hakim: (1) membawa ucapan lawan bicara pada selain maksudnya (Hajjaj &ndash; Ibnul Qab&lsquo;atsa); (2) menjawab penanya dengan yang lebih penting baginya (<i>al-ahillah</i>, <i>madza yunfiqun</i>).</div>
-  <div class="pf"><a href="#p1">↑ الفهرس</a><span>11 / 15</span></div>
+  <div class="pf"><a href="#p10">‹ Hal 10</a><a href="#p1">☰ Daftar isi</a><span class="pn">11 / 15</span><a href="#p12">Hal 12 ›</a></div>
 </section>
 
 <!-- ============ ١٢: الموضوع ٩ ============ -->
 <section class="lembar" id="p12">
-  <div class="lh"><div class="no">٩</div><div class="lh-t"><div class="jd">نُصُوصٌ تَطْبِيقِيَّةٌ عَلَى الْأَسَالِيبِ السَّابِقَةِ فِي النَّصِّ الْوَاحِدِ</div><div class="idn-t">Teks aplikatif: banyak uslub dalam satu teks (semuanya dari syahid kitab)</div></div><div class="mr">تَطْبِيقٌ</div></div>
+  <div class="lh"><div class="no">٩</div><div class="lh-t"><div class="jd">نُصُوصٌ تَطْبِيقِيَّةٌ عَلَى الْأَسَالِيبِ السَّابِقَةِ فِي النَّصِّ الْوَاحِدِ</div><div class="mr">تَطْبِيقٌ</div><div class="idn-t">Teks aplikatif: banyak uslub dalam satu teks (semuanya dari syahid kitab)</div></div></div>
 
   <div class="rule"><b>خُطُوَاتُ التَّحْلِيلِ الْبَلَاغِيِّ:</b> ١) اقْرَأِ <b>الْمَقَامَ</b> وَحَالَ الْمُخَاطَبِ (خَالِي الذِّهْنِ / مُتَرَدِّدٌ / مُنْكِرٌ). ٢) <b>الْمُسْنَدُ إِلَيْهِ:</b> مَعْرِفَةٌ أَمْ نَكِرَةٌ؟ بِأَيِّ طَرِيقٍ؟ مَذْكُورٌ أَمْ مَحْذُوفٌ؟ مُقَدَّمٌ أَمْ مُؤَخَّرٌ؟ ٣) <b>الْمُسْنَدُ:</b> فِعْلٌ أَمِ اسْمٌ؟ مُفْرَدٌ أَمْ جُمْلَةٌ؟ ٤) <b>الْمُتَعَلِّقَاتُ:</b> قُيُودٌ، شَرْطٌ، حَذْفُ مَفْعُولٍ، تَقْدِيمٌ. ٥) هَلْ <b>خَرَجَ الْكَلَامُ</b> عَنْ مُقْتَضَى الظَّاهِرِ؟ ثُمَّ <b>قَارِنْ بِالْبَدِيلِ</b> وَاذْكُرِ السِّرَّ الْبَلَاغِيَّ.</div>
 
@@ -556,12 +641,12 @@
     <li>الْجُمْلَتَانِ فِعْلِيَّتَانِ مَاضِيَتَانِ (حُدُوثٌ)، وَ«نَارًا» نَكِرَةٌ لِلتَّعْظِيمِ وَالتَّهْوِيلِ.</li>
   </ul>
   <div class="idn"><b>Poin ujian:</b> Dalam soal analisis, jawab dengan pola: <i>(1) sebutkan uslub &rarr; (2) rujukan kaidah &rarr; (3) bandingkan dengan bentuk pengganti &rarr; (4) sirr balaghi sesuai maqam</i>. Empat teks di atas adalah contoh siap pakai: <i>Yasin 20&ndash;22</i> (tankir, taqdim, maushul, iltifat), <i>Al-Baqarah 14&ndash;15</i> (ismiyyah/fi&rsquo;liyyah, taqdim, inna, innama), <i>Fathir 9</i> (mudhari&rsquo; menggantikan madhi, iltifat), <i>bait Mutanabbi</i> (ikhtishash dengan <i>ma ana&hellip;</i>).</div>
-  <div class="pf"><a href="#p1">↑ الفهرس</a><span>12 / 15</span></div>
+  <div class="pf"><a href="#p11">‹ Hal 11</a><a href="#p1">☰ Daftar isi</a><span class="pn">12 / 15</span><a href="#p13">Hal 13 ›</a></div>
 </section>
 
 <!-- ============ ١٣: الموضوع ١٠ (أ) ============ -->
 <section class="lembar" id="p13">
-  <div class="lh"><div class="no">١٠</div><div class="lh-t"><div class="jd">الْقَصْرُ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(١) تَعْرِيفُهُ · أَرْكَانُهُ · أَنْوَاعُهُ</span></div><div class="idn-t">Qashr (1): ta&rsquo;rif, arkan, anwa&rsquo; &mdash; rujukan: Mulakhkhas al-Balaghah</div></div><div class="mr">الْمُلَخَّصُ · ص١٣–٢١</div></div>
+  <div class="lh"><div class="no">١٠</div><div class="lh-t"><div class="jd">الْقَصْرُ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(١) تَعْرِيفُهُ · أَرْكَانُهُ · أَنْوَاعُهُ</span></div><div class="mr">الْمُلَخَّصُ · ص١٣–٢١</div><div class="idn-t">Qashr (1): ta&rsquo;rif, arkan, anwa&rsquo; &mdash; rujukan: Mulakhkhas al-Balaghah</div></div></div>
 
   <h3 class="s">١) تَعْرِيفُهُ</h3>
   <p><b>لُغَةً:</b> الْحَبْسُ؛ قَصَرْتُهُ أَيْ حَبَسْتُهُ، كَقَوْلِهِ تَعَالَى: ﴿حُورٌ <b>مَقْصُورَاتٌ</b> فِي الْخِيَامِ﴾ [الرحمن: ٧٢] أَيْ مَحْبُوسَاتٌ قَصَرْنَ نَظَرَهُنَّ عَلَى أَزْوَاجِهِنَّ. <b>اصْطِلَاحًا:</b> <b>تَخْصِيصُ شَيْءٍ بِشَيْءٍ بِطَرِيقٍ مَخْصُوصٍ.</b> وَقَيَّدُوا بِـ«الطَّرِيقِ الْمَخْصُوصِ» لِيَخْرُجَ مَا أَفَادَ الِاخْتِصَاصَ بِغَيْرِهَا (زَيْدٌ مَقْصُورٌ عَلَى الْعِلْمِ، جَاءَ مُحَمَّدٌ وَحْدَهُ، خَالِدٌ يَنْفَرِدُ بِالشَّجَاعَةِ) فَلَيْسَ وَرَاءَهُ اعْتِبَارَاتٌ بَلَاغِيَّةٌ. وَالْقَصْرُ «فَنٌّ دَقِيقُ الْمَجْرَى، لَطِيفُ الْمَغْزَى، جَلِيلُ الْمِقْدَارِ، كَثِيرُ الْفَوَائِدِ، غَزِيرُ الْأَسْرَارِ».</p>
@@ -594,12 +679,12 @@
   <div class="warn"><b>الْعِبَارَةُ وَاحِدَةٌ وَالنَّوْعُ مُخْتَلِفٌ:</b> ﴿وَمَا مُحَمَّدٌ إِلَّا رَسُولٌ﴾ = <b>إِفْرَادٌ</b>، ﴿مَا الْمَسِيحُ ابْنُ مَرْيَمَ إِلَّا رَسُولٌ﴾ = <b>قَلْبٌ</b> — وَالَّذِي فَرَّقَ بَيْنَهُمَا الْوُقُوفُ عَلَى <b>حَالِ الْمُخَاطَبِينَ</b> مِنَ السِّيَاقِ.</div>
 
   <div class="idn"><b>Poin ujian:</b> Qashr = takhshish syai&rsquo; bi syai&rsquo; bi-thariq makhshush. Arkan: <i>maqshur, maqshur &lsquo;alaih, manfi &lsquo;anhu, thariq</i>. Anwa&rsquo;: (a) <i>haqiqi</i> (tahqiqi/idda&rsquo;i) vs <i>idhafi</i>; (b) <i>qalb</i> (lawan keyakinan), <i>ifrad</i> (menyangka syirkah), <i>ta&rsquo;yin</i> (ragu); (c) <i>shifat &lsquo;ala mawshuf</i> vs <i>mawshuf &lsquo;ala shifat</i>.</div>
-  <div class="pf"><a href="#p1">↑ الفهرس</a><span>13 / 15</span></div>
+  <div class="pf"><a href="#p12">‹ Hal 12</a><a href="#p1">☰ Daftar isi</a><span class="pn">13 / 15</span><a href="#p14">Hal 14 ›</a></div>
 </section>
 
 <!-- ============ ١٤: الموضوع ١٠ (ب) ============ -->
 <section class="lembar" id="p14">
-  <div class="lh"><div class="no">١٠</div><div class="lh-t"><div class="jd">الْقَصْرُ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(٢) طُرُقُهُ · بَلَاغَتُهُ</span></div><div class="idn-t">Qashr (2): thuruq (cara) dan balaghah &mdash; rujukan: Mulakhkhas al-Balaghah</div></div><div class="mr">الْمُلَخَّصُ · ص٢٢–٢٨</div></div>
+  <div class="lh"><div class="no">١٠</div><div class="lh-t"><div class="jd">الْقَصْرُ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(٢) طُرُقُهُ · بَلَاغَتُهُ</span></div><div class="mr">الْمُلَخَّصُ · ص٢٢–٢٨</div><div class="idn-t">Qashr (2): thuruq (cara) dan balaghah &mdash; rujukan: Mulakhkhas al-Balaghah</div></div></div>
 
   <h3 class="s">٤) طُرُقُهُ <small>ص٢٢</small></h3>
   <p>اصْطَلَحَ الْبَلَاغِيُّونَ عَلَى أَرْبَعَةٍ: <b>الْعَطْفِ بِـ«لَا» وَ«بَلْ» وَ«لَكِنْ»، وَالنَّفْيِ وَالِاسْتِثْنَاءِ، وَ«إِنَّمَا»، وَالتَّقْدِيمِ</b>، وَأَضَافَ بَعْضُهُمْ <b>ضَمِيرَ الْفَصْلِ</b> وَ<b>تَعْرِيفَ أَحَدِ رُكْنَيِ الْإِسْنَادِ بِأَلْ</b> (حَتَّى بَلَغَتْ عِنْدَ بَعْضِهِمْ أَرْبَعَةَ عَشَرَ طَرِيقًا). وَالْجُمْهُورُ عَلَى الْأَرْبَعَةِ الْأُولَى لِغِنَاهَا بِالِاعْتِبَارَاتِ الدَّقِيقَةِ.</p>
@@ -621,12 +706,12 @@
   </ul>
 
   <div class="idn"><b>Poin ujian:</b> Empat thuruq utama: <i>&lsquo;athf (la/bal/lakin), nafi-istitsna&rsquo;, innama, taqdim</i>; tambahan: <i>dhamir fashl</i> &amp; <i>ta&rsquo;rif dengan al</i>. Maqshur &lsquo;alaih: setelah <i>illa</i>; yang <b>terakhir</b> pada <i>innama</i>; yang <b>didahulukan</b> pada taqdim; <b>mubtada&rsquo;</b> pada dhamir fashl; lawan dari yang setelah <i>la</i>. <i>&lsquo;Athf</i> paling kuat tapi paling kurang ijaz; <i>nafi-istitsna&rsquo;</i> untuk yang diingkari/diragukan; <i>innama</i> untuk yang jelas. Balaghah: ijaz, mubalaghah, taukid, kesesuaian dengan keadaan mukhathab.</div>
-  <div class="pf"><a href="#p1">↑ الفهرس</a><span>14 / 15</span></div>
+  <div class="pf"><a href="#p13">‹ Hal 13</a><a href="#p1">☰ Daftar isi</a><span class="pn">14 / 15</span><a href="#p15">Hal 15 ›</a></div>
 </section>
 
 <!-- ============ ١٥: الموضوعان ١١ و١٢ ============ -->
 <section class="lembar" id="p15">
-  <div class="lh"><div class="no">١١</div><div class="lh-t"><div class="jd">نُصُوصٌ تَطْبِيقِيَّةٌ عَلَى أُسْلُوبِ الْقَصْرِ فِي النَّصِّ الْوَاحِدِ</div><div class="idn-t">Teks aplikatif qashr (syahid dari Mulakhkhas) &mdash; tentukan thariq, maqshur, maqshur &lsquo;alaih, dan jenisnya</div></div><div class="mr">تَطْبِيقٌ</div></div>
+  <div class="lh"><div class="no">١١</div><div class="lh-t"><div class="jd">نُصُوصٌ تَطْبِيقِيَّةٌ عَلَى أُسْلُوبِ الْقَصْرِ فِي النَّصِّ الْوَاحِدِ</div><div class="mr">تَطْبِيقٌ</div><div class="idn-t">Teks aplikatif qashr (syahid dari Mulakhkhas) &mdash; tentukan thariq, maqshur, maqshur &lsquo;alaih, dan jenisnya</div></div></div>
 
   <div class="tbl-wrap"><table class="tbl nofirst">
     <tr><th>النَّصُّ</th><th>الطَّرِيقُ</th><th>الْمَقْصُورُ</th><th>الْمَقْصُورُ عَلَيْهِ</th><th>النَّوْعُ</th></tr>
@@ -639,9 +724,9 @@
     <tr><td class="b-t">إِنْ أَنْتَ إِلَّا نَذِيرٌ ﴿فاطر: ٢٣﴾ · وَعِنْدَهُ مَفَاتِحُ الْغَيْبِ لَا يَعْلَمُهَا إِلَّا هُوَ</td><td>نَفْيٌ وَاسْتِثْنَاءٌ · تَقْدِيمٌ + نَفْيٌ وَاسْتِثْنَاءٌ</td><td>الرَّسُولُ ﷺ · عِلْمُ مَفَاتِحِ الْغَيْبِ</td><td>الْإِنْذَارُ · اللَّهُ تَعَالَى</td><td>إِفْرَادٌ · حَقِيقِيٌّ تَحْقِيقِيٌّ (اجْتَمَعَ طَرِيقَانِ لِلتَّأْكِيدِ)</td></tr>
   </table></div>
 
-  <div class="lh" style="margin-top:0.55rem"><div class="no">١٢</div><div class="lh-t"><div class="jd">مُرَاجَعَاتٌ وَتَطْبِيقَاتٌ</div><div class="idn-t">Ringkasan akhir: satu baris untuk tiap maudhu&rsquo;</div></div><div class="mr">جَدْوَلُ الْمُرَاجَعَةِ</div></div>
+  <div class="lh" style="margin-top:0.55rem"><div class="no">١٢</div><div class="lh-t"><div class="jd">مُرَاجَعَاتٌ وَتَطْبِيقَاتٌ</div><div class="mr">جَدْوَلُ الْمُرَاجَعَةِ</div><div class="idn-t">Ringkasan akhir: satu baris untuk tiap maudhu&rsquo;</div></div></div>
   <div class="tbl-wrap"><table class="tbl nofirst" style="font-size:.94em;line-height:1.75">
-    <tr><th style="width:1.8rem">م</th><th style="width:7.4rem">الْمَوْضُوعُ</th><th>الْخُلَاصَةُ الَّتِي تُحْفَظُ</th></tr>
+    <tr><th style="width:2.6rem;white-space:nowrap">م</th><th style="width:7.4rem">الْمَوْضُوعُ</th><th>الْخُلَاصَةُ الَّتِي تُحْفَظُ</th></tr>
     <tr><td>١</td><td>أَحْوَالُ التَّرَاكِيبِ</td><td>مُفْرَدٌ (إِخْبَارٌ) / سَبَبِيٌّ (وَصْلٌ بِالْآبَاءِ) / جُمْلَةٌ (تَقْوِيَةٌ)؛ الْفِعْلُ لِلتَّجَدُّدِ وَالِاسْمُ لِلثُّبُوتِ؛ الِاسْمِيَّةُ آكَدُ.</td></tr>
     <tr><td>٢</td><td>التَّعْرِيفُ وَالتَّنْكِيرُ</td><td>سِتُّ طُرُقٍ: ضَمِيرٌ · عَلَمٌ · مَوْصُولٌ · إِشَارَةٌ · أَلْ · إِضَافَةٌ، وَلِكُلٍّ سِرُّهُ؛ التَّنْكِيرُ: إِفْرَادٌ · تَعْظِيمٌ · تَحْقِيرٌ · تَكْثِيرٌ · تَقْلِيلٌ.</td></tr>
     <tr><td>٣</td><td>الذِّكْرُ وَالْحَذْفُ</td><td>الْحَذْفُ = قَرِينَةٌ + سِرٌّ (إِيجَازٌ · إِثَارَةُ الْخَيَالِ · دَفْعُ الْعَبَثِ)؛ الذِّكْرُ مَعَ الْقَرِينَةِ = تَقْرِيرٌ · تَسْجِيلٌ · غَبَاوَةُ السَّامِعِ.</td></tr>
@@ -655,8 +740,147 @@
   <div class="rule"><b>أَسْئِلَةٌ لِلتَّدَرُّبِ:</b> ١) لِمَاذَا قِيلَ «ثُمَّ نَفَخَ فِيهِ أُخْرَى» بِالْمَاضِي وَالْمُرَادُ الْمُسْتَقْبَلُ؟ ٢) اشْرَحْ خَطَأَ «مَا أَنَا قُلْتُ هَذَا وَلَا قَالَهُ أَحَدٌ». ٣) فَرِّقْ بَيْنَ «إِنْ» وَ«إِذَا» فِي ﴿فَإِذَا جَاءَتْهُمُ الْحَسَنَةُ وَإِنْ تُصِبْهُمْ سَيِّئَةٌ﴾. ٤) كَيْفَ يَكُونُ «إِنَّمَا» قَصْرَ قَلْبٍ تَارَةً وَإِفْرَادٍ تَارَةً؟ ٥) اذْكُرِ الْفَرْقَ بَيْنَ «كُلُّ ذَلِكَ لَمْ يَكُنْ» وَ«لَمْ يَكُنْ كُلُّ ذَلِكَ». ٦) مَا الْمَقْصُورُ وَالْمَقْصُورُ عَلَيْهِ فِي «إِنَّمَا ضَرَبَ زَيْدًا مُحَمَّدٌ»؟</div>
 
   <div class="idn"><b>Poin ujian:</b> Pada soal qashr selalu jawab dengan empat hal: <b>thariq</b> &rarr; <b>maqshur</b> &rarr; <b>maqshur &lsquo;alaih</b> &rarr; <b>jenis</b> (haqiqi/idhafi; qalb/ifrad/ta&rsquo;yin; shifat/mawshuf). Perhatikan: <i>mawshuf &lsquo;ala shifat</i> kalau sifat dijadikan pembatas (<i>ma Muhammad illa rasul</i>), <i>shifat &lsquo;ala mawshuf</i> kalau yang dibatasi adalah sifat (<i>ma syair illa Zuhair</i>).</div>
-  <div class="pf"><a href="#p1">↑ الفهرس</a><span>15 / 15</span></div>
+  <div class="pf"><a href="#p14">‹ Hal 14</a><a href="#p1">☰ Daftar isi</a><span class="pn">15 / 15</span><span></span></div>
 </section>
+
+<script>
+(function () {
+  'use strict';
+  var HAL = [
+    ['الْغِلَافُ وَالْفِهْرِسُ', 'Sampul & daftar isi'],
+    ['١ · أَحْوَالُ التَّرَاكِيبِ', 'M1 · Ahwal at-tarakib'],
+    ['٢ · التَّعْرِيفُ', 'M2 · Ta’rif'],
+    ['٢ · التَّنْكِيرُ', 'M2 · Tankir'],
+    ['٣ · الذِّكْرُ وَالْحَذْفُ', 'M3 · Dzikr & hadzf'],
+    ['٤ · التَّقْدِيمُ (١) الْمُسْنَدُ إِلَيْهِ', 'M4 · Taqdim musnad ilaih'],
+    ['٤ · التَّقْدِيمُ (٢) الْمُسْنَدُ وَالْمُتَعَلِّقَاتُ', 'M4 · Taqdim musnad & muta’alliqat'],
+    ['٥ · التَّقْيِيدُ وَالشَّرْطُ', 'M5 · Taqyid maf’ul & syarth'],
+    ['٦–٧ · التَّخْصِيصُ وَالتَّأْكِيدُ', 'M6–7 · Takhshish & ta’kid'],
+    ['٨ · خُرُوجُ الْكَلَامِ (١)', 'M8 · Dhamir/zhahir, shiyagh'],
+    ['٨ · خُرُوجُ الْكَلَامِ (٢)', 'M8 · Iltifat & uslub al-hakim'],
+    ['٩ · نُصُوصٌ تَطْبِيقِيَّةٌ', 'M9 · Teks aplikatif'],
+    ['١٠ · الْقَصْرُ (١)', 'M10 · Qashr: ta’rif, arkan, anwa’'],
+    ['١٠ · الْقَصْرُ (٢)', 'M10 · Qashr: thuruq & balaghah'],
+    ['١١–١٢ · تَطْبِيقٌ وَمُرَاجَعَةٌ', 'M11–12 · Aplikasi qashr & review']
+  ];
+  var N = HAL.length, root = document.documentElement, body = document.body;
+  var $ = function (id) { return document.getElementById(id); };
+  var lembar = [].slice.call(document.querySelectorAll('.lembar'));
+  var cur = 1, kunci = false, kt;
+  var KEY = 'talkhis-maani.';
+  var simpan = function (k, v) { try { localStorage.setItem(KEY + k, v); } catch (e) {} };
+  var muat = function (k) { try { return localStorage.getItem(KEY + k); } catch (e) { return null; } };
+
+  /* tinggi bar -> jarak gulir yang tepat */
+  var ukurBar = function () { root.style.setProperty('--bar-h', $('bar').offsetHeight + 'px'); };
+  ukurBar(); window.addEventListener('resize', ukurBar);
+
+  /* chip nomor halaman + daftar isi */
+  var chips = $('chips'), dl = $('drw-l');
+  HAL.forEach(function (h, i) {
+    var c = document.createElement('button');
+    c.type = 'button'; c.className = 'chip'; c.textContent = i + 1; c.title = h[1];
+    c.setAttribute('aria-label', 'Halaman ' + (i + 1) + ': ' + h[1]);
+    c.onclick = function () { pergi(i + 1); };
+    chips.appendChild(c);
+    var it = document.createElement('button');
+    it.type = 'button'; it.className = 'it';
+    it.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="t"><span class="a">' + h[0] + '</span><span class="i">' + h[1] + '</span></span>';
+    it.onclick = function () { tutup(); pergi(i + 1); };
+    dl.appendChild(it);
+  });
+  var chipEl = [].slice.call(chips.children), itEl = [].slice.call(dl.children);
+
+  function tandai(n) {
+    cur = n;
+    $('b-cur').textContent = n + ' / ' + N;
+    $('b-prev').disabled = n <= 1;
+    $('b-next').disabled = n >= N;
+    chipEl.forEach(function (c, i) { if (i + 1 === n) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
+    itEl.forEach(function (c, i) { if (i + 1 === n) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
+    var c = chipEl[n - 1];
+    if (c) { var l = c.offsetLeft - (chips.clientWidth - c.offsetWidth) / 2; chips.scrollTo({ left: l, behavior: 'smooth' }); }
+  }
+  function pergi(n) {
+    n = Math.max(1, Math.min(N, n));
+    kunci = true; clearTimeout(kt); kt = setTimeout(function () { kunci = false; deteksi(); }, 1600);
+    lembar[n - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    tandai(n);
+  }
+  function deteksi() {
+    var y = $('bar').offsetHeight + window.innerHeight * 0.25, best = 1;
+    lembar.forEach(function (el, i) { if (el.getBoundingClientRect().top <= y) best = i + 1; });
+    if (best !== cur) tandai(best);
+    $('b-top').classList.toggle('on', window.scrollY > 500);
+  }
+  var tick = false;
+  window.addEventListener('scroll', function () {
+    if (kunci) { clearTimeout(kt); kt = setTimeout(function () { kunci = false; deteksi(); }, 180); return; }
+    if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; deteksi(); }); }, { passive: true });
+
+  /* ke halaman dari #hash / link footer */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#p"]');
+    if (!a) return;
+    var n = parseInt(a.getAttribute('href').slice(2), 10);
+    if (n) { e.preventDefault(); pergi(n); }
+  });
+
+  /* daftar isi */
+  function buka() { body.classList.add('open'); $('drw').setAttribute('aria-hidden', 'false'); var a = itEl[cur - 1]; if (a) a.scrollIntoView({ block: 'center' }); }
+  function tutup() { body.classList.remove('open'); $('drw').setAttribute('aria-hidden', 'true'); }
+  $('b-toc').onclick = buka; $('drw-x').onclick = tutup; $('drw-bg').onclick = tutup;
+  $('b-prev').onclick = function () { pergi(cur - 1); };
+  $('b-next').onclick = function () { pergi(cur + 1); };
+  $('b-top').onclick = function () { pergi(1); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') tutup();
+    else if (/INPUT|SELECT|TEXTAREA/.test((e.target.tagName || ''))) return;
+    else if (e.key === 'ArrowLeft') pergi(cur - 1);
+    else if (e.key === 'ArrowRight') pergi(cur + 1);
+  });
+
+  /* ukuran huruf di layar */
+  var z = parseFloat(muat('zoom')) || 1;
+  function terapkanZoom() { root.style.setProperty('--zoom', z); simpan('zoom', z); ukurBar(); }
+  $('b-sm').onclick = function () { z = Math.max(0.8, +(z - 0.1).toFixed(2)); terapkanZoom(); };
+  $('b-lg').onclick = function () { z = Math.min(1.6, +(z + 0.1).toFixed(2)); terapkanZoom(); };
+  terapkanZoom();
+
+  /* tema */
+  var th = muat('tema');
+  if (th === 'dark' || th === 'light') root.setAttribute('data-theme', th);
+  $('b-th').onclick = function () {
+    var gelap = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    var t = gelap ? 'light' : 'dark';
+    root.setAttribute('data-theme', t); simpan('tema', t);
+  };
+
+  /* PDF: dialog cetak browser -> "Simpan sebagai PDF" (tata letak A4 sudah disiapkan) */
+  var toast = $('toast'), tt;
+  function pesan(t) { toast.textContent = t; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 5200); }
+  /* pas-kan tiap halaman ke satu lembar A4: cari ukuran terbesar yang masih muat */
+  function sesuaikanCetak() {
+    var maks = 1025; /* tinggi area cetak A4 (279 mm \u2248 1054 px) dikurangi sedikit ruang aman */
+    lembar.forEach(function (el) {
+      var tinggi = function (f) { el.style.setProperty('--fit', f); return el.getBoundingClientRect().height; };
+      var lo = 0.85, hi = 1.2;
+      if (tinggi(hi) <= maks) { return; }
+      for (var i = 0; i < 8; i++) { var mid = (lo + hi) / 2; if (tinggi(mid) <= maks) lo = mid; else hi = mid; }
+      el.style.setProperty('--fit', lo.toFixed(3));
+    });
+  }
+  window.addEventListener('beforeprint', sesuaikanCetak);
+  window.addEventListener('afterprint', function () { lembar.forEach(function (el) { el.style.removeProperty('--fit'); }); });
+  $('b-pdf').onclick = function () {
+    pesan('Pada dialog cetak, pilih “Simpan sebagai PDF” (Save as PDF), ukuran A4. Hasilnya 15 halaman.');
+    setTimeout(function () { window.print(); }, 450);
+  };
+
+  deteksi(); tandai(1);
+  if (/^#p\d+$/.test(location.hash)) setTimeout(function () { pergi(parseInt(location.hash.slice(2), 10)); }, 60);
+})();
+</script>
 
 </body>
 </html>
