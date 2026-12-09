@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>تلخيص علم المعاني — الموضوعات ١–١٢ (١٥ صفحة)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  a, a:link, a:visited, a:hover, a:focus, a:active { text-decoration: none; color: inherit; }
+
+  :root {
+    --bg: #f4f1e9; --card: #fffdf7; --border: #e4ddcb;
+    --ink: #23331f; --muted: #6f6857; --head: #1f4d3a; --soft: #eef2ea;
+    --q: #8a5a15;  --q-bg: #fbf0cf;
+    --b: #4b2a80;  --b-bg: #f0eaf9;
+    --c: #a8204f;  --c-bg: #fddce8;
+    --k: #1f5fae;  --k-bg: #e2edfb;
+    --w: #b4531a;  --w-bg: #fbe4d2;
+    --g: #2f6b4f;  --g-bg: #e6f1e8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181a; --card: #1f2124; --border: #33363a;
+      --ink: #e9e6dc; --muted: #a39d8e; --head: #7fc9a6; --soft: #1c2420;
+      --q: #e6b850;  --q-bg: #33280f;
+      --b: #d6c4fa;  --b-bg: #2a2140;
+      --c: #ff9cbc;  --c-bg: #4a2132;
+      --k: #b5d3fb;  --k-bg: #172a44;
+      --w: #f2a06b;  --w-bg: #3a2414;
+      --g: #7fc9a6;  --g-bg: #1b2a22;
+    }
+  }
+
+  body { background: var(--bg); color: var(--ink); font-family: 'Poppins', system-ui, -apple-system, sans-serif; line-height: 1.7; }
+  .ar, .lembar { font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif; }
+
+  /* ---------- lembar (halaman) ---------- */
+  .lembar { width: calc(100% - 1.5rem); max-width: 880px; margin: 1.2rem auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: clamp(1rem, 3.5vw, 2rem); box-shadow: 0 10px 36px rgba(70, 55, 20, 0.08); font-size: 1.12rem; line-height: 2.05; scroll-margin-top: 0.8rem; }
+  .lh { display: flex; align-items: center; gap: 0.8rem; border-bottom: 2px solid var(--head); padding-bottom: 0.45rem; margin-bottom: 0.7rem; }
+  .no { flex: 0 0 auto; width: 2.5rem; height: 2.5rem; border-radius: 999px; background: var(--head); color: var(--card); display: grid; place-items: center; font-weight: 700; font-size: 1.35rem; line-height: 1; }
+  .lh-t { flex: 1; min-width: 0; }
+  .jd { font-weight: 700; font-size: 1.5rem; line-height: 1.55; color: var(--head); }
+  .idn-t { direction: ltr; text-align: right; font-family: 'Poppins', system-ui, sans-serif; font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+  .mr { flex: 0 0 auto; direction: rtl; font-size: 0.82rem; line-height: 1.5; color: var(--muted); border: 1px solid var(--border); background: var(--soft); border-radius: 999px; padding: 0.1rem 0.7rem; white-space: nowrap; }
+
+  h3.s { font-size: 1.22rem; line-height: 1.7; color: var(--head); margin: 0.55rem 0 0.1rem; display: flex; align-items: baseline; gap: 0.5rem; }
+  h3.s::before { content: ''; flex: 0 0 auto; width: 0.55rem; height: 0.55rem; border-radius: 3px; background: var(--head); transform: translateY(-0.1rem); }
+  h3.s small { font-family: 'Poppins', system-ui, sans-serif; font-weight: 400; font-size: 0.7rem; color: var(--muted); direction: ltr; }
+  p { margin: 0.1rem 0; }
+  b, strong { font-weight: 700; color: var(--head); }
+  ul.pt, ol.pt { margin: 0.1rem 0; padding-inline-start: 1.3rem; }
+  ul.pt > li, ol.pt > li { margin: 0.02rem 0; padding-inline-start: 0.15rem; }
+  ul.pt > li::marker { color: var(--head); }
+  ol.pt > li::marker { color: var(--head); font-weight: 700; }
+
+  /* ---------- kotak ---------- */
+  .sy { margin: 0.2rem 0; padding: 0.12rem 0.7rem; border-radius: 10px; border-inline-start: 4px solid; }
+  .sy.q { background: var(--q-bg); border-color: var(--q); color: var(--q); }
+  .sy.b { background: var(--b-bg); border-color: var(--b); color: var(--b); }
+  .sy.c { background: var(--c-bg); border-color: var(--c); color: var(--c); }
+  .sy .n { color: var(--ink); font-size: 0.93em; }
+  .rule { margin: 0.3rem 0; padding: 0.2rem 0.8rem; border-radius: 10px; background: var(--g-bg); border-inline-start: 4px solid var(--g); }
+  .rule > b:first-child { color: var(--g); }
+  .warn { margin: 0.3rem 0; padding: 0.2rem 0.8rem; border-radius: 10px; background: var(--w-bg); border-inline-start: 4px solid var(--w); }
+  .warn > b:first-child { color: var(--w); }
+  .q-t { color: var(--q); } .b-t { color: var(--b); } .c-t { color: var(--c); } .k-t { color: var(--k); }
+  .tg { display: inline-block; font-size: 0.78em; line-height: 1.5; padding: 0 0.5rem; border-radius: 999px; background: var(--k-bg); color: var(--k); font-weight: 700; margin-inline-start: 0.25rem; vertical-align: 0.1em; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.1rem 1rem; }
+  .cols > div { min-width: 0; }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+
+  /* ---------- tabel ---------- */
+  table.tbl { width: 100%; border-collapse: collapse; margin: 0.25rem 0; font-size: 0.97em; line-height: 1.9; }
+  .tbl th, .tbl td { border: 1px solid var(--border); padding: 0.05rem 0.55rem; vertical-align: top; text-align: right; }
+  .tbl th { background: var(--soft); color: var(--head); font-weight: 700; white-space: nowrap; }
+  .tbl td:first-child { font-weight: 700; color: var(--head); }
+  .tbl.nofirst td:first-child { font-weight: 400; color: inherit; }
+  .tbl-wrap { overflow-x: auto; }
+
+  /* ---------- catatan Indonesia ---------- */
+  .idn { direction: ltr; text-align: left; font-family: 'Poppins', system-ui, sans-serif; font-size: 0.8rem; line-height: 1.6; margin: 0.4rem 0 0.1rem; padding: 0.35rem 0.8rem; border-radius: 10px; background: var(--soft); border: 1px dashed var(--border); color: var(--muted); }
+  .idn b { color: var(--head); }
+  .pf { direction: ltr; display: flex; justify-content: space-between; margin-top: 0.5rem; padding-top: 0.25rem; border-top: 1px solid var(--border); font-family: 'Poppins', system-ui, sans-serif; font-size: 0.68rem; line-height: 1.5; color: var(--muted); }
+  .pf a { color: var(--head); }
+
+  /* ---------- sampul ---------- */
+  .cover-t { text-align: center; padding: 0.3rem 0 0.2rem; }
+  .cover-t h1 { font-size: clamp(1.9rem, 1.3rem + 3vw, 2.7rem); color: var(--head); line-height: 1.6; }
+  .cover-t .s2 { font-size: 1.2rem; color: var(--ink); line-height: 1.8; }
+  .cover-t .s3 { font-size: 1rem; color: var(--muted); }
+  .cover-t .idn-t { text-align: center; }
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.35rem; margin: 0.3rem 0; font-size: 0.95em; line-height: 1.8; }
+  .flow > div { flex: 1 1 8rem; padding: 0.15rem 0.6rem; border-radius: 10px; background: var(--soft); border: 1px solid var(--border); }
+  .flow > i { align-self: center; font-style: normal; color: var(--head); font-weight: 700; }
+  .flow b { display: block; }
+  .toc a { color: var(--head); }
+  .toc a:hover { text-decoration: underline; }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.3rem 0; font-size: 0.9em; line-height: 1.7; }
+  .legend span { padding: 0 0.7rem; border-radius: 8px; border-inline-start: 4px solid; }
+  .legend .l-q { background: var(--q-bg); border-color: var(--q); color: var(--q); }
+  .legend .l-b { background: var(--b-bg); border-color: var(--b); color: var(--b); }
+  .legend .l-c { background: var(--c-bg); border-color: var(--c); color: var(--c); }
+  .legend .l-g { background: var(--g-bg); border-color: var(--g); color: var(--g); }
+  .legend .l-w { background: var(--w-bg); border-color: var(--w); color: var(--w); }
+
+  /* ---------- cetak: tepat 15 halaman A4 ---------- */
+  @page { size: A4; margin: 9mm 10mm; }
+  @media print {
+    html, body { background: #fff; }
+    .lembar { width: auto; max-width: none; margin: 0; border: none; border-radius: 0; box-shadow: none; background: #fff; padding: 0; font-size: 9.2pt; line-height: 1.8; break-after: page; page-break-after: always; }
+    .lembar:last-of-type { break-after: auto; page-break-after: auto; }
+    .no { width: 1.9rem; height: 1.9rem; font-size: 1.05rem; }
+    .jd { font-size: 1.28rem; }
+    .pf a { display: none; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    :root { --bg: #fff; --card: #fff; --border: #d7d0bd; --ink: #1d2a1a; --muted: #5d5747; --head: #1f4d3a; --soft: #eef2ea; --q: #8a5a15; --q-bg: #fbf0cf; --b: #4b2a80; --b-bg: #f0eaf9; --c: #a8204f; --c-bg: #fddce8; --k: #1f5fae; --k-bg: #e2edfb; --w: #b4531a; --w-bg: #fbe4d2; --g: #2f6b4f; --g-bg: #e6f1e8; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ ١: السبّورة / الفهرس ============ -->
+<section class="lembar" id="p1">
+  <div class="cover-t">
+    <h1>تَلْخِيصُ «عِلْمِ الْمَعَانِي»</h1>
+    <div class="s2">دِرَاسَةٌ بَلَاغِيَّةٌ وَنَقْدِيَّةٌ لِمَسَائِلِ الْمَعَانِي — لِبَسْيُونِي عَبْدِ الْفَتَّاحِ فَيُّودٍ</div>
+    <div class="s3">الْبَلَاغَةُ (٥) · الْفَصْلُ الدِّرَاسِيُّ الْخَامِسُ · الْمَوْضُوعَاتُ ١ – ١٢</div>
+    <div class="idn-t">Talkhis (ringkasan) Ilmul Ma&rsquo;ani &middot; 15 halaman &middot; bahan latihan ujian Semester 5 (Balaghah 5)</div>
+  </div>
+
+  <div class="rule"><b>الْمَرْجِعُ:</b> كِتَابُ «عِلْمُ الْمَعَانِي» وَحْدَهُ، وَالْمَذْكُورُ بَعْدَ «ص» رَقْمُ صَفْحَتِهِ فِيهِ؛ وَلَا يُلَخَّصُ إِلَّا مَا فِي الْمَوْضُوعَاتِ. أَمَّا <b>الْقَصْرُ</b> (الْمَوْضُوعَانِ ١٠ و١١) فَمِنْ «مُلَخَّصِ الْبَلَاغَةِ (عِلْمُ الْمَعَانِي)».</div>
+
+  <h3 class="s">خَارِطَةُ الْجُمْلَةِ فِي الْكِتَابِ</h3>
+  <div class="flow">
+    <div><b>الْفَصْلُ ٢ · أَحْوَالُ الْمُسْنَدِ إِلَيْهِ</b>حَذْفٌ · ذِكْرٌ · تَعْرِيفٌ · تَنْكِيرٌ · تَوَابِعُ · تَقْدِيمٌ</div><i>＋</i>
+    <div><b>الْفَصْلُ ٣ · أَحْوَالُ الْمُسْنَدِ</b>حَذْفٌ · ذِكْرٌ · إِفْرَادٌ · فِعْلٌ/اسْمٌ · تَخْصِيصٌ · تَقْدِيمٌ · شَرْطٌ</div><i>＋</i>
+    <div><b>الْفَصْلُ ٤ · الْمُتَعَلِّقَاتُ</b>تَقْيِيدٌ · حَذْفُ الْمَفْعُولِ · تَقْدِيمٌ · خُرُوجُ الْكَلَامِ عَنْ مُقْتَضَى الظَّاهِرِ</div><i>＋</i>
+    <div><b>الْقَصْرُ</b>مِنَ الْمُلَخَّصِ</div>
+  </div>
+
+  <h3 class="s">فِهْرِسُ الْمَوْضُوعَاتِ <small>Peta maudhu&rsquo;at &rarr; bab kitab &rarr; halaman talkhis</small></h3>
+  <div class="tbl-wrap"><table class="tbl toc">
+    <tr><th>م</th><th>الْمَوْضُوعُ</th><th>أَصْلُهُ فِي الْكِتَابِ</th><th>صفحة</th></tr>
+    <tr><td>١</td><td><a href="#p2">أَحْوَالُ التَّرَاكِيبِ (الِاسْمِيَّةُ وَالْفِعْلِيَّةُ، الْمُفْرَدَةُ وَالْمُرَكَّبَةُ)</a></td><td>ف٣: إِفْرَادُ الْمُسْنَدِ، وَإِيرَادُهُ فِعْلًا أَوِ اسْمًا (ص١٨٣–١٨٨)</td><td>٢</td></tr>
+    <tr><td>٢</td><td><a href="#p3">التَّعْرِيفُ وَالتَّنْكِيرُ</a></td><td>ف٢ (ص١١٠–١٤١)، ف٣ (ص١٨٨)</td><td>٣–٤</td></tr>
+    <tr><td>٣</td><td><a href="#p5">الذِّكْرُ وَالْحَذْفُ</a></td><td>ف٢ (ص٩٧–١١٠)، ف٣ (ص١٦٧–١٨٣)</td><td>٥</td></tr>
+    <tr><td>٤</td><td><a href="#p6">التَّقْدِيمُ وَالتَّأْخِيرُ</a></td><td>ف٢ (ص١٥١–١٦٥)، ف٣ (ص١٩٤)، ف٤ (ص٢٣٧–٢٤٥)</td><td>٦–٧</td></tr>
+    <tr><td>٥</td><td><a href="#p8">التَّقْيِيدُ بِالْمَفْعُولِ وَالشَّرْطِ</a></td><td>ف٤ (ص٢١٧–٢٣٧)، ف٣ (ص١٩٧–٢١٤)</td><td>٨</td></tr>
+    <tr><td>٦</td><td><a href="#p9">التَّخْصِيصُ بِالْإِضَافَةِ وَالْوَصْفِ</a></td><td>ف٣ (ص١٩٣)، ف٢ (ص١٤١)</td><td>٩</td></tr>
+    <tr><td>٧</td><td><a href="#p9">التَّأْكِيدُ</a></td><td>ف١ (ص٤٤–٦٠)، ف٢ (ص١٤٣، ١٥٧)</td><td>٩</td></tr>
+    <tr><td>٨</td><td><a href="#p10">خُرُوجُ الْكَلَامِ عَلَى خِلَافِ مُقْتَضَى الظَّاهِرِ</a></td><td>ف٤ (ص٢٤٦–٢٨٠)</td><td>١٠–١١</td></tr>
+    <tr><td>٩</td><td><a href="#p12">نُصُوصٌ تَطْبِيقِيَّةٌ عَلَى الْأَسَالِيبِ السَّابِقَةِ</a></td><td>شَوَاهِدُ الْكِتَابِ نَفْسُهَا</td><td>١٢</td></tr>
+    <tr><td>١٠</td><td><a href="#p13">الْقَصْرُ: تَعْرِيفُهُ · أَرْكَانُهُ · أَنْوَاعُهُ · طُرُقُهُ · بَلَاغَتُهُ</a></td><td>الْمُلَخَّصُ (ص١٣–٢٨)</td><td>١٣–١٤</td></tr>
+    <tr><td>١١</td><td><a href="#p15">نُصُوصٌ تَطْبِيقِيَّةٌ عَلَى أُسْلُوبِ الْقَصْرِ</a></td><td>شَوَاهِدُ الْمُلَخَّصِ</td><td>١٥</td></tr>
+    <tr><td>١٢</td><td><a href="#p15">مُرَاجَعَاتٌ وَتَطْبِيقَاتٌ</a></td><td>جَدْوَلُ الْمُرَاجَعَةِ</td><td>١٥</td></tr>
+  </table></div>
+
+  <h3 class="s">دَلِيلُ الْأَلْوَانِ</h3>
+  <div class="legend">
+    <span class="l-q">﴿آيَةٌ﴾</span><span class="l-b">شِعْرٌ / حَدِيثٌ</span><span class="l-c">مِثَالٌ</span><span class="l-g">قَاعِدَةٌ</span><span class="l-w">تَنْبِيهٌ / خَطَأٌ شَائِعٌ</span>
+  </div>
+  <div class="idn"><b>Cara pakai:</b> setiap halaman = satu maudhu&rsquo; (kecuali yang dijelaskan di tabel). Pola hafalan: <b>istilah &rarr; sebab balaghi &rarr; syahid</b>. Kotak abu-abu bergaris putus di akhir tiap halaman adalah poin ujian dalam bahasa Indonesia. Cetak langsung dari browser (A4) &mdash; hasilnya tepat 15 halaman.</div>
+  <div class="pf"><span>تلخيص علم المعاني</span><span>1 / 15</span></div>
+</section>
+
+<!-- ============ ٢: الموضوع ١ ============ -->
+<section class="lembar" id="p2">
+  <div class="lh"><div class="no">١</div><div class="lt lh-t"><div class="jd">أَحْوَالُ التَّرَاكِيبِ</div><div class="idn-t">Ahwal al-tarakib: jumlah ismiyyah/fi&rsquo;liyyah, musnad mufrad/murakkab</div></div><div class="mr">ف٣ · ص١٨٣–١٨٨</div></div>
+
+  <h3 class="s">أَرْكَانُ الْجُمْلَةِ <small>ص٩٧</small></h3>
+  <p>تَتَكَوَّنُ الْجُمْلَةُ مِنْ <b>مُسْنَدٍ</b> وَ<b>مُسْنَدٍ إِلَيْهِ</b> وَأَحَدِ <b>الْمُتَعَلِّقَاتِ</b> إِنْ وُجِدَ (كَالْمَفْعُولِ وَالظَّرْفِ وَالْمَصْدَرِ وَالْجَارِّ وَالْمَجْرُورِ). وَالْمَقَامُ هُوَ الَّذِي يُحَدِّدُ نَوْعَ التَّرْكِيبِ الَّذِي يَسْتَعْمِلُهُ الْمُتَكَلِّمُ.</p>
+
+  <h3 class="s">إِفْرَادُ الْمُسْنَدِ <small>ص١٨٣ — musnad mufrad vs jumlah</small></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>صُورَةُ الْمُسْنَدِ</th><th>مِثَالُهُ</th><th>الْغَرَضُ مِنْهُ</th></tr>
+    <tr><td>مُفْرَدٌ</td><td class="c-t">مُحَمَّدٌ عَالِمٌ · زَيْدٌ كَرِيمٌ</td><td>مُجَرَّدُ الْإِخْبَارِ عَنِ الْمُسْنَدِ إِلَيْهِ.</td></tr>
+    <tr><td>جُمْلَةٌ <b>سَبَبِيَّةٌ</b> (فِيهَا ضَمِيرٌ يَعُودُ عَلَى الْمُبْتَدَإِ وَلَيْسَ مُسْنَدًا إِلَيْهِ)</td><td class="c-t">مُحَمَّدٌ أَبُوهُ كَرِيمٌ · خَالِدٌ آبَاؤُهُ أَبْطَالٌ</td><td>وَصْلُهُ بِآبَائِهِ وَأَنَّهُ وَرِثَ الْمَآثِرَ وَالْأَمْجَادَ عَنْهُمْ.</td></tr>
+    <tr><td>جُمْلَةٌ <b>غَيْرُ سَبَبِيَّةٍ</b> (الضَّمِيرُ مُسْنَدٌ إِلَيْهِ أَيْضًا)</td><td class="c-t">مُحَمَّدٌ يُعْطِي الْجَزِيلَ · هُمْ يَضْرِبُونَ الْكَبْشَ</td><td>تَقْوِيَةُ الْحُكْمِ.</td></tr>
+  </table></div>
+
+  <h3 class="s">إِيرَادُ الْمُسْنَدِ فِعْلًا أَوِ اسْمًا <small>ص١٨٤ — fi&rsquo;l = tajaddud, ism = tsubut</small></h3>
+  <div class="cols">
+    <div><b>الْفِعْلُ</b> يَدُلُّ عَلَى حَدَثٍ فِي زَمَنٍ؛ فَإِذَا أُورِدَ الْمُسْنَدُ فِعْلًا فَالْقَصْدُ إِمَّا <b>تَقْيِيدُهُ بِزَمَنٍ</b> (فَازَ الْمَجْدُ · يُجَاهِدُ الْجُنْدِيُّ)، وَإِمَّا <b>الْحُدُوثُ وَالتَّجَدُّدُ</b> وَذَلِكَ فِي الْمُضَارِعِ بِمَعُونَةِ السِّيَاقِ، وَغَالِبًا فِي الْمَدْحِ وَالْفَخْرِ.</div>
+    <div><b>الِاسْمُ</b> يَدُلُّ عَلَى حَدَثٍ مُجَرَّدٍ مِنَ الزَّمَنِ؛ فَإِذَا أُورِدَ الْمُسْنَدُ اسْمًا أَفَادَ <b>الثُّبُوتَ وَالدَّوَامَ</b> بِمَعُونَةِ السِّيَاقِ وَقَرَائِنِ الْأَحْوَالِ.</div>
+  </div>
+  <p class="sy c" style="padding:0.1rem 0.7rem">زَيْدٌ <b>يَنْطَلِقُ</b> (انْطِلَاقٌ يَتَجَدَّدُ) &nbsp;/&nbsp; زَيْدٌ <b>مُنْطَلِقٌ</b> (انْطِلَاقٌ ثَابِتٌ)</p>
+  <div class="sy q">﴿هَلْ مِنْ خَالِقٍ غَيْرُ اللَّهِ <b>يَرْزُقُكُمْ</b> مِنَ السَّمَاءِ وَالْأَرْضِ﴾ [فاطر: ٣] <span class="n">— الرِّزْقُ مُتَجَدِّدٌ مُسْتَمِرٌّ؛ وَلَوْ قِيلَ «رَازِقُكُمْ» لَمَا أَفَادَ ذَلِكَ. وَمِثْلُهُ ﴿يَمْحُو اللَّهُ مَا يَشَاءُ وَيُثْبِتُ﴾ [الرعد: ٣٩].</span></div>
+  <div class="sy q">﴿وَكَلْبُهُمْ <b>بَاسِطٌ</b> ذِرَاعَيْهِ بِالْوَصِيدِ﴾ [الكهف: ١٨] <span class="n">— ثُبُوتُ الْبَسْطِ وَدَوَامُهُ، وَلَا يُؤَدِّيهِ «يَبْسُطُ».</span></div>
+  <div class="sy q">﴿أَوَلَمْ يَرَوْا إِلَى الطَّيْرِ فَوْقَهُمْ <b>صَافَّاتٍ</b> <b>وَيَقْبِضْنَ</b>﴾ [الملك: ١٩] <span class="n">— «صَافَّاتٍ» اسْمٌ لِأَنَّ الْأَصْلَ فِي الطَّيَرَانِ صَفُّ الْأَجْنِحَةِ، وَ«يَقْبِضْنَ» فِعْلٌ لِأَنَّ الْقَبْضَ طَارِئٌ عَلَى الْبَسْطِ (الزَّمَخْشَرِيُّ).</span></div>
+  <div class="sy b">أَوَكُلَّمَا وَرَدَتْ عُكَاظَ قَبِيلَةٌ &nbsp;·&nbsp; بَعَثُوا إِلَيَّ عَرِيفَهُمْ <b>يَتَوَسَّمُ</b> <span class="n">— الْمُضَارِعُ لِتَجَدُّدِ التَّوَسُّمِ وَحُدُوثِهِ (طَرِيفُ بْنُ تَمِيمٍ).</span></div>
+
+  <h3 class="s">الْجُمْلَةُ كَالْمُفْرَدِ فِي هَذَا الْحُكْمِ <small>ص١٨٧</small></h3>
+  <p>الْجُمْلَةُ <b>الِاسْمِيَّةُ</b> تُفِيدُ الثُّبُوتَ وَالدَّوَامَ فَهِيَ <b>آكَدُ</b> مِنَ الْفِعْلِيَّةِ؛ فَيَحْسُنُ إِيثَارُهَا فِي الْمَقَامَاتِ الَّتِي تَتَطَلَّبُ التَّأْكِيدَ، وَالْفِعْلِيَّةُ لِلْحُدُوثِ وَالتَّجَدُّدِ.</p>
+  <div class="sy q">﴿وَإِذَا لَقُوا الَّذِينَ آمَنُوا قَالُوا <b>آمَنَّا</b> وَإِذَا خَلَوْا إِلَى شَيَاطِينِهِمْ قَالُوا <b>إِنَّا مَعَكُمْ</b> إِنَّمَا نَحْنُ مُسْتَهْزِئُونَ﴾ [البقرة: ١٤] <span class="n">— «آمَنَّا» فِعْلِيَّةٌ لِأَنَّ إِيمَانَهُمْ ظَاهِرٌ مُدَارَاةً لَا يَقِينًا، وَ«إِنَّا مَعَكُمْ» اسْمِيَّةٌ مُؤَكَّدَةٌ لِأَنَّ الْكُفْرَ رَاسِخٌ فِيهِمْ.</span></div>
+  <div class="sy q">﴿سَوَاءٌ عَلَيْكُمْ أَدَعَوْتُمُوهُمْ أَمْ <b>أَنْتُمْ صَامِتُونَ</b>﴾ [الأعراف: ١٩٣] <span class="n">— الصَّمْتُ اسْمِيَّةٌ (عَادَتُهُمْ)، وَالدُّعَاءُ فِعْلِيَّةٌ (غَيْرُ مُعْتَادٍ).</span> &nbsp;·&nbsp; ﴿قَالُوا <b>سَلَامًا</b> قَالَ <b>سَلَامٌ</b>﴾ [هود: ٦٩] <span class="n">— تَحِيَّةُ إِبْرَاهِيمَ اسْمِيَّةٌ فَهِيَ أَحْسَنُ مِنْ تَحِيَّتِهِمْ.</span></div>
+
+  <div class="idn"><b>Poin ujian:</b> (1) Musnad: <i>mufrad</i> (sekadar mengabarkan) &middot; <i>jumlah sababiyyah</i> (dhamir kembali ke mubtada&rsquo; tapi bukan musnad ilaih; menyambung dengan leluhur) &middot; <i>jumlah ghairu sababiyyah</i> (menguatkan hukum). (2) Fi&rsquo;l = hudus &amp; tajaddud (+zaman); ism = tsubut &amp; dawam. (3) Jumlah ismiyyah lebih kuat (akad) daripada fi&rsquo;liyyah. Syahid kunci: <i>yarzuqukum</i>, <i>basith</i>, <i>amanna</i> vs <i>inna ma&rsquo;akum</i>.</div>
+  <div class="pf"><a href="#p1">↑ الفهرس</a><span>2 / 15</span></div>
+</section>
+
+<!-- ============ ٣: الموضوع ٢ — التعريف ============ -->
+<section class="lembar" id="p3">
+  <div class="lh"><div class="no">٢</div><div class="lh-t"><div class="jd">التَّعْرِيفُ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(تَعْرِيفُ الْمُسْنَدِ إِلَيْهِ)</span></div><div class="idn-t">Ta&rsquo;rif: enam cara memakrifatkan musnad ilaih &amp; tujuan balaghinya</div></div><div class="mr">ف٢ · ص١١٠–١٣٤</div></div>
+
+  <p>يَرِدُ الْمُسْنَدُ إِلَيْهِ مَعْرِفَةً وَنَكِرَةً، وَلِكُلٍّ مَقَامٌ يَقْتَضِيهِ. وَيُعَرَّفُ: <b>بِنَفْسِ اللَّفْظِ</b> (الْعَلَمِيَّةُ)، أَوْ <b>بِقَرِينَةِ</b> التَّكَلُّمِ وَالْخِطَابِ وَالْغَيْبَةِ (الضَّمَائِرُ)، أَوْ بِقَرِينَةٍ <b>حِسِّيَّةٍ</b> (الْإِشَارَةُ)، أَوْ بِنِسْبَةٍ <b>مَعْهُودَةٍ</b> (الْمَوْصُولُ)، أَوْ بِحَرْفٍ (أَلْ)، أَوْ بِإِضَافَةٍ مَعْنَوِيَّةٍ.</p>
+
+  <div class="tbl-wrap"><table class="tbl nofirst">
+    <tr><th style="width:5.2rem">الطَّرِيقَةُ</th><th>الْأَسْرَارُ الْبَلَاغِيَّةُ</th><th style="width:36%">الشَّاهِدُ</th></tr>
+    <tr><td><b>١ الضَّمِيرُ</b><br><small>ص١١٢</small></td>
+      <td><b>الْمُتَكَلِّمُ:</b> الْإِينَاسُ وَالتَّلَطُّفُ، أَوِ الْفَخْرُ وَالِاعْتِدَادُ بِالنَّفْسِ وَبَعْثُ الطُّمَأْنِينَةِ. <b>الْمُخَاطَبُ:</b> كَثِيرًا فِي الْعِتَابِ وَاللَّوْمِ؛ وَقَدْ يُخَاطَبُ غَيْرُ الْمُعَيَّنِ لِإِرَادَةِ الْعُمُومِ. <b>الْغَائِبُ:</b> لِتَقَدُّمِ ذِكْرِهِ.</td>
+      <td><span class="q-t">﴿إِنِّي أَنَا رَبُّكَ فَاخْلَعْ نَعْلَيْكَ﴾ [طه: ١٢]</span> · «أَنَا النَّبِيُّ لَا كَذِبْ» · <span class="b-t">وَأَنْتَ الَّتِي قَطَّعْتِ قَلْبِي حَزَازَةً</span> · <span class="b-t">إِذَا أَنْتَ أَكْرَمْتَ الْكَرِيمَ مَلَكْتَهُ</span> (عَامٌّ)</td></tr>
+    <tr><td><b>٢ الْعَلَمِيَّةُ</b><br><small>ص١١٦</small></td>
+      <td>إِحْضَارُهُ بِعَيْنِهِ فِي الذِّهْنِ ابْتِدَاءً بِاسْمٍ مُخْتَصٍّ بِهِ · التَّعْظِيمُ أَوِ الْإِهَانَةُ (الْكُنَى وَالْأَلْقَابُ) · التَّبَرُّكُ وَالتَّلَذُّذُ بِنُطْقِ الْعَلَمِ · التَّفَاؤُلُ أَوِ التَّطَيُّرُ.</td>
+      <td><span class="q-t">﴿قُلْ هُوَ اللَّهُ أَحَدٌ * اللَّهُ الصَّمَدُ﴾</span> · أَبُو الْخَيْرِ جَارُكَ / أَنْفُ النَّاقَةِ حَضَرَ · اللَّهُ رَبِّي · سَعْدٌ فِي دَارِكَ / السَّفَّاحُ قَادِمٌ</td></tr>
+    <tr><td><b>٣ الْمَوْصُولُ</b><br><small>ص١١٨</small></td>
+      <td>يُشْتَرَطُ عِلْمُ الْمُتَكَلِّمِ وَالْمُخَاطَبِ بِالصِّلَةِ. أَغْرَاضُهُ: زِيَادَةُ التَّقْرِيرِ · اسْتِهْجَانُ التَّصْرِيحِ بِالِاسْمِ · تَنْبِيهُ الْمُخَاطَبِ إِلَى خَطَئِهِ · <b>الْإِيمَاءُ إِلَى وَجْهِ بِنَاءِ الْخَبَرِ</b> · التَّفْخِيمُ وَالتَّهْوِيلُ · التَّشْوِيقُ إِلَى الْخَبَرِ · إِخْفَاءُ الْأَمْرِ عَنْ غَيْرِ الْمُخَاطَبِ.</td>
+      <td><span class="q-t">﴿وَرَاوَدَتْهُ الَّتِي هُوَ فِي بَيْتِهَا﴾ [يوسف: ٢٣]</span> · الَّذِي يَخْرُجُ مِنَ السَّبِيلَيْنِ نَاقِضٌ · <span class="q-t">﴿إِنَّ الَّذِينَ تَدْعُونَ مِنْ دُونِ اللَّهِ عِبَادٌ أَمْثَالُكُمْ﴾ [الأعراف: ١٩٤]</span> · <span class="q-t">﴿إِنَّ الَّذِينَ يَسْتَكْبِرُونَ عَنْ عِبَادَتِي سَيَدْخُلُونَ جَهَنَّمَ دَاخِرِينَ﴾ [غافر: ٦٠]</span></td></tr>
+    <tr><td><b>٤ الْإِشَارَةُ</b><br><small>ص١٢٣</small></td>
+      <td>تَمْيِيزُهُ <b>أَكْمَلَ تَمْيِيزٍ</b> حَتَّى يَصِيرَ حَاضِرًا مَشَاهَدًا · التَّعْظِيمُ أَوِ التَّحْقِيرُ بِالْقُرْبِ وَالْبُعْدِ · تَجْسِيدُ الْمَعْنَوِيَّاتِ فِي صُورَةٍ مَحْسُوسَةٍ · تَلْخِيصُ الْكَلَامِ (يَطْوِي جُمَلًا كَثِيرَةً) · الرَّبْطُ بَيْنَ الْجُمَلِ.</td>
+      <td><span class="b-t">هَذَا أَبُو الصَّقْرِ فَرْدًا فِي مَحَاسِنِهِ</span> · <span class="b-t">هَذَا ابْنُ خَيْرِ عِبَادِ اللَّهِ كُلِّهِمْ</span> · <span class="q-t">﴿وَقَالُوا هَذَا إِفْكٌ مُبِينٌ﴾ [النور: ١٢]</span> · <span class="q-t">﴿ذَلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ﴾</span> (تَعْظِيمٌ بِالْبَعِيدِ)</td></tr>
+    <tr><td><b>٥ الْأَلِفُ وَاللَّامُ</b><br><small>ص١٢٩</small></td>
+      <td><b>الْعَهْدُ:</b> خَارِجِيٌّ (صَرِيحِيٌّ · كِنَائِيٌّ · عِلْمِيٌّ) وَذِهْنِيٌّ. <b>الْجِنْسُ / الْحَقِيقَةُ:</b> يُرَادُ بِمَدْخُولِهَا الْحَقِيقَةُ نَفْسُهَا. <b>الِاسْتِغْرَاقُ:</b> جَمِيعُ الْأَفْرَادِ عِنْدَ قِيَامِ الْقَرِينَةِ.</td>
+      <td class="c-t">غَرَسْتُ شَجَرَةً فَأَثْمَرَتِ <b>الشَّجَرَةُ</b> (عَهْدٌ صَرِيحِيٌّ) · <b>الرَّجُلُ</b> خَيْرٌ مِنَ <b>الْمَرْأَةِ</b> (جِنْسٌ) · <span class="b-t">وَالْخِلُّ كَالْمَاءِ يُبْدِي لِي ضَمَائِرَهُ</span></td></tr>
+    <tr><td><b>٦ الْإِضَافَةُ</b><br><small>ص١٣٢</small></td>
+      <td>الْإِيجَازُ (أَخْصَرُ طَرِيقٍ لِإِحْضَارِهِ) · الْإِغْنَاءُ عَنْ تَفْصِيلٍ يَتَعَذَّرُ · تَعْظِيمُ الْمُضَافِ · تَحْقِيرُ الْمُضَافِ أَوِ الْمُضَافِ إِلَيْهِ · مَعْنًى لَطِيفٌ · الِاسْتِعْطَافُ وَالْحَثُّ عَلَى الشَّفَقَةِ.</td>
+      <td class="c-t">كِتَابِي مُفِيدٌ · أَهْلُ مِصْرَ كِرَامٌ (يَتَعَذَّرُ ذِكْرُهُمْ) · أَعْدَاءُ الْإِسْلَامِ يَتَرَبَّصُونَ بِهِ (تَحْقِيرٌ)</td></tr>
+  </table></div>
+
+  <div class="rule"><b>قَاعِدَةٌ:</b> الْفَرْقُ بَيْنَ الْمَعَارِفِ فِي <b>الْقَرِينَةِ</b>: الْعَلَمُ يُعَرِّفُ بِنَفْسِهِ، وَالضَّمِيرُ بِالتَّكَلُّمِ/الْخِطَابِ/الْغَيْبَةِ، وَالْإِشَارَةُ بِالْحِسِّ، وَالْمَوْصُولُ بِنِسْبَةٍ مَعْهُودَةٍ (صِلَةٍ)، وَ«أَلْ» بِالْحَرْفِ، وَالْإِضَافَةُ بِالنِّسْبَةِ الْمَعْنَوِيَّةِ. وَاخْتِيَارُ إِحْدَاهَا عَلَى غَيْرِهَا لَا يَكُونُ إِلَّا لِسِرٍّ بَلَاغِيٍّ يُحَدِّدُهُ السِّيَاقُ.</div>
+  <div class="warn"><b>تَنْبِيهٌ:</b> الْغَرَضُ الَّذِي لَهُ الْأَوْلَوِيَّةُ فِي التَّحْلِيلِ هُوَ «<b>مَا الَّذِي تُفِيدُهُ هَذِهِ الصِّيغَةُ هُنَا وَلَا يُفِيدُهُ غَيْرُهَا؟</b>» — قَارِنْ دَائِمًا بِالْبَدِيلِ (مِثْلَ: «وَرَاوَدَتْهُ امْرَأَةُ الْعَزِيزِ» بَدَلَ الْمَوْصُولِ).</div>
+
+  <div class="idn"><b>Poin ujian:</b> Enam cara ta&rsquo;rif beserta tujuan khasnya: <i>dhamir</i> (mutakallim: uns/fakhr; mukhathab: &lsquo;itab; ghaib: sudah disebut), <i>&lsquo;alam</i> (menghadirkan dzat, ta&rsquo;zhim/ihanah lewat kunyah &amp; laqab, tabarruk, tafa&rsquo;ul/tathayyur), <i>maushul</i> (taqrir, istihjan, tanbih, iimaa&rsquo; ke wajh bina&rsquo; khabar, tafkhim), <i>isyarah</i> (kamal tamyiz, ta&rsquo;zhim/tahqir, tajsid), <i>al</i> (&lsquo;ahd/jins/istighraq), <i>idhafah</i> (ijaz dsb).</div>
+  <div class="pf"><a href="#p1">↑ الفهرس</a><span>3 / 15</span></div>
+</section>
+
+<!-- ============ ٤: الموضوع ٢ — التنكير ============ -->
+<section class="lembar" id="p4">
+  <div class="lh"><div class="no">٢</div><div class="lh-t"><div class="jd">التَّنْكِيرُ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(تَنْكِيرُ الْمُسْنَدِ إِلَيْهِ · تَنْكِيرُ الْمُسْنَدِ وَتَعْرِيفُهُ)</span></div><div class="idn-t">Tankir musnad ilaih; tankir &amp; ta&rsquo;rif musnad</div></div><div class="mr">ف٢ ص١٣٤ · ف٣ ص١٨٨</div></div>
+
+  <h3 class="s">أ) تَنْكِيرُ الْمُسْنَدِ إِلَيْهِ <small>ص١٣٤</small></h3>
+  <p>يَأْتِي الْمُسْنَدُ إِلَيْهِ نَكِرَةً لِإِفَادَةِ أَنَّهُ <b>فَرْدٌ غَيْرُ مُعَيَّنٍ</b> مِنْ أَفْرَادِ جِنْسِهِ، أَوْ لِإِفَادَةِ <b>النَّوْعِيَّةِ</b> (جَاءَنِي رَجُلٌ: لَا رَجُلَانِ / لَا امْرَأَةٌ). وَقَدْ تَتَمَحَّضُ لِلْعَدَدِ إِذَا وُصِفَتْ بِهِ (﴿إِلَهَيْنِ اثْنَيْنِ﴾ [النحل: ٥١])، وَلِلنَّوْعِيَّةِ (﴿وَمَا مِنْ دَابَّةٍ فِي الْأَرْضِ وَلَا طَائِرٍ يَطِيرُ بِجَنَاحَيْهِ﴾ [الأنعام: ٣٨]). وَمِنْ أَغْرَاضِهِ الْبَلَاغِيَّةِ:</p>
+  <div class="tbl-wrap"><table class="tbl nofirst">
+    <tr><th style="width:6.2rem">الْغَرَضُ</th><th>الشَّاهِدُ وَوَجْهُهُ</th></tr>
+    <tr><td><b>١ فَرْدٌ غَيْرُ مُعَيَّنٍ</b></td><td class="q-t">﴿وَجَاءَ مِنْ أَقْصَى الْمَدِينَةِ <b>رَجُلٌ</b> يَسْعَى﴾ [القصص: ٢٠] · ﴿وَقَالَ <b>رَجُلٌ</b> مُؤْمِنٌ مِنْ آلِ فِرْعَوْنَ﴾ [غافر: ٢٨] <span class="n" style="color:var(--ink)">— لَا غَرَضَ فِي تَعْيِينِهِ.</span></td></tr>
+    <tr><td><b>٢ التَّعْظِيمُ</b></td><td><span class="q-t">﴿وَلَكُمْ فِي الْقِصَاصِ <b>حَيَاةٌ</b>﴾ [البقرة: ١٧٩] · ﴿فَإِنَّ مَعَ الْعُسْرِ <b>يُسْرًا</b>﴾ [الشرح: ٥]</span> (يُسْرًا عَظِيمًا) · <span class="b-t">«إِنَّ مِنَ الْبَيَانِ <b>سِحْرًا</b> وَإِنَّ مِنَ الشِّعْرِ <b>حُكْمًا</b>»</span> · <span class="b-t">أَهُمُّ بِشَيْءٍ وَاللَّيَالِي كَأَنَّهَا</span></td></tr>
+    <tr><td><b>٣ التَّحْقِيرُ</b></td><td class="c-t">لَكَ <b>عَدُوٌّ</b> لَا يُعْتَدُّ بِهِ — أَيْ عَدُوٌّ حَقِيرُ الشَّأْنِ. <span class="n" style="color:var(--ink)">وَمِنْهُ تَنْكِيرُ «دَهْرٌ» و«صَاحِبٌ» فِي بَيْتِ إِبْرَاهِيمَ بْنِ الْعَبَّاسِ.</span></td></tr>
+    <tr><td><b>٤ التَّكْثِيرُ</b></td><td><span class="c-t">إِنَّ لَهُ لَ<b>إِبِلًا</b> وَإِنَّ لَهُ لَ<b>غَنَمًا</b></span> · <span class="q-t">﴿قَالُوا إِنَّ لَنَا لَ<b>أَجْرًا</b> إِنْ كُنَّا نَحْنُ الْغَالِبِينَ﴾ [الأعراف: ١١٣]</span> · <span class="b-t">لَهُ <b>هِمَمٌ</b> لَا مُنْتَهَى لِكِبَارِهَا</span> (تَكْثِيرٌ وَتَعْظِيمٌ مَعًا)</td></tr>
+    <tr><td><b>٥ التَّقْلِيلُ</b></td><td><span class="q-t">﴿وَ<b>رِضْوَانٌ</b> مِنَ اللَّهِ أَكْبَرُ﴾ [التوبة: ٧٢]</span> (رِضْوَانٌ قَلِيلٌ مِنْهُ أَكْبَرُ مِنَ الْجَنَّاتِ)</td></tr>
+    <tr><td><b>٦ التَّعْظِيمُ وَالتَّحْقِيرُ مَعًا</b></td><td class="b-t">لَهُ <b>حَاجِبٌ</b> عَنْ كُلِّ أَمْرٍ يَشِينُهُ &nbsp;·&nbsp; وَلَيْسَ لَهُ عَنْ طَالِبِ الْعُرْفِ <b>حَاجِبٌ</b> <span class="n" style="color:var(--ink)">— الْأَوَّلُ لِلتَّعْظِيمِ وَالثَّانِي لِلتَّحْقِيرِ وَالتَّقْلِيلِ (أَبُو السَّمْطِ).</span></td></tr>
+  </table></div>
+
+  <h3 class="s">ب) تَنْكِيرُ الْمُسْنَدِ وَتَعْرِيفُهُ <small>ص١٨٨</small></h3>
+  <div class="cols">
+    <div><b>أَغْرَاضُ تَنْكِيرِهِ:</b>
+      <ul class="pt">
+        <li><b>عَدَمُ إِرَادَةِ الْقَصْرِ أَوِ الْعَهْدِ:</b> <span class="c-t">مُحَمَّدٌ كَاتِبٌ، عَمْرٌو شَاعِرٌ</span> (مُجَرَّدُ إِخْبَارٍ). فَإِنْ أَرَدْتَ التَّخْصِيصَ قُلْتَ: «مُحَمَّدٌ الْكَاتِبُ».</li>
+        <li><b>التَّفْخِيمُ وَالتَّعْظِيمُ:</b> <span class="q-t">﴿ذَلِكَ الْكِتَابُ لَا رَيْبَ فِيهِ <b>هُدًى</b> لِلْمُتَّقِينَ﴾ [البقرة: ٢]</span> — هِدَايَةٌ لَا يُدْرَكُ كُنْهُهَا؛ وَكَذَا ﴿كِتَابٌ أَنْزَلْنَاهُ مُبَارَكٌ﴾ [الأنعام: ١٥٥].</li>
+        <li><b>التَّحْقِيرُ وَالتَّهْوِينُ:</b> <span class="b-t">إِذَا هُوَ أَمْسَى <b>حِلْبَةً</b> مِنْ دَمِ الْفَصْدِ</span> (قَيْسُ بْنُ جَرْوَةَ).</li>
+      </ul></div>
+    <div><b>أَغْرَاضُ تَعْرِيفِهِ:</b>
+      <ul class="pt">
+        <li><b>إِرَادَةُ الْعَهْدِ:</b> الْحَدَثُ مَعْهُودٌ لِلْمُخَاطَبِ وَيَجْهَلُ صَاحِبَهُ: <span class="c-t">زَيْدٌ <b>الْمُنْطَلِقُ</b></span>. وَيُخْطِئُ مَنْ يَقُولُ «زَيْدٌ الْمُنْطَلِقُ وَعَمْرٌو» (تَنَاقُضٌ)؛ وَالصَّوَابُ «زَيْدٌ وَعَمْرٌو الْمُنْطَلِقَانِ». وَكَذَا لَا يُقَالُ: «امْرُؤُ الْقَيْسِ هُوَ الْقَائِلُ هَذَا الْبَيْتَ وَأَبُو ذُؤَيْبٍ».</li>
+        <li><b>إِفَادَةُ الْقَصْرِ</b> ادِّعَاءً وَمُبَالَغَةً (مَدْحٌ وَفَخْرٌ وَرِثَاءٌ): <span class="c-t">زَيْدٌ الشَّاعِرُ · عَمْرٌو الشُّجَاعُ · حَاتِمٌ الْجَوَادُ</span>؛ <span class="b-t">أَنَا الصَّائِحُ الْمَحْكِيُّ وَالْآخَرُ الصَّدَى</span> (الْمُتَنَبِّي).</li>
+      </ul></div>
+  </div>
+
+  <div class="rule"><b>قَاعِدَةٌ:</b> النَّكِرَةُ مُسْنَدًا إِلَيْهِ = <b>فَرْدِيَّةٌ/نَوْعِيَّةٌ أَصْلًا</b>، ثُمَّ تَعْظِيمٌ أَوْ تَحْقِيرٌ أَوْ تَكْثِيرٌ أَوْ تَقْلِيلٌ بِالسِّيَاقِ. وَالْمُسْنَدُ النَّكِرَةُ = <b>إِخْبَارٌ مُجَرَّدٌ</b> (أَوْ تَفْخِيمٌ/تَحْقِيرٌ)، وَالْمُسْنَدُ الْمُعَرَّفُ = <b>عَهْدٌ أَوْ قَصْرٌ</b>.</div>
+
+  <div class="idn"><b>Poin ujian:</b> Tankir musnad ilaih: fard ghairu mu&rsquo;ayyan (tanpa tujuan menentukan), ta&rsquo;zhim, tahqir, taktsir, taqlil (bisa bergabung: <i>hajib</i>). Tankir musnad: tidak bermaksud qashr/&lsquo;ahd, tafkhim (<i>hudan</i>), tahqir. Ta&rsquo;rif musnad: &lsquo;ahd (<i>Zaid al-munthaliq</i>) dan qashr idda&rsquo;i (<i>Zaid asy-syair</i>). Kesalahan klasik: <i>Zaid al-munthaliq wa &lsquo;Amr</i> (tanaqudh).</div>
+  <div class="pf"><a href="#p1">↑ الفهرس</a><span>4 / 15</span></div>
+</section>
+
+<!-- ============ ٥: الموضوع ٣ ============ -->
+<section class="lembar" id="p5">
+  <div class="lh"><div class="no">٣</div><div class="lh-t"><div class="jd">الذِّكْرُ وَالْحَذْفُ</div><div class="idn-t">Dzikr &amp; hadzf: musnad ilaih dan musnad</div></div><div class="mr">ف٢ ص٩٧–١١٠ · ف٣ ص١٦٧–١٨٣</div></div>
+
+  <h3 class="s">أ) حَذْفُ الْمُسْنَدِ إِلَيْهِ <small>ص٩٧–١٠٧</small></h3>
+  <p><b>شَرْطَا كُلِّ حَذْفٍ:</b> ١) <b>قَرِينَةٌ</b> تَدُلُّ عَلَى الْمَحْذُوفِ، ٢) <b>سِرٌّ بَلَاغِيٌّ</b> يُرَجِّحُهُ عَلَى الذِّكْرِ. <b>وَثَلَاثُ مَزَايَا</b> وَرَاءَ كُلِّ حَذْفٍ: <b>الْإِيجَازُ</b> · <b>إِثَارَةُ خَيَالِ الْمُخَاطَبِ</b> وَإِيقَاظُ مَشَاعِرِهِ · <b>الِاحْتِرَازُ عَنِ الْعَبَثِ بِنَاءً عَلَى الظَّاهِرِ</b>. قَالَ عَبْدُ الْقَاهِرِ: «هُوَ بَابٌ دَقِيقُ الْمَسْلَكِ، لَطِيفُ الْمَأْخَذِ، عَجِيبُ الْأَمْرِ، شَبِيهٌ بِالسِّحْرِ».</p>
+  <div class="tbl-wrap"><table class="tbl nofirst">
+    <tr><th style="width:7.4rem">سِرُّ الْحَذْفِ</th><th>الْبَيَانُ وَالشَّاهِدُ</th></tr>
+    <tr><td><b>الدِّيَارُ وَالْأَطْلَالُ، وَالْمَدْحُ وَالْفَخْرُ وَالرِّثَاءُ وَالْهِجَاءُ</b></td><td>يَكْثُرُ وَيَطَّرِدُ: كَرَاهَةُ نِسْبَةِ الدِّيَارِ الْمُتَغَيِّرَةِ إِلَى الْحَبِيبَةِ (<span class="b-t">دَارٌ لِمَيَّةَ…</span> لَا «تِلْكَ دَارُ…»)، وَانْفِعَالُ الشَّاعِرِ؛ وَفِي الْمَدْحِ قَطْعُ الْكَلَامِ وَاسْتِئْنَافُ مَعْنًى مُتَمَيِّزٍ: <span class="b-t">بُنَاةُ مَكَارِمَ · قَوْمٌ إِذَا لَبِسُوا الْحَدِيدَ تَنَمَّرُوا</span> (أَصْلُهُ: هُمْ بُنَاةٌ).</td></tr>
+    <tr><td><b>ضِيقُ الْمَقَامِ</b></td><td>حُزْنٌ أَوْ خَوْفُ فَوَاتٍ أَوْ تَعَجُّبٌ: <span class="q-t">﴿وَقَالَتْ <b>عَجُوزٌ عَقِيمٌ</b>﴾ [الذاريات: ٢٩]</span> (أَنَا عَجُوزٌ) · <span class="c-t">حَرِيقٌ! غَرِيقٌ!</span> · <span class="b-t">قُلْتُ: عَلِيلٌ سَهَرٌ دَائِمٌ</span></td></tr>
+    <tr><td><b>تَعَيُّنُهُ</b></td><td>حَقِيقَةً: <span class="q-t">﴿عَالِمُ الْغَيْبِ وَالشَّهَادَةِ الْكَبِيرُ الْمُتَعَالِ﴾ [الرعد: ٩]</span>؛ ادِّعَاءً: <span class="q-t">﴿فَقَالُوا <b>سَاحِرٌ كَذَّابٌ</b>﴾ [غافر: ٢٤]</span> (هَذَا)؛ عَهْدًا: «حَضَرَ».</td></tr>
+    <tr><td><b>ظُهُورُهُ</b> وَ<b>اتِّبَاعُ الِاسْتِعْمَالِ</b></td><td><span class="q-t">﴿كَلَّا إِذَا بَلَغَتِ التَّرَاقِيَ﴾ [القيامة: ٢٦]</span> (الرُّوحُ) · <span class="q-t">﴿حَتَّى تَوَارَتْ بِالْحِجَابِ﴾ [ص: ٣٢]</span> (الشَّمْسُ) · الْأَمْثَالُ لَا تُغَيَّرُ: «رَمْيَةٌ مِنْ غَيْرِ رَامٍ».</td></tr>
+    <tr><td><b>بِنَاءُ الْفِعْلِ لِلْمَفْعُولِ</b> (حَذْفُ الْفَاعِلِ)</td><td>خَوْفًا عَلَيْهِ أَوْ مِنْهُ، احْتِقَارُهُ، الْجَهْلُ بِهِ أَوِ الْعِلْمُ بِهِ، إِشَارَةً إِلَى سُرْعَةِ الِامْتِثَالِ: <span class="q-t">﴿وَقِيلَ يَا أَرْضُ ابْلَعِي مَاءَكِ… وَغِيضَ الْمَاءُ وَقُضِيَ الْأَمْرُ﴾ [هود: ٤٤]</span> · <span class="q-t">﴿وَأُلْقِيَ السَّحَرَةُ سَاجِدِينَ﴾ [الأعراف: ١٢٠]</span>.</td></tr>
+    <tr><td><b>أَسْرَارٌ أُخْرَى</b></td><td>عَدَمُ الِاعْتِدَادِ بِهِ (﴿ثُمَّ بَدَا لَهُمْ…﴾) · تَعْجِيلُ الْمَسَرَّةِ (انْظُرْ «دِينَارٌ») · تَأَتِّي الْإِنْكَارِ · تَحْقِيرُهُ وَصَوْنُ اللِّسَانِ عَنْهُ · تَعْظِيمُهُ وَصَوْنُهُ عَنِ اللِّسَانِ.</td></tr>
+  </table></div>
+
+  <h3 class="s">ب) ذِكْرُ الْمُسْنَدِ إِلَيْهِ <small>ص١٠٨ — مَعَ وُجُودِ الْقَرِينَةِ</small></h3>
+  <p>زِيَادَةُ <b>التَّقْرِيرِ وَالْإِيضَاحِ</b> (<span class="q-t">﴿أُولَئِكَ عَلَى هُدًى مِنْ رَبِّهِمْ وَأُولَئِكَ هُمُ الْمُفْلِحُونَ﴾ [البقرة: ٥]</span>، وَتَكْرَارُ «أَنَا» عِنْدَ عَمْرِو بْنِ كُلْثُومٍ وَ«صَخْرٍ» عِنْدَ الْخَنْسَاءِ) · <b>التَّسْجِيلُ عَلَى السَّامِعِ</b> حَتَّى لَا يُنْكِرَ (<span class="b-t">هَذَا ابْنُ خَيْرِ عِبَادِ اللَّهِ</span>) · <b>إِطَالَةُ الْكَلَامِ</b> (<span class="q-t">﴿هِيَ عَصَايَ أَتَوَكَّأُ عَلَيْهَا﴾ [طه: ١٨]</span>) · <b>التَّلَذُّذُ بِذِكْرِهِ</b> (<span class="b-t">لَيْلَايَ مِنْكُنَّ أَمْ لَيْلَى مِنَ الْبَشَرِ</span>) · ضَعْفُ التَّعْوِيلِ عَلَى الْقَرِينَةِ · التَّنْبِيهُ عَلَى غَبَاءِ السَّامِعِ · التَّعْظِيمُ أَوِ الْإِهَانَةُ · التَّبَرُّكُ.</p>
+
+  <h3 class="s">ج) حَذْفُ الْمُسْنَدِ <small>ص١٦٧–١٨٠</small></h3>
+  <div class="cols">
+    <div><ul class="pt">
+      <li><b>ضِيقُ الْمَقَامِ:</b> <span class="b-t">فَإِنِّي وَقَيَّارٌ بِهَا لَغَرِيبُ</span> (ضَابِئُ بْنُ الْحَارِثِ).</li>
+      <li><b>تَعْظِيمُ الْمُسْنَدِ إِلَيْهِ:</b> <span class="q-t">﴿وَاللَّهُ وَرَسُولُهُ أَحَقُّ أَنْ يُرْضُوهُ﴾ [التوبة: ٦٢]</span>.</li>
+      <li><b>اتِّبَاعُ الِاسْتِعْمَالِ:</b> خَرَجْتُ فَإِذَا زَيْدٌ · لَوْلَا زَيْدٌ · لَعَمْرُكَ.</li>
+    </ul></div>
+    <div><ul class="pt">
+      <li><b>التَّأْكِيدُ وَالِاخْتِصَاصُ:</b> <span class="q-t">﴿قُلْ لَوْ أَنْتُمْ تَمْلِكُونَ خَزَائِنَ رَحْمَةِ رَبِّي﴾ [الإسراء: ١٠٠]</span> (لَوْ تَمْلِكُونَ تَمْلِكُونَ).</li>
+      <li><b>بِنَاءُ الْجُمْلَةِ عَلَى كَلِمَةٍ:</b> <span class="q-t">﴿فَلَا فَوْتَ﴾ [سبأ: ٥١] · ﴿لَا ضَيْرَ﴾ [الشعراء: ٥٠]</span>.</li>
+      <li><b>حَذْفُهُمَا مَعًا:</b> <span class="q-t">﴿فَضَرْبَ الرِّقَابِ﴾ [محمد: ٤] · ﴿قَالُوا خَيْرًا﴾ [النحل: ٣٠]</span>.</li>
+    </ul></div>
+  </div>
+
+  <h3 class="s">د) ذِكْرُ الْمُسْنَدِ <small>ص١٨١</small></h3>
+  <p>التَّعْرِيضُ بِغَبَاوَةِ السَّامِعِ (<span class="q-t">﴿قَالَ بَلْ فَعَلَهُ كَبِيرُهُمْ هَذَا﴾ [الأنبياء: ٦٣]</span>) · ضَعْفُ التَّعْوِيلِ عَلَى الْقَرِينَةِ (عَنْتَرَةُ أَشْجَعُ الْجَاهِلِيِّينَ وَحَاتِمٌ أَجْوَدُهُمْ) · تَعَيُّنُ كَوْنِهِ اسْمًا (ثُبُوتٌ) أَوْ فِعْلًا (تَجَدُّدٌ): <span class="c-t">زَيْدٌ مُنْطَلِقٌ وَعَمْرٌو يَنْطَلِقُ</span> · التَّعَجُّبُ مِنْ شَأْنِ الْمُسْنَدِ إِلَيْهِ · زِيَادَةُ التَّقْرِيرِ (<span class="q-t">﴿لَيَقُولُنَّ خَلَقَهُنَّ الْعَزِيزُ الْعَلِيمُ﴾ [الزخرف: ٩]</span>).</p>
+
+  <div class="idn"><b>Poin ujian:</b> Syarat hadzf = qarinah + sirr balaghi. Tiga faedah umum: ijaz, membangkitkan imajinasi mukhathab, menghindari &lsquo;abats. Sirr hadzf musnad ilaih: atlal/madh/fakhr, dhiq al-maqam, ta&rsquo;ayyun, zhuhur, ittiba&rsquo; isti&rsquo;mal, bina&rsquo; lil-maf&rsquo;ul. Dzikr: taqrir, tasjil, ithalah, taladzdzudz, ta&rsquo;ridh bi-ghabawah. Hadzf musnad: dhiq, ta&rsquo;zhim, ittiba&rsquo; isti&rsquo;mal, ta&rsquo;kid/ikhtishash, bina&rsquo; kalam di atas satu kata.</div>
+  <div class="pf"><a href="#p1">↑ الفهرس</a><span>5 / 15</span></div>
+</section>
+
+<!-- ============ ٦: الموضوع ٤ (أ) ============ -->
+<section class="lembar" id="p6">
+  <div class="lh"><div class="no">٤</div><div class="lh-t"><div class="jd">التَّقْدِيمُ وَالتَّأْخِيرُ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(١) تَقْدِيمُ الْمُسْنَدِ إِلَيْهِ</span></div><div class="idn-t">Taqdim wa ta&rsquo;khir (1): mendahulukan musnad ilaih</div></div><div class="mr">ف٢ · ص١٥١–١٦٥</div></div>
+
+  <p>الْمُبْتَدَأُ رُتْبَتُهُ التَّقْدِيمُ، وَالْفَاعِلُ رُتْبَتُهُ التَّأْخِيرُ؛ فَإِذَا قُدِّمَ الْمُسْنَدُ إِلَيْهِ عَلَى خَبَرِهِ الْفِعْلِيِّ — نَحْوَ «مَا أَنَا فَعَلْتُ» وَ«أَنَا مَا فَعَلْتُ» وَ«أَنَا فَعَلْتُ» — فَلِأَسْرَارٍ بَلَاغِيَّةٍ، وَأَهَمُّهَا <b>الِاخْتِصَاصُ</b> أَوِ <b>التَّوْكِيدُ وَتَقْوِيَةُ الْحُكْمِ</b>.</p>
+
+  <h3 class="s">١) تَقْدِيمُهُ فِي النَّفْيِ <small>ص١٥١ — يَلِي أَدَاةَ النَّفْيِ</small></h3>
+  <p>«مَا أَنَا قُلْتُ هَذَا الشِّعْرَ» يُفِيدُ (عَبْدُ الْقَاهِرِ): <b>١.</b> نَفْيَ الْفِعْلِ عَنِ الْمُسْنَدِ إِلَيْهِ الْمُقَدَّمِ. <b>٢.</b> إِثْبَاتَ نَفْسِ الْفِعْلِ الْمَنْفِيِّ. <b>٣.</b> وُجُودَ فَاعِلٍ آخَرَ فَعَلَهُ.</p>
+  <div class="cols">
+    <div class="warn"><b>خَطَأٌ شَائِعٌ:</b> «مَا أَنَا قُلْتُ هَذَا الشِّعْرَ <u>وَلَا قَالَهُ أَحَدٌ</u>» (تَنَاقُضٌ) ← الصَّوَابُ: «… <b>بَلْ قَالَهُ غَيْرِي</b>». وَ«مَا أَنَا قُلْتُ شِعْرًا قَطُّ» (الْمَنْفِيُّ عَامٌّ فَيَسْتَحِيلُ) ← «مَا قُلْتُ شِعْرًا قَطُّ». وَ«مَا أَنَا ضَرَبْتُ إِلَّا زَيْدًا» ← «مَا ضَرَبْتُ إِلَّا زَيْدًا».</div>
+    <div>
+      <div class="sy b">وَمَا أَنَا أَسْقَمْتُ جِسْمِي بِهِ &nbsp;·&nbsp; وَلَا أَنَا أَضْرَمْتُ فِي الْقَلْبِ نَارَا <span class="n">— السُّقْمُ وَالنَّارُ مِنْ فِعْلِ غَيْرِي؛ وَفِيهِ عَجْزُ الشَّاعِرِ أَمَامَ عَوَاطِفِهِ (الْمُتَنَبِّي).</span></div>
+      <div class="n" style="font-size:.93em"><b>تَنْبِيهٌ:</b> ﴿وَلَا هُمْ يُنْظَرُونَ﴾ التَّقْدِيمُ فِيهِ لِلتَّأْكِيدِ لَا لِلِاخْتِصَاصِ؛ فَتُبْنَى الْأَحْكَامُ عَلَى الْأَكْثَرِ الْغَالِبِ لَا عَلَى الْقَطْعِ.</div>
+    </div>
+  </div>
+
+  <h3 class="s">٢) تَقْدِيمُهُ فِي الْإِثْبَاتِ <small>ص١٥٤ — يَسْبِقُ الْخَبَرَ الْفِعْلِيَّ مُثْبَتًا</small></h3>
+  <p>يُفِيدُ <b>الِاخْتِصَاصَ</b> (إِنْ أَرَدْتَ قَصْرَ الْفِعْلِ عَلَيْهِ) أَوِ <b>التَّوْكِيدَ</b> وَتَقْوِيَةَ الْحُكْمِ — وَالسِّيَاقُ يُحَدِّدُ: «مُحَمَّدٌ يَفْعَلُ الْخَيْرَ» أَكْدَ مِنْ «يَفْعَلُ مُحَمَّدٌ الْخَيْرَ». <span class="q-t">﴿فَهُمْ لَا يُؤْمِنُونَ﴾ [يس: ٧]</span> (تَأْكِيدُ نَفْيِ الْإِيمَانِ) · <span class="q-t">﴿لَا تَعْلَمُهُمْ نَحْنُ نَعْلَمُهُمْ﴾ [التوبة: ١٠١]</span> · <span class="q-t">﴿إِنَّا نَحْنُ نَزَّلْنَا عَلَيْكَ الْقُرْآنَ تَنْزِيلًا﴾ [الإنسان: ٢٣]</span>.</p>
+  <div class="rule"><b>مَقَامَاتُ التَّأْكِيدِ</b> <small>(ص١٥٧)</small> الَّتِي يُقَدَّمُ فِيهَا الْمُسْنَدُ إِلَيْهِ: ١) مَا سَبَقَهُ إِنْكَارٌ (<span class="q-t">﴿يَقُولُونَ عَلَى اللَّهِ الْكَذِبَ وَهُمْ يَعْلَمُونَ﴾ [آل عمران: ٧٥]</span>) · ٢) التَّكْذِيبُ وَإِبْطَالُ دَعْوَى (<span class="q-t">﴿قَالُوا آمَنَّا وَقَدْ دَخَلُوا بِالْكُفْرِ وَهُمْ قَدْ خَرَجُوا بِهِ﴾ [المائدة: ٦١]</span>) · ٣) مَا الْقِيَاسُ فِيهِ أَلَّا يَكُونَ (<span class="q-t">﴿لَا يَخْلُقُونَ شَيْئًا وَهُمْ يُخْلَقُونَ﴾ [النحل: ٢٠]</span>) · ٤) الْخَبَرُ الْغَرِيبُ (الْبَقَرَةُ تَكَلَّمَتْ) · ٥) الْوَعْدُ وَالضَّمَانُ (أَنَا أُعْطِيكَ) · ٦) الْمَدْحُ وَالْفَخْرُ وَالرِّثَاءُ (هُوَ يُعْطِي الْجَزِيلَ).</div>
+
+  <h3 class="s">٣) تَقْدِيمُ النَّكِرَةِ <small>ص١٦٠</small></h3>
+  <p>كَالْمَعْرِفَةِ، غَيْرَ أَنَّ النَّكِرَةَ يُرَادُ بِهَا <b>الْجِنْسُ</b> أَوِ <b>الْعَدَدُ</b>. <span class="c-t">مَا رَجُلٌ جَاءَنِي</span> = نَفْيُ الْمَجِيءِ عَنِ الرَّجُلِ وَإِثْبَاتُهُ لِغَيْرِهِ (امْرَأَةٍ أَوْ أَكْثَرَ مِنْ رَجُلٍ). <span class="c-t">رَجُلٌ جَاءَ</span> = تَأْكِيدٌ لِمُنْكِرٍ، أَوْ تَخْصِيصُ الْجِنْسِ (لَا امْرَأَةٌ) أَوِ الْعَدَدِ (لَا رَجُلَانِ): «شَرٌّ أَهَرَّ ذَا نَابٍ». فَإِنْ لَمْ تُرِدْ تَأْكِيدًا وَلَا تَخْصِيصًا قُلْتَ: «جَاءَ رَجُلٌ».</p>
+
+  <h3 class="s">٤) تَقْدِيمُ «مِثْلَ» وَ«غَيْرَ» <small>ص١٦١</small></h3>
+  <p>«مِثْلُكَ لَا يَبْخَلُ»: كِنَايَةٌ عَنْ نَفْيِ الْبُخْلِ عَنِ الْمُخَاطَبِ نَفْسِهِ، وَلَا يُرَادُ شَخْصٌ آخَرُ مُمَاثِلٌ لَهُ.</p>
+
+  <h3 class="s">٥) تَقْدِيمُ أَلْفَاظِ الْعُمُومِ عَلَى النَّفْيِ وَالْعَكْسُ <small>ص١٦٣</small></h3>
+  <div class="tbl-wrap"><table class="tbl nofirst">
+    <tr><th style="width:6.6rem">الصِّيغَةُ</th><th>الْمَعْنَى</th><th>الشَّاهِدُ</th></tr>
+    <tr><td><b>كُلٌّ + نَفْيٌ</b></td><td><b>عُمُومُ السَّلْبِ:</b> نَفْيٌ شَامِلٌ لِكُلِّ الْأَفْرَادِ (بُنِيَ النَّفْيُ عَلَى الْكُلِّيَّةِ فَلَا يَشِذُّ شَيْءٌ).</td><td><span class="b-t">ذَنْبًا <b>كُلُّهُ لَمْ أَصْنَعِ</b></span> · «<b>كُلُّ ذَلِكَ لَمْ يَكُنْ</b>» · جَمِيعُ الْقَوْمِ لَمْ يَأْتُوا</td></tr>
+    <tr><td><b>نَفْيٌ + كُلٌّ</b></td><td><b>سَلْبُ الْعُمُومِ:</b> ثُبُوتُ الْبَعْضِ وَنَفْيُ الْبَعْضِ (لِأَنَّ الْكُلِّيَّةَ قَيْدٌ، وَالنَّفْيُ إِذَا اتَّجَهَ إِلَى مُقَيَّدٍ انْصَبَّ عَلَى الْقَيْدِ).</td><td><span class="b-t"><b>مَا كُلُّ</b> مَا يَتَمَنَّى الْمَرْءُ يُدْرِكُهُ</span> · مَا جَاءَ كُلُّ الْقَوْمِ</td></tr>
+  </table></div>
+  <div class="idn"><b>Poin ujian:</b> <i>Ma ana qultu</i> = ikhtishash (menafikan dari yang didahulukan, menetapkan untuk selainnya) &mdash; tidak boleh diikuti <i>wa la ghairi</i>. Taqdim musnad ilaih pada itsbat = ikhtishash <u>atau</u> taukid (ditentukan siyaq). <i>Kullu&hellip; lam</i> = &lsquo;umum as-salb; <i>lam&hellip; kullu</i> = salb al-&lsquo;umum. Enam maqam taukid: ingkar, takdzib, mustab&rsquo;ad, gharib, wa&rsquo;d, madh/fakhr/ritsa&rsquo;.</div>
+  <div class="pf"><a href="#p1">↑ الفهرس</a><span>6 / 15</span></div>
+</section>
+
+<!-- ============ ٧: الموضوع ٤ (ب) ============ -->
+<section class="lembar" id="p7">
+  <div class="lh"><div class="no">٤</div><div class="lh-t"><div class="jd">التَّقْدِيمُ وَالتَّأْخِيرُ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(٢) تَقْدِيمُ الْمُسْنَدِ وَالْمُتَعَلِّقَاتِ</span></div><div class="idn-t">Taqdim wa ta&rsquo;khir (2): musnad dan muta&rsquo;alliqat (maf&rsquo;ul, jar-majrur, dll.)</div></div><div class="mr">ف٣ ص١٩٤ · ف٤ ص٢٣٧–٢٤٥</div></div>
+
+  <h3 class="s">أ) تَقْدِيمُ الْمُسْنَدِ <small>ص١٩٤ — الْأَصْلُ تَأَخُّرُهُ عَنِ الْمُبْتَدَإِ</small></h3>
+  <div class="tbl-wrap"><table class="tbl nofirst">
+    <tr><th style="width:7.2rem">الْغَرَضُ</th><th>الشَّاهِدُ وَوَجْهُهُ</th></tr>
+    <tr><td><b>١ إِفَادَةُ الْقَصْرِ</b><br><small>الْمَقْصُورُ عَلَيْهِ: الْمُسْنَدُ الْمُقَدَّمُ</small></td><td><span class="q-t">﴿لَكُمْ دِينُكُمْ وَلِيَ دِينِ﴾ [الكافرون: ٦]</span> (دِينُكُمْ مَقْصُورٌ عَلَيْكُمْ) · <span class="q-t">﴿لَا فِيهَا غَوْلٌ﴾ [الصافات: ٤٧]</span> نَفَى الْغَوْلَ عَنْ خَمْرِ الْجَنَّةِ وَأَثْبَتَهُ لِخُمُورِ الدُّنْيَا، وَلِذَا جَاءَ ﴿لَا رَيْبَ فِيهِ﴾ بِلَا تَقْدِيمٍ (لَا تَعَرُّضَ لِغَيْرِ الْقُرْآنِ) · <span class="b-t">تَعَبٌ كُلُّهَا الْحَيَاةُ</span> (ادِّعَاءً).</td></tr>
+    <tr><td><b>٢ التَّنْبِيهُ عَلَى أَنَّهُ خَبَرٌ لَا نَعْتٌ</b></td><td><span class="b-t"><b>لَهُ</b> هِمَمٌ لَا مُنْتَهَى لِكِبَارِهَا</span> (لَوْ أُخِّرَ لَتُوُهِّمَ أَنَّهُ نَعْتٌ) · <span class="q-t">﴿وَلَكُمْ فِي الْأَرْضِ مُسْتَقَرٌّ﴾ [الأعراف: ٢٤]</span>.</td></tr>
+    <tr><td><b>٣ التَّشْوِيقُ</b> إِلَى الْمُسْنَدِ إِلَيْهِ</td><td><span class="b-t">«<b>مَنْهُومَانِ</b> لَا يَشْبَعَانِ: طَالِبُ عِلْمٍ وَطَالِبُ مَالٍ»</span> · <span class="b-t"><b>ثَلَاثَةٌ</b> تُشْرِقُ الدُّنْيَا بِبَهْجَتِهَا…</span></td></tr>
+    <tr><td><b>٤ التَّفَاؤُلُ</b> · <b>٥ التَّأَلُّمُ وَالتَّضَجُّرُ</b></td><td><span class="b-t"><b>سَعِدَتْ</b> بِغُرَّةِ وَجْهِكَ الْأَيَّامُ</span> (تَفَاؤُلٌ) · <span class="b-t"><b>وَمِنْ نَكَدِ الدُّنْيَا</b> عَلَى الْحُرِّ أَنْ يَرَى عَدُوًّا…</span> (تَضَجُّرٌ — الْمُتَنَبِّي).</td></tr>
+  </table></div>
+
+  <h3 class="s">ب) تَقْدِيمُ الْمَفْعُولِ وَنَحْوِهِ مِنَ الْمُتَعَلِّقَاتِ عَلَى الْعَامِلِ <small>ص٢٣٧</small></h3>
+  <p>يُفِيدُ غَالِبًا <b>الِاخْتِصَاصَ</b> أَيْ قَصْرَ الْعَامِلِ الْمُؤَخَّرِ عَلَى مَعْمُولِهِ الْمُقَدَّمِ (مَفْعُولٌ، جَارٌّ وَمَجْرُورٌ، ظَرْفٌ، مَصْدَرٌ، حَالٌ): <span class="c-t">زَيْدًا أَكْرَمْتُ · بِمُحَمَّدٍ مَرَرْتُ · ضَاحِكًا جَاءَ زَيْدٌ</span>.</p>
+  <div class="sy q">﴿<b>إِيَّاكَ</b> نَعْبُدُ وَ<b>إِيَّاكَ</b> نَسْتَعِينُ﴾ [الفاتحة: ٥] · ﴿لَ<b>إِلَى اللَّهِ</b> تُحْشَرُونَ﴾ [آل عمران: ١٥٨] · ﴿<b>عَلَيْهِ</b> تَوَكَّلْتُ﴾ [التوبة: ١٢٩] <span class="n">— قَصْرُ الْعِبَادَةِ وَالِاسْتِعَانَةِ وَالْحَشْرِ وَالتَّوَكُّلِ عَلَى اللَّهِ.</span></div>
+  <div class="sy b"><b>بِالْعِلْمِ وَالْمَالِ</b> يَبْنِي النَّاسُ مُلْكَهُمْ (شَوْقِي) &nbsp;·&nbsp; إِذَا شِئْتَ يَوْمًا أَنْ تَسُودَ عَشِيرَةً <b>فَبِالْحِلْمِ</b> سُدْ لَا بِالتَّسَرُّعِ وَالشَّتْمِ</div>
+  <div class="cols">
+    <div><b>الْعَامِلُ الْمُقَدَّرُ كَالْمَذْكُورِ:</b> «زَيْدًا عَرَفْتُهُ»: إِنْ قُدِّرَ الْمُفَسِّرُ <u>بَعْدَ</u> الْمَنْصُوبِ (زَيْدًا عَرَفْتُ عَرَفْتُهُ) أَفَادَ <b>التَّخْصِيصَ</b>، وَإِنْ قُدِّرَ <u>قَبْلَهُ</u> (عَرَفْتُ زَيْدًا عَرَفْتُهُ) أَفَادَ <b>التَّوْكِيدَ</b>. وَقَدْ يَفِيدُ التَّقْدِيمُ <b>الِاهْتِمَامَ</b> أَوِ <b>رِعَايَةَ الْفَاصِلَةِ</b> وَالنَّغَمِ.</div>
+    <div class="warn"><b>خَطَأٌ شَائِعٌ:</b> «مَا زَيْدًا ضَرَبْتُ وَلَا غَيْرَهُ» وَ«مَا بِهَذَا أَمَرْتُكَ وَلَا بِغَيْرِهِ» (تَنَاقُضٌ). الصَّوَابُ: «مَا ضَرَبْتُ زَيْدًا وَلَا غَيْرَهُ» أَوْ «مَا زَيْدًا ضَرَبْتُ <b>بَلْ</b> عَمْرًا». وَ«مَا زَيْدًا ضَرَبْتُ وَلَكِنْ أَكْرَمْتُ» خَطَأٌ.</div>
+  </div>
+
+  <h3 class="s">ج) تَقْدِيمُ بَعْضِ الْمُتَعَلِّقَاتِ عَلَى بَعْضٍ <small>ص٢٤١</small></h3>
+  <p>الْأَصْلُ: الْفَاعِلُ قَبْلَ الْمَفْعُولِ، وَالْأَوَّلُ قَبْلَ الثَّانِي. وَيُخَالَفُ لِأَسْرَارٍ: <b>١)</b> انْشِغَالُ النَّاسِ بِالْمَفْعُولِ (قَتَلَ الْخَارِجِيَّ عَمْرٌو) · <b>٢)</b> <b>عِنَايَةٌ وَاهْتِمَامٌ بِحَسَبِ الْمَقَامِ:</b> <span class="q-t">﴿نَحْنُ نَرْزُقُكُمْ وَإِيَّاهُمْ﴾ [الأنعام: ١٥١]</span> (لِلْفُقَرَاءِ «مِنْ إِمْلَاقٍ» فَرِزْقُهُمْ أَهَمُّ) مُقَابِلَ <span class="q-t">﴿نَحْنُ نَرْزُقُهُمْ وَإِيَّاكُمْ﴾ [الإسراء: ٣١]</span> (لِلْأَغْنِيَاءِ «خَشْيَةَ إِمْلَاقٍ» فَرِزْقُ الْأَوْلَادِ هُوَ الْمَطْلُوبُ) · <b>٣)</b> أَنَّ تَأْخِيرَهُ يُخِلُّ بِالْمَعْنَى: <span class="q-t">﴿رَجُلٌ مُؤْمِنٌ <b>مِنْ آلِ فِرْعَوْنَ</b> يَكْتُمُ إِيمَانَهُ﴾ [غافر: ٢٨]</span> (لَوْ أُخِّرَ لَتُوُهِّمَ تَعَلُّقُهُ بِـ«يَكْتُمُ») · <b>٤)</b> الِاخْتِصَاصُ · <b>٥)</b> التَّبْكِيتُ وَالتَّوْبِيخُ: <span class="q-t">﴿وَجَعَلُوا <b>لِلَّهِ</b> شُرَكَاءَ الْجِنَّ﴾ [الأنعام: ١٠٠]</span> (مَحَلُّ الْإِنْكَارِ «لِلَّهِ» فَقُدِّمَ) · <b>٦)</b> الْمُحَافَظَةُ عَلَى الْفَاصِلَةِ وَالنَّسَقِ · <b>٧)</b> فَضْلُ الْمُقَدَّمِ.</p>
+
+  <div class="idn"><b>Poin ujian:</b> Taqdim musnad: qashr (<i>lakum dinukum</i>), tanbih bahwa ia khabar bukan na&rsquo;t, tasywiq, tafa&rsquo;ul, ta&rsquo;allum. Taqdim maf&rsquo;ul/jar-majrur &lsquo;ala al-&lsquo;amil = ikhtishash (+ taukid/ihtimam/fashilah). Pola <i>zaidan a&lsquo;rafthu</i>: mufassir sesudah = ikhtishash, sebelum = taukid. Taqdim sebagian muta&rsquo;alliq atas sebagian: ihtimam sesuai maqam (<i>nahnu narzuqukum wa iyyahum</i> vs <i>wa iyyakum</i>), mencegah salah paham, tabkit.</div>
+  <div class="pf"><a href="#p1">↑ الفهرس</a><span>7 / 15</span></div>
+</section>
+
+<!-- ============ ٨: الموضوع ٥ ============ -->
+<section class="lembar" id="p8">
+  <div class="lh"><div class="no">٥</div><div class="lh-t"><div class="jd">التَّقْيِيدُ بِالْمَفْعُولِ وَالشَّرْطِ</div><div class="idn-t">Taqyid fi&rsquo;l dengan maf&rsquo;ul &amp; syarth (in, idza, law)</div></div><div class="mr">ف٤ ص٢١٧–٢٣٧ · ف٣ ص١٩٧–٢١٤</div></div>
+
+  <h3 class="s">أ) تَقْيِيدُ الْفِعْلِ بِمَفْعُولٍ وَنَحْوِهِ <small>ص٢١٧</small></h3>
+  <p>الْفِعْلُ الْمُطْلَقُ: خَبَرٌ عَنْ وُقُوعِ الْحَدَثِ فَقَطْ (وَقَعَ ضَرْبٌ). وَمَعَ الْفَاعِلِ: نِسْبَةُ الْحَدَثِ إِلَيْهِ. وَمَعَ الْمَفْعُولِ: <b>الْتِبَاسُ الْحَدَثِ الْوَاقِعِ مِنَ الْفَاعِلِ بِالْمَفْعُولِ</b> وَوُقُوعُهُ عَلَيْهِ — «هُوَ يُعْطِي الدَّنَانِيرَ» بَيَانٌ لِجِنْسِ الْمُعْطَى لَا لِلْإِعْطَاءِ فِي نَفْسِهِ (عَبْدُ الْقَاهِرِ). وَالْغَرَضُ مِنَ الْقُيُودِ: <b>تَرْبِيَةُ الْفَائِدَةِ</b> أَيْ تَكْثِيرُهَا؛ كُلَّمَا زِدْتَ قَيْدًا ازْدَادَتِ الْفَائِدَةُ، وَالْمَقَامُ هُوَ الَّذِي يَقْتَضِيهِ.</p>
+  <div class="sy q">﴿ذَلِكُمْ قَوْلُكُمْ <b>بِأَفْوَاهِكُمْ</b>﴾ · ﴿مَا جَعَلَ اللَّهُ <b>لِرَجُلٍ</b> مِنْ قَلْبَيْنِ <b>فِي جَوْفِهِ</b>﴾ [الأحزاب: ٤] <span class="n">— الْقُيُودُ تُؤَكِّدُ الْإِنْكَارَ وَالزَّجْرَ (الْقَوْلُ لَا يَكُونُ إِلَّا بِالْفَمِ، وَ«رَجُلٌ» أَبْلَغُ إِذْ يُتَصَوَّرُ فِي الْمَرْأَةِ قَلْبَانِ حَالَ الْحَمْلِ).</span> · ﴿أَلَمْ أَقُلْ <b>لَكَ</b>﴾ [الكهف: ٧٥] <span class="n">— «لَكَ» تَأْكِيدُ اللَّوْمِ.</span></div>
+
+  <h3 class="s">ب) حَذْفُ الْمَفْعُولِ <small>ص٢٢٢ — لِلْفِعْلِ الْمُتَعَدِّي فَقَطْ</small></h3>
+  <div class="cols">
+    <div><ul class="pt">
+      <li><b>إِثْبَاتُ الْمَعْنَى لِلْفَاعِلِ فِي نَفْسِهِ</b> بِلَا مَفْعُولٍ مُعَيَّنٍ (كَاللَّازِمِ): يَحُلُّ وَيَعْقِدُ، يُعْطِي وَيَمْنَعُ؛ <span class="q-t">﴿هَلْ يَسْتَوِي الَّذِينَ يَعْلَمُونَ وَالَّذِينَ لَا يَعْلَمُونَ﴾ [الزمر: ٩]</span> · <span class="q-t">﴿وَأَنَّهُ هُوَ أَضْحَكَ وَأَبْكَى﴾ [النجم: ٤٣]</span> (لَا يُقَدَّرُ مَفْعُولٌ).</li>
+      <li><b>الْإِيضَاحُ بَعْدَ الْإِبْهَامِ:</b> <span class="q-t">﴿مَنْ يَشَأِ اللَّهُ يُضْلِلْهُ﴾ [الأنعام: ٣٩]</span> (أَيْ: مَنْ يَشَأْ إِضْلَالَهُ).</li>
+      <li><b>تَهْيِئَةُ الْعِبَارَةِ</b> لِوُقُوعِ الْفِعْلِ عَلَى صَرِيحِ لَفْظِ الْمَفْعُولِ، إِظْهَارًا لِكَمَالِ الْعِنَايَةِ.</li>
+      <li><b>دَفْعُ تَوَهُّمِ غَيْرِ الْمُرَادِ</b> ابْتِدَاءً.</li>
+    </ul></div>
+    <div><ul class="pt">
+      <li><b>التَّعْمِيمُ</b> وَالِامْتِنَاعُ عَنْ قَصْرِهِ عَلَى مَذْكُورٍ.</li>
+      <li><b>اسْتِهْجَانُ ذِكْرِهِ</b> (قَوْلُ عَائِشَةَ — رَضِيَ اللَّهُ عَنْهَا) · <b>صَوْنُ اللِّسَانِ</b> عَنِ النُّطْقِ بِهِ: لَعَنَ اللَّهُ وَأَخْزَى.</li>
+      <li><b>الِاخْتِصَارُ وَالْإِيجَازُ</b> لِوُضُوحِ الْقَرِينَةِ: أَصْغَيْتُ إِلَيْهِ (أُذُنِي) · أَغْضَيْتُ عَنْهُ (بَصَرِي).</li>
+      <li><b>تَعَيُّنُهُ:</b> نَحْمَدُ وَنَشْكُرُ (اللَّهَ).</li>
+    </ul></div>
+  </div>
+
+  <h3 class="s">ج) تَقْيِيدُ الْفِعْلِ بِأَدَوَاتِ الشَّرْطِ: إِنْ، إِذَا، لَوْ <small>ص١٩٧</small></h3>
+  <div class="tbl-wrap"><table class="tbl nofirst">
+    <tr><th style="width:3.4rem">الْأَدَاةُ</th><th>الدَّلَالَةُ</th><th>الشَّاهِدُ</th></tr>
+    <tr><td><b>إِذَا</b></td><td>شَرْطٌ فِي الِاسْتِقْبَالِ <b>مَقْطُوعٌ بِوُقُوعِهِ</b> (أَوْ يُظَنُّ وُقُوعُهُ ظَنًّا قَوِيًّا)؛ فَالْغَالِبُ أَنْ يَكُونَ فِعْلُهَا <b>مَاضِيًا</b> إِشْعَارًا بِتَحَقُّقِ الْوُقُوعِ.</td><td class="c-t">إِذَا غَرَبَتِ الشَّمْسُ حَلَّ الظَّلَامُ</td></tr>
+    <tr><td><b>إِنْ</b></td><td>شَرْطٌ فِي الِاسْتِقْبَالِ <b>غَيْرُ مَقْطُوعٍ بِوُقُوعِهِ</b>: مُتَرَدَّدٌ فِيهِ، أَوْ يُظَنُّ عَدَمُهُ، أَوْ نَادِرٌ؛ وَالْأَصْلُ دُخُولُهَا عَلَى <b>الْمُضَارِعِ</b>.</td><td class="c-t">إِنْ تَزُرْنِي أُكْرِمْكَ</td></tr>
+    <tr><td><b>لَوْ</b></td><td>شَرْطٌ فِي <b>الْمَاضِي</b> مَعَ الْقَطْعِ بِانْتِفَاءِ الشَّرْطِ وَالْجَزَاءِ (امْتِنَاعُ الْجَوَابِ لِامْتِنَاعِ الشَّرْطِ)؛ فَجُمْلَتَاهَا مَاضِيَتَانِ.</td><td class="q-t">﴿لَوْ كَانَ فِيهِمَا آلِهَةٌ إِلَّا اللَّهُ لَفَسَدَتَا﴾ [الأنبياء: ٢٢]</td></tr>
+  </table></div>
+  <div class="sy q">﴿فَإِذَا جَاءَتْهُمُ <b>الْحَسَنَةُ</b> قَالُوا لَنَا هَذِهِ وَإِنْ تُصِبْهُمْ <b>سَيِّئَةٌ</b> يَطَّيَّرُوا بِمُوسَى﴾ [الأعراف: ١٣١] <span class="n">— الْحَسَنَةُ مُعَرَّفَةٌ بِأَلْ الْجِنْسِيَّةِ كَثِيرَةُ الْوُقُوعِ (إِذَا + مَاضٍ)، وَالسَّيِّئَةُ نَكِرَةٌ لِلتَّقْلِيلِ نَادِرَةٌ (إِنْ + مُضَارِعٌ).</span></div>
+  <p><b>إِنْ مَوْضِعَ إِذَا</b> (ص٢٠٤): تَنْزِيلُ الْمُحَقَّقِ مَنْزِلَةَ غَيْرِ الْمُحَقَّقِ لِلِاسْتِبْطَاءِ (إِنْ طَلَعَتِ الشَّمْسُ ذَهَبْتُ إِلَى الْحَبِيبِ) أَوِ الِاسْتِثْقَالِ (إِنْ مَاتَ فُلَانٌ الْبَخِيلُ…) أَوِ التَّوْبِيخِ: <span class="q-t">﴿وَإِنْ كُنْتُمْ فِي رَيْبٍ مِمَّا نَزَّلْنَا عَلَى عَبْدِنَا﴾ [البقرة: ٢٣]</span>. وَعَكْسُهُ (<b>إِذَا مَوْضِعَ إِنْ</b>) لِإِبْرَازِ غَيْرِ الْمُحَقَّقِ فِي صُورَةِ الْمُحَقَّقِ — كَمَا فِي ﴿وَإِذَا مَسَّ النَّاسَ ضُرٌّ﴾ [الروم: ٣٣] لِأَنَّ الْمُرَادَ الْكَافِرُ.</p>
+  <p><b>الْمَاضِي مَعَ إِنْ</b> (ص٢٠٩): لِإِبْرَازِ غَيْرِ الْحَاصِلِ فِي صُورَةِ الْحَاصِلِ: <b>التَّفَاؤُلُ</b> (إِنْ ظَفِرْنَا بِالْأَعْدَاءِ تَحَقَّقَ الْأَمَانُ) · <b>التَّعْرِيضُ بِمَا هُوَ وَاقِعٌ</b> (﴿فَإِنْ زَلَلْتُمْ مِنْ بَعْدِ مَا جَاءَتْكُمُ الْبَيِّنَاتُ﴾ [البقرة: ٢٠٩]) · <b>الرَّغْبَةُ فِي وُقُوعِ الشَّرْطِ</b> (﴿إِنْ أَرَدْنَ تَحَصُّنًا﴾ [النور: ٣٣]) · الْإِشَارَةُ إِلَى وُقُوعِهِ لَا مَحَالَةَ. &nbsp;<b>لَوْ</b> (ص٢١٢) لَا تَدْخُلُ عَلَى الْمُضَارِعِ إِلَّا لِنُكْتَةٍ: <b>اسْتِمْرَارُ الْفِعْلِ فِيمَا مَضَى</b> (﴿لَوْ يُطِيعُكُمْ فِي كَثِيرٍ مِنَ الْأَمْرِ لَعَنِتُّمْ﴾ [الحجرات: ٧]) أَوْ <b>تَنْزِيلُهُ مَنْزِلَةَ الْمَاضِي</b> لِتَحَقُّقِ الْوُقُوعِ (﴿وَلَوْ تَرَى إِذْ وُقِفُوا عَلَى النَّارِ﴾ [الأنعام: ٢٧]).</p>
+
+  <div class="idn"><b>Poin ujian:</b> Taqyid maf&rsquo;ul = tarbiyat al-fa&rsquo;idah. Hadzf maf&rsquo;ul: itsbat makna untuk fa&rsquo;il tanpa maf&rsquo;ul tertentu (<i>yu&rsquo;thi wa yamna&rsquo;</i>), idhah ba&rsquo;da ibham, ta&rsquo;mim, istihjan, ikhtishar, ta&rsquo;ayyun, shaun al-lisan. <i>Idza</i> = pasti terjadi (biasanya fi&rsquo;l madhi); <i>in</i> = ragu/jarang (mudhari&rsquo;); <i>law</i> = madhi, imtina&rsquo; syarth wa jawab. <i>In</i> menggantikan <i>idza</i>: istib&rsquo;ad/taubikh; madhi setelah <i>in</i>: tafa&rsquo;ul/ta&rsquo;ridh/raghbah.</div>
+  <div class="pf"><a href="#p1">↑ الفهرس</a><span>8 / 15</span></div>
+</section>
+
+<!-- ============ ٩: الموضوعان ٦ و٧ ============ -->
+<section class="lembar" id="p9">
+  <div class="lh"><div class="no">٦</div><div class="lh-t"><div class="jd">التَّخْصِيصُ بِالْإِضَافَةِ وَالْوَصْفِ</div><div class="idn-t">Takhshish musnad dengan idhafah &amp; washf</div></div><div class="mr">ف٣ ص١٩٣ · ف٢ ص١٤١</div></div>
+
+  <p>الْغَرَضُ مِنْ تَخْصِيصِ الْمُسْنَدِ بِالْوَصْفِ أَوْ بِالْإِضَافَةِ <b>تَرْبِيَةُ الْفَائِدَةِ وَتَكْثِيرُهَا</b>، وَجَعْلُهَا أَتَمَّ وَأَكْمَلَ — لِأَنَّ <b>زِيَادَةَ الْمَبْنَى تَدُلُّ عَلَى كَثْرَةِ الْمَعْنَى</b>. <span class="c-t">امْرُؤُ الْقَيْسِ شَاعِرٌ <b>فَارِسٌ</b></span> (وَصْفٌ) · <span class="c-t">زُهَيْرٌ شَاعِرُ <b>حِكْمَةٍ</b></span> (إِضَافَةٌ).</p>
+  <div class="cols">
+    <div class="sy b">حَمِيَ الْحَدِيدُ عَلَيْهِمْ فَكَأَنَّهُ &nbsp;·&nbsp; <b>وَمَضَانُ بَرْقٍ</b> أَوْ <b>شُعَاعُ شُمُوسِ</b> <span class="n">— إِضَافَةٌ (مَالِكٌ الْأَشْتَرُ).</span></div>
+    <div class="sy b">وَكُنْتُ <b>امْرَأً لَا أَسْمَعُ الدَّهْرَ سُبَّةً أُسَبُّ بِهَا</b> إِلَّا كَشَفْتُ غِطَاءَهَا <span class="n">— وَصْفٌ (قَيْسُ بْنُ الْخَطِيمِ).</span></div>
+  </div>
+  <div class="sy q">﴿مَا كَانَ مُحَمَّدٌ <b>أَبَا أَحَدٍ مِنْ رِجَالِكُمْ</b> وَلَكِنْ <b>رَسُولَ اللَّهِ وَخَاتَمَ النَّبِيِّينَ</b>﴾ [الأحزاب: ٤٠] <span class="n">— خُصِّصَ الْمُسْنَدُ بِالْإِضَافَةِ لِتَكْثِيرِ الْفَائِدَةِ، ثُمَّ عُرِّفَ بِالْإِضَافَةِ لِلتَّعْظِيمِ وَشُهْرَةِ الِاتِّصَافِ.</span></div>
+  <p><b>وَوَصْفُ الْمُسْنَدِ إِلَيْهِ</b> (ص١٤١) لِأَغْرَاضٍ: كَشْفُ الْمَوْصُوفِ وَتَفْسِيرُهُ · التَّخْصِيصُ (تَحْدِيدُهُ وَرَفْعُ احْتِمَالِ غَيْرِهِ فِي الْمَعَارِفِ، وَتَقْلِيلُ الِاشْتِرَاكِ فِي النَّكِرَاتِ: <span class="c-t">زَيْدٌ التَّاجِرُ حَضَرَ</span>) · الْإِشْعَارُ بِمَدْحٍ · الْبَيَانُ وَتَحْدِيدُ الْمُرَادِ · الْتِرَحُّمُ وَطَلَبُ الْمَغْفِرَةِ.</p>
+
+  <div class="lh" style="margin-top:0.7rem"><div class="no">٧</div><div class="lh-t"><div class="jd">التَّأْكِيدُ</div><div class="idn-t">Ta&rsquo;kid: adhrub al-khabar, takhrij &lsquo;ala khilaf muqtadha, taukid tabi&rsquo;, taukid dengan taqdim</div></div><div class="mr">ف١ ص٤٤–٦٠ · ف٢ ص١٤٣، ١٥٧</div></div>
+
+  <h3 class="s">أ) أَضْرُبُ الْخَبَرِ <small>ص٤٤ — الْمُؤَكِّدُ بِقَدْرِ حَالِ الْمُخَاطَبِ</small></h3>
+  <div class="tbl-wrap"><table class="tbl nofirst">
+    <tr><th>الضَّرْبُ</th><th>الْمُخَاطَبُ</th><th>الْمُؤَكِّدُ</th><th>مِثَالٌ</th></tr>
+    <tr><td><b>ابْتِدَائِيٌّ</b></td><td>خَالِي الذِّهْنِ</td><td>لَا تَوْكِيدَ</td><td class="c-t">زَيْدٌ مُنْطَلِقٌ</td></tr>
+    <tr><td><b>طَلَبِيٌّ</b></td><td>مُتَرَدِّدٌ فِي الْحُكْمِ</td><td>مُؤَكِّدٌ وَاحِدٌ (اسْتِحْسَانًا)</td><td class="c-t">إِنَّ زَيْدًا مُنْطَلِقٌ</td></tr>
+    <tr><td><b>إِنْكَارِيٌّ</b></td><td>مُنْكِرٌ لِمَضْمُونِ الْخَبَرِ</td><td>مُؤَكِّدٌ أَوْ أَكْثَرُ <b>وُجُوبًا</b> بِقَدْرِ الْإِنْكَارِ</td><td class="c-t">وَاللَّهِ إِنَّ زَيْدًا لَمُنْطَلِقٌ</td></tr>
+  </table></div>
+
+  <h3 class="s">ب) إِخْرَاجُ الْكَلَامِ عَلَى خِلَافِ مُقْتَضَى الظَّاهِرِ <small>ص٥١ — فِي بَابِ التَّأْكِيدِ</small></h3>
+  <p>يَفْتَرِضُ الْمُتَكَلِّمُ فِي الْمُخَاطَبِ حَالًا غَيْرَ حَالِهِ لِسِرٍّ: فَيُنَزِّلُ <b>خَالِيَ الذِّهْنِ مَنْزِلَةَ الْمُتَرَدِّدِ أَوِ الْمُنْكِرِ</b>، وَ<b>الْمُنْكِرَ مَنْزِلَةَ غَيْرِ الْمُنْكِرِ</b>. فَإِذَا تَقَدَّمَتْ جُمَلٌ (نُصْحٌ، نَهْيٌ، أَمْرٌ، حَدَثٌ غَرِيبٌ) تُلَوِّحُ بِالْخَبَرِ وَتُثِيرُ التَّسَاؤُلَ، جَاءَ الْخَبَرُ مُؤَكَّدًا: <span class="q-t">﴿وَلَا تُخَاطِبْنِي فِي الَّذِينَ ظَلَمُوا <b>إِنَّهُمْ مُغْرَقُونَ</b>﴾ [هود: ٣٧]</span> (نُوحٌ كَالْمُتَرَدِّدِ السَّائِلِ بَعْدَ الْأَمْرِ بِصُنْعِ الْفُلْكِ) · <span class="q-t">﴿لَا تَحْزَنْ <b>إِنَّ اللَّهَ مَعَنَا</b>﴾ [التوبة: ٤٠]</span> (النَّهْيُ أَثَارَ تَشَوُّفَ أَبِي بَكْرٍ).</p>
+
+  <h3 class="s">ج) تَوْكِيدُ الْمُسْنَدِ إِلَيْهِ (التَّابِعُ) <small>ص١٤٣</small></h3>
+  <ul class="pt">
+    <li><b>إِبْرَازُ الْمُؤَكَّدِ وَتَقْرِيرُ الْمَعْنَى</b> (هُوَ يُعْطِي الْجَزِيلَ — لِتَكْرَارِ الْإِسْنَادِ) · <b>دَفْعُ تَوَهُّمِ التَّجَوُّزِ</b> (<span class="c-t">قَطَعَ الْأَمِيرُ <b>نَفْسُهُ</b> السَّارِقَ</span>) · <b>دَفْعُ تَوَهُّمِ السَّهْوِ</b> (<span class="c-t">جَاءَنِي مُحَمَّدٌ <b>مُحَمَّدٌ</b></span>) · <b>تَأْكِيدُ الْعُمُومِ</b> مَعَ رَفْعِ احْتِمَالِ التَّجَوُّزِ (<span class="c-t">جَاءَ الْقَوْمُ <b>كُلُّهُمْ</b></span> · <span class="q-t">﴿فَسَجَدَ الْمَلَائِكَةُ <b>كُلُّهُمْ أَجْمَعُونَ</b>﴾ [الحجر: ٣٠]</span>).</li>
+    <li><b>«كُلٌّ»:</b> تَوْكِيدٌ مَعَ الْمَعَارِفِ (الشُّمُولُ مُفَادٌ بِدُونِهَا) وَتَأْسِيسٌ مَعَ النَّكِرَاتِ (<span class="q-t">﴿وَكُلَّ شَيْءٍ فَصَّلْنَاهُ تَفْصِيلًا﴾ [الإسراء: ١٢]</span> — الشُّمُولُ لَا يُفَادُ إِلَّا بِهَا).</li>
+  </ul>
+  <h3 class="s">د) طُرُقٌ أُخْرَى لِلتَّأْكِيدِ فِي الْكِتَابِ</h3>
+  <p><b>تَقْدِيمُ الْمُسْنَدِ إِلَيْهِ</b> عَلَى الْخَبَرِ الْفِعْلِيِّ (ص١٥٤، ١٥٧ — انْظُرِ الصَّفْحَةَ ٦) · <b>ذِكْرُ الْمُسْنَدِ إِلَيْهِ وَتَكْرَارُهُ</b> لِزِيَادَةِ التَّقْرِيرِ (ص١٠٨) · <b>الْجُمْلَةُ الِاسْمِيَّةُ</b> أَكْدُ مِنَ الْفِعْلِيَّةِ (ص١٨٧) · <b>الْقُيُودُ</b> كَـ«بِعَيْنِي» فِي «رَأَيْتُهُ بِعَيْنِي» (ص٢١٨) · <b>ضَمِيرُ الْفَصْلِ</b> إِذَا كَانَ الْقَصْرُ مُفَادًا بِغَيْرِهِ (ص١٥٠).</p>
+
+  <div class="idn"><b>Poin ujian:</b> Takhshish dengan washf/idhafah &rarr; memperbanyak faedah (<i>ziyadat al-mabna tadullu &lsquo;ala katsrat al-ma&rsquo;na</i>). Ta&rsquo;kid: tiga adhrub khabar (ibtida&rsquo;i/thalabi/inkari); mukhathab khali dzihn bisa dianggap ragu bila konteks mengundang tanya (<i>innahum mughraqun</i>); taukid tabi&rsquo; untuk mengangkat dugaan majaz/lupa dan mengukuhkan &lsquo;umum; <i>kull</i> = taukid (ma&rsquo;rifah) atau ta&rsquo;sis (nakirah).</div>
+  <div class="pf"><a href="#p1">↑ الفهرس</a><span>9 / 15</span></div>
+</section>
+
+<!-- ============ ١٠: الموضوع ٨ (أ) ============ -->
+<section class="lembar" id="p10">
+  <div class="lh"><div class="no">٨</div><div class="lh-t"><div class="jd">خُرُوجُ الْكَلَامِ عَلَى خِلَافِ مُقْتَضَى الظَّاهِرِ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(١)</span></div><div class="idn-t">Khuruj al-kalam &lsquo;ala khilaf muqtadha azh-zhahir (1): dhamir&harr;isim zhahir, mukhalafah shiyagh</div></div><div class="mr">ف٤ · ص٢٤٦–٢٥٣ · ٢٧٥–٢٨٠</div></div>
+
+  <h3 class="s">١) وَضْعُ الْمُضْمَرِ مَوْضِعَ الْمُظْهَرِ <small>ص٢٤٦</small></h3>
+  <p>الْأَصْلُ فِي ضَمِيرِ الْغَائِبِ أَلَّا يُذْكَرَ إِلَّا إِذَا سَبَقَهُ مَرْجِعٌ لَفْظًا وَرُتْبَةً أَوْ أَحَدَهُمَا — وَلِذَا عِيبَ عَلَى النَّابِغَةِ: <span class="b-t">جَزَى رَبُّهُ عَنِّي عَدِيَّ بْنَ حَاتِمٍ</span> (عَوْدُ الضَّمِيرِ عَلَى مُتَأَخِّرٍ لَفْظًا وَرُتْبَةً: ضَعْفُ تَأْلِيفٍ). وَقَدْ يُخَالَفُ هَذَا الْأَصْلُ <b>لِلْإِيضَاحِ بَعْدَ الْإِبْهَامِ وَالتَّفْصِيلِ بَعْدَ الْإِجْمَالِ</b> حَتَّى يَتَمَكَّنَ الْمَعْنَى فِي النَّفْسِ:</p>
+  <ul class="pt">
+    <li><b>بَابُ نِعْمَ وَبِئْسَ:</b> <span class="c-t">نِعْمَ رَجُلًا زَيْدٌ · بِئْسَ عَدُوًّا الْجَهْلُ</span> (الْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ «هُوَ») · <span class="b-t">نِعْمَ امْرَأً هَرِمٌ</span> (زُهَيْرٌ).</li>
+    <li><b>ضَمِيرُ الشَّأْنِ أَوِ الْقِصَّةِ:</b> <span class="q-t">﴿قُلْ <b>هُوَ</b> اللَّهُ أَحَدٌ﴾ · ﴿فَإِنَّهَا لَا تَعْمَى الْأَبْصَارُ﴾ [الحج: ٤٦] · ﴿إِنَّهُ لَا يُفْلِحُ الْكَافِرُونَ﴾ [المؤمنون: ١١٧]</span> — سِرُّهُ <b>تَفْخِيمُ الشَّأْنِ</b> وَتَثْبِيتُهُ فِي النَّفْسِ؛ لِأَنَّ الضَّمِيرَ الْمُبْهَمَ يَجْعَلُ الْمُخَاطَبَ يَبْحَثُ عَنْ مُفَسِّرِهِ فَيُصْغِي. وَلَا يُسْتَعْمَلُ إِلَّا فِي الْأُمُورِ الْمُهِمَّةِ.</li>
+  </ul>
+
+  <h3 class="s">٢) وَضْعُ الْمُظْهَرِ مَوْضِعَ الْمُضْمَرِ <small>ص٢٤٨</small></h3>
+  <div class="tbl-wrap"><table class="tbl nofirst">
+    <tr><th style="width:8.2rem">الْغَرَضُ</th><th>الشَّاهِدُ وَوَجْهُهُ</th></tr>
+    <tr><td><b>كَمَالُ الْعِنَايَةِ بِالْمُسْنَدِ إِلَيْهِ</b> وَتَمْيِيزُهُ</td><td><span class="b-t"><b>هَذَا الَّذِي</b> تَرَكَ الْأَوْهَامَ حَائِرَةً…</span> (ابْنُ الرَّاوَنْدِيِّ؛ وَمُقْتَضَى الظَّاهِرِ «هُوَ الَّذِي» — اسْمُ الْإِشَارَةِ تَهْيِئَةٌ لِلْخَبَرِ الْعَجِيبِ).</td></tr>
+    <tr><td><b>التَّعْرِيضُ بِغَبَاوَةِ الْمُخَاطَبِ</b> (لَا يُدْرِكُ إِلَّا الْمَحْسُوسَ)</td><td><span class="b-t"><b>أُولَئِكَ</b> آبَائِي فَجِئْنِي بِمِثْلِهِمْ</span> (الْفَرَزْدَقُ؛ مُقْتَضَى الظَّاهِرِ «هُمْ آبَائِي»، وَفِي «أُولَئِكَ» تَعْظِيمٌ بِالْبُعْدِ).</td></tr>
+    <tr><td><b>كَمَالُ الظُّهُورِ</b> حَتَّى كَأَنَّهُ مُشَاهَدٌ</td><td><span class="q-t">﴿<b>تِلْكَ</b> عُقْبَى الَّذِينَ اتَّقَوْا﴾ [الرعد: ٣٥] · ﴿<b>وَذَلِكُمْ</b> ظَنُّكُمُ الَّذِي ظَنَنْتُمْ بِرَبِّكُمْ أَرْدَاكُمْ﴾ [فصلت: ٢٣]</span> · <span class="b-t">قَدْ ظَفِرْتِ <b>بِذَلِكَ</b></span> · «وَهَذَا وَاضِحٌ».</td></tr>
+    <tr><td><b>زِيَادَةُ التَّمْكِينِ وَالتَّقْرِيرِ</b></td><td><span class="q-t">﴿قُلْ هُوَ اللَّهُ أَحَدٌ * <b>اللَّهُ</b> الصَّمَدُ﴾</span> (الِاسْمُ الظَّاهِرُ بَدَلَ «هُوَ») · <span class="b-t">وَأَخْلَفَتْكَ <b>ابْنَةُ الْحُرِّ</b> الْمَوَاعِيدَا</span> (إِبْرَازٌ لِصِفَةِ الْحُرِّيَّةِ).</td></tr>
+  </table></div>
+
+  <h3 class="s">٣) الْمُخَالَفَةُ بَيْنَ الصِّيَغِ (فِي صِيَغِ الْأَفْعَالِ) <small>ص٢٧٥</small></h3>
+  <p>أَنْ يُعَبَّرَ عَنِ الْمُسْتَقْبَلِ بِلَفْظِ الْمَاضِي أَوْ بِاسْمِ الْفَاعِلِ أَوِ الْمَفْعُولِ، وَعَنِ الْمَاضِي بِلَفْظِ الْمُضَارِعِ، وَعَنِ الْمَصْدَرِ أَوِ الْمُضَارِعِ بِلَفْظِ الْأَمْرِ — وَلَا يَكُونُ إِلَّا لِغَرَضٍ بَلَاغِيٍّ.</p>
+  <div class="tbl-wrap"><table class="tbl nofirst">
+    <tr><th style="width:7.5rem">الْمُخَالَفَةُ</th><th>السِّرُّ</th><th>الشَّاهِدُ</th></tr>
+    <tr><td><b>مُسْتَقْبَلٌ ← مَاضٍ</b></td><td><b>تَحَقُّقُ الْوُقُوعِ</b>: كَأَنَّ مَا سَيَقَعُ وَاقِعٌ الْآنَ.</td><td class="q-t">﴿وَنُفِخَ فِي الصُّورِ فَصَعِقَ مَنْ فِي السَّمَاوَاتِ﴾ [الزمر: ٦٨] · ﴿أَتَى أَمْرُ اللَّهِ فَلَا تَسْتَعْجِلُوهُ﴾ [النحل: ١]</td></tr>
+    <tr><td><b>مُسْتَقْبَلٌ ← اسْمُ فَاعِلٍ/مَفْعُولٍ</b></td><td>تَحَقُّقُ الْوُقُوعِ وَأَنَّهُ وَاقِعٌ لَا مَحَالَةَ.</td><td class="q-t">﴿وَإِنَّ الدِّينَ <b>لَوَاقِعٌ</b>﴾ [الذاريات: ٦] · ﴿ذَلِكَ يَوْمٌ <b>مَجْمُوعٌ</b> لَهُ النَّاسُ﴾ [هود: ١٠٣] · ﴿إِنَّكَ <b>مَيِّتٌ</b>﴾ [الزمر: ٣٠]</td></tr>
+    <tr><td><b>مَاضٍ ← مُضَارِعٌ</b></td><td><b>اسْتِحْضَارُ الصُّورَةِ</b> الْعَجِيبَةِ الدَّالَّةِ عَلَى الْقُدْرَةِ كَأَنَّهَا تُشَاهَدُ الْآنَ.</td><td><span class="q-t">﴿اللَّهُ الَّذِي أَرْسَلَ الرِّيَاحَ <b>فَتُثِيرُ</b> سَحَابًا﴾ [فاطر: ٩] · ﴿إِنَّا سَخَّرْنَا الْجِبَالَ مَعَهُ <b>يُسَبِّحْنَ</b>﴾ [ص: ١٨]</span> · <span class="b-t">فَأَضْرِبُهَا بِلَا دَهَشٍ</span> (تَأَبَّطَ شَرًّا)</td></tr>
+    <tr><td><b>مَاضٍ/مُضَارِعٌ ← أَمْرٌ</b></td><td>مَزِيدُ الْعِنَايَةِ بِالْمَأْمُورِ بِهِ، أَوِ التَّحَدِّي وَقِلَّةُ الْمُبَالَاةِ.</td><td class="q-t">﴿أَمَرَ رَبِّي بِالْقِسْطِ <b>وَأَقِيمُوا</b> وُجُوهَكُمْ﴾ [الأعراف: ٢٩] · ﴿أُشْهِدُ اللَّهَ <b>وَاشْهَدُوا</b> أَنِّي بَرِيءٌ﴾ [هود: ٥٤]</td></tr>
+  </table></div>
+
+  <div class="idn"><b>Poin ujian:</b> (a) Dhamir menggantikan isim zhahir: hanya bila ada <i>idhah ba&rsquo;da ibham</i> &mdash; <i>ni&rsquo;ma/bi&rsquo;sa</i> dan <i>dhamir asy-sya&rsquo;n</i> (tafkhim). (b) Isim zhahir/isyarah menggantikan dhamir: kamal &lsquo;inayah, ta&rsquo;ridh bi-ghabawah, kamal zhuhur, tamkin &amp; taqrir. (c) Mukhalafah shiyagh: <i>mustaqbal&rarr;madhi</i> (tahaqquq), <i>madhi&rarr;mudhari&rsquo;</i> (istihdhar ash-shurah), <i>&rarr;amr</i> (inayah/tahaddi).</div>
+  <div class="pf"><a href="#p1">↑ الفهرس</a><span>10 / 15</span></div>
+</section>
+
+<!-- ============ ١١: الموضوع ٨ (ب) ============ -->
+<section class="lembar" id="p11">
+  <div class="lh"><div class="no">٨</div><div class="lh-t"><div class="jd">خُرُوجُ الْكَلَامِ عَلَى خِلَافِ مُقْتَضَى الظَّاهِرِ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(٢)</span></div><div class="idn-t">Khuruj al-kalam (2): iltifat &amp; uslub al-hakim</div></div><div class="mr">ف٤ · ص٢٥٣–٢٧٤</div></div>
+
+  <h3 class="s">٤) أُسْلُوبُ الِالْتِفَاتِ <small>ص٢٥٣</small></h3>
+  <div class="cols">
+    <div><b>اللُّغَةُ وَالتَّسْمِيَةُ:</b> مِنْ «الْتَفَتَ الْإِنْسَانُ» إِذَا تَحَوَّلَ بِعُنُقِهِ يَمِينًا أَوْ شِمَالًا؛ وَأَوَّلُ مَنْ أَطْلَقَ التَّسْمِيَةَ <b>الْأَصْمَعِيُّ</b> (فِي «الْتِفَاتَاتِ جَرِيرٍ»: <span class="b-t">أَتَنْسَى إِذْ تُوَدِّعُنَا سُلَيْمَى بِعُودِ بَشَامَةٍ سُقِيَ الْبَشَامُ</span>).</div>
+    <div><b>الِاصْطِلَاحُ:</b> <b>الْجُمْهُورُ:</b> التَّعْبِيرُ عَنْ مَعْنًى بِطَرِيقٍ مِنَ الطُّرُقِ الثَّلَاثَةِ (التَّكَلُّمِ، الْخِطَابِ، الْغَيْبَةِ) بَعْدَ التَّعْبِيرِ عَنْهُ بِطَرِيقٍ آخَرَ مِنْهَا. <b>السَّكَّاكِيُّ:</b> يَزِيدُ: أَوْ كَانَ مُقْتَضَى الظَّاهِرِ أَنْ يُعَبَّرَ عَنْهُ بِغَيْرِهِ (فَيَعُدُّ «وَأَخْلَفَتْكَ» بَدَلَ «وَأَخْلَفَتْنِي» الْتِفَاتًا، وَالْجُمْهُورُ يَحْمِلُهُ عَلَى التَّجْرِيدِ).</div>
+  </div>
+  <p><b>فَائِدَتُهُ الْعَامَّةُ:</b> تَحْرِيكُ السَّامِعِ وَإِيقَاظُ مَشَاعِرِهِ وَتَنْبِيهُ ذِهْنِهِ، وَالتَّنْوِيعُ وَعَدَمُ الْمُضِيِّ عَلَى وَتِيرَةٍ وَاحِدَةٍ. <b>وَصُوَرُهُ السِّتُّ</b> (ص٢٥٦):</p>
+  <div class="tbl-wrap"><table class="tbl nofirst">
+    <tr><th style="width:5.9rem">الصُّورَةُ</th><th>الشَّاهِدُ</th><th>السِّرُّ الْبَلَاغِيُّ</th></tr>
+    <tr><td><b>١ تَكَلُّمٌ ← خِطَابٌ</b></td><td class="q-t">﴿وَمَا لِيَ لَا أَعْبُدُ الَّذِي فَطَرَنِي <b>وَإِلَيْهِ تُرْجَعُونَ</b>﴾ [يس: ٢٢]</td><td>أَجْرَى التَّعَجُّبَ عَلَى نَفْسِهِ اسْتِمَالَةً وَتَرْغِيبًا حَتَّى لَا يَنْفِرُوا، ثُمَّ الْتَفَتَ إِلَيْهِمْ مُحَذِّرًا.</td></tr>
+    <tr><td><b>٢ تَكَلُّمٌ ← غَيْبَةٌ</b></td><td class="q-t">﴿إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ <b>فَصَلِّ لِرَبِّكَ</b>﴾ [الكوثر: ١–٢] (الْأَصْلُ: فَصَلِّ لَنَا)</td><td>التَّصْرِيحُ بِلَفْظِ «الرَّبِّ» يَحُثُّ عَلَى الصَّلَاةِ؛ فَمَنْ يُرَبِّيكَ جَدِيرٌ بِعِبَادَتِكَ.</td></tr>
+    <tr><td><b>٣ خِطَابٌ ← تَكَلُّمٌ</b></td><td class="q-t">﴿وَاسْتَغْفِرُوا رَبَّكُمْ ثُمَّ تُوبُوا إِلَيْهِ <b>إِنَّ رَبِّي رَحِيمٌ وَدُودٌ</b>﴾ [هود: ٩٠]</td><td>يُنْبِئُ بِعَظَمَةِ ذِي الْجَلَالِ وَرَحْمَتِهِ وَإِجَابَتِهِ.</td></tr>
+    <tr><td><b>٤ خِطَابٌ ← غَيْبَةٌ</b></td><td class="q-t">﴿وَذَلِكُمْ ظَنُّكُمُ… فَأَصْبَحْتُمْ مِنَ الْخَاسِرِينَ * <b>فَإِنْ يَصْبِرُوا</b> فَالنَّارُ مَثْوًى لَهُمْ﴾ [فصلت: ٢٣–٢٤] · ﴿حَتَّى إِذَا كُنْتُمْ فِي الْفُلْكِ وَ<b>جَرَيْنَ بِهِمْ</b>﴾ [يونس: ٢٢]</td><td>الطَّرْدُ مِنْ رَحْمَةِ اللَّهِ وَإِبْعَادُهُمْ عَنْ سَاحَةِ الْحُضُورِ وَالْمُخَاطَبَةِ.</td></tr>
+    <tr><td><b>٥ غَيْبَةٌ ← تَكَلُّمٌ</b></td><td class="q-t">﴿وَاللَّهُ الَّذِي أَرْسَلَ الرِّيَاحَ فَتُثِيرُ سَحَابًا <b>فَسُقْنَاهُ</b> … <b>فَأَحْيَيْنَا</b> بِهِ الْأَرْضَ﴾ [فاطر: ٩]</td><td>أَهَمِّيَّةُ السَّوْقِ وَالْإِحْيَاءِ وَتَجَلِّي الْقُدْرَةِ فِيهِمَا.</td></tr>
+    <tr><td><b>٦ غَيْبَةٌ ← خِطَابٌ</b></td><td class="q-t">﴿مَالِكِ يَوْمِ الدِّينِ * <b>إِيَّاكَ نَعْبُدُ</b>﴾ [الفاتحة: ٤–٥]</td><td>زِيَادَةُ الْخُشُوعِ وَالتَّقَرُّبِ: بَعْدَ الْحَمْدِ وَالرُّبُوبِيَّةِ وَالرَّحْمَةِ وَالْمُلْكِ يُخَاطِبُ الْمُؤْمِنُ رَبَّهُ مُعْلِنًا اخْتِصَاصَهُ بِالْعِبَادَةِ.</td></tr>
+  </table></div>
+
+  <h3 class="s">٥) أُسْلُوبُ الْحَكِيمِ <small>ص٢٦٦</small></h3>
+  <div class="rule"><b>تَعْرِيفُهُ</b> (الْإِيضَاحُ ١/١٦٠): <b>تَلَقِّي الْمُخَاطَبِ بِغَيْرِ مَا يَتَرَقَّبُ بِحَمْلِ كَلَامِهِ عَلَى خِلَافِ مُرَادِهِ تَنْبِيهًا عَلَى أَنَّهُ الْأَوْلَى بِالْقَصْدِ، أَوْ تَلَقِّي السَّائِلِ بِغَيْرِ مَا يَتَطَلَّبُ بِتَنْزِيلِ سُؤَالِهِ مَنْزِلَةَ غَيْرِهِ تَنْبِيهًا عَلَى أَنَّهُ الْأَوْلَى بِحَالِهِ أَوِ الْمُهِمُّ لَهُ.</b> وَسَمَّاهُ عَبْدُ الْقَاهِرِ «أُسْلُوبَ الْمُغَالَطَةِ» (مُغَالَطَةٌ حَكِيمَةٌ لَطِيفَةٌ).</div>
+  <div class="cols">
+    <div><b>الْأَوَّلُ — حَمْلُ كَلَامِ الْمُخَاطَبِ عَلَى غَيْرِ مُرَادِهِ:</b>
+      <div class="sy c">قَالَ الْحَجَّاجُ: «لَأَحْمِلَنَّكَ عَلَى الْأَدْهَمِ» (الْقَيْدِ). فَقَالَ ابْنُ الْقَبَعْثَرَى: «<b>مِثْلُ الْأَمِيرِ يُحْمَلُ عَلَى الْأَدْهَمِ وَالْأَشْهَبِ</b>» <span class="n">— أَبْرَزَ الْوَعِيدَ فِي مَعْرِضِ الْوَعْدِ (يُكْرَمُ لَا يُعَذَّبُ).</span></div>
+      <div class="sy b">هُمُ الضَّيْفُ جِدِّي فِي قِرَاهُمْ وَعَجِّلِي <span class="n">— جَوَابٌ لِمَنْ شَكَتْ مُزَاوَلَةَ الْقِرَى.</span></div></div>
+    <div><b>الثَّانِي — تَلَقِّي السَّائِلِ بِغَيْرِ مَا يَتَطَلَّبُ:</b>
+      <div class="sy q">﴿يَسْأَلُونَكَ عَنِ الْأَهِلَّةِ قُلْ <b>هِيَ مَوَاقِيتُ لِلنَّاسِ وَالْحَجِّ</b>﴾ [البقرة: ١٨٩] <span class="n">— سَأَلُوا عَنِ السَّبَبِ فَأُجِيبُوا بِالْحِكْمَةِ لِأَنَّهَا الْمُهِمُّ لَهُمْ.</span></div>
+      <div class="sy q">﴿يَسْأَلُونَكَ مَاذَا يُنْفِقُونَ قُلْ مَا أَنْفَقْتُمْ مِنْ خَيْرٍ <b>فَلِلْوَالِدَيْنِ وَالْأَقْرَبِينَ</b>…﴾ [البقرة: ٢١٥] <span class="n">— سَأَلُوا عَنِ الْمُنْفَقِ فَأُجِيبُوا بِالْمَصْرِفِ.</span></div>
+      <div class="sy q">﴿قَالَ فِرْعَوْنُ وَمَا رَبُّ الْعَالَمِينَ * قَالَ <b>رَبُّ السَّمَاوَاتِ وَالْأَرْضِ</b>…﴾ [الشعراء: ٢٣–٢٤]</div></div>
+  </div>
+
+  <div class="idn"><b>Poin ujian:</b> Iltifat = berpindah antara takallum, khithab, ghaibah. Jumhur vs Sakaki (tambahan: bila <i>muqtadha azh-zhahir</i> adalah ungkapan lain). Enam bentuk, hafalkan syahidnya: <i>wa ma liya la a&rsquo;budu&hellip; wa ilaihi turja&rsquo;un</i>; <i>fashalli li rabbika</i>; <i>inna rabbi rahim wadud</i>; <i>fa in yashbiru</i>; <i>fa suqnahu</i>; <i>iyyaka na&rsquo;budu</i>. Uslub al-hakim: (1) membawa ucapan lawan bicara pada selain maksudnya (Hajjaj &ndash; Ibnul Qab&lsquo;atsa); (2) menjawab penanya dengan yang lebih penting baginya (<i>al-ahillah</i>, <i>madza yunfiqun</i>).</div>
+  <div class="pf"><a href="#p1">↑ الفهرس</a><span>11 / 15</span></div>
+</section>
+
+<!-- ============ ١٢: الموضوع ٩ ============ -->
+<section class="lembar" id="p12">
+  <div class="lh"><div class="no">٩</div><div class="lh-t"><div class="jd">نُصُوصٌ تَطْبِيقِيَّةٌ عَلَى الْأَسَالِيبِ السَّابِقَةِ فِي النَّصِّ الْوَاحِدِ</div><div class="idn-t">Teks aplikatif: banyak uslub dalam satu teks (semuanya dari syahid kitab)</div></div><div class="mr">تَطْبِيقٌ</div></div>
+
+  <div class="rule"><b>خُطُوَاتُ التَّحْلِيلِ الْبَلَاغِيِّ:</b> ١) اقْرَأِ <b>الْمَقَامَ</b> وَحَالَ الْمُخَاطَبِ (خَالِي الذِّهْنِ / مُتَرَدِّدٌ / مُنْكِرٌ). ٢) <b>الْمُسْنَدُ إِلَيْهِ:</b> مَعْرِفَةٌ أَمْ نَكِرَةٌ؟ بِأَيِّ طَرِيقٍ؟ مَذْكُورٌ أَمْ مَحْذُوفٌ؟ مُقَدَّمٌ أَمْ مُؤَخَّرٌ؟ ٣) <b>الْمُسْنَدُ:</b> فِعْلٌ أَمِ اسْمٌ؟ مُفْرَدٌ أَمْ جُمْلَةٌ؟ ٤) <b>الْمُتَعَلِّقَاتُ:</b> قُيُودٌ، شَرْطٌ، حَذْفُ مَفْعُولٍ، تَقْدِيمٌ. ٥) هَلْ <b>خَرَجَ الْكَلَامُ</b> عَنْ مُقْتَضَى الظَّاهِرِ؟ ثُمَّ <b>قَارِنْ بِالْبَدِيلِ</b> وَاذْكُرِ السِّرَّ الْبَلَاغِيَّ.</div>
+
+  <div class="sy q"><b>النَّصُّ الْأَوَّلُ:</b> ﴿وَجَاءَ مِنْ أَقْصَى الْمَدِينَةِ رَجُلٌ يَسْعَى قَالَ يَا قَوْمِ اتَّبِعُوا الْمُرْسَلِينَ * اتَّبِعُوا مَنْ لَا يَسْأَلُكُمْ أَجْرًا وَهُمْ مُهْتَدُونَ * وَمَا لِيَ لَا أَعْبُدُ الَّذِي فَطَرَنِي وَإِلَيْهِ تُرْجَعُونَ﴾ [يس: ٢٠–٢٢]</div>
+  <ul class="pt">
+    <li><b>«رَجُلٌ»</b> نَكِرَةٌ: فَرْدٌ غَيْرُ مُعَيَّنٍ لَا غَرَضَ فِي تَعْيِينِهِ (ص١٣٤). &nbsp;<b>«يَسْعَى»</b> مُضَارِعٌ: تَجَدُّدُ الْحَدَثِ وَاسْتِحْضَارُهُ (ص١٨٤).</li>
+    <li><b>«الَّذِي فَطَرَنِي»</b> مَوْصُولٌ: إِيمَاءٌ إِلَى وَجْهِ الْحُكْمِ — مَنْ فَطَرَكَ حَقِيقٌ بِعِبَادَتِكَ (ص١١٨). &nbsp;<b>«وَإِلَيْهِ تُرْجَعُونَ»</b> <b>الْتِفَاتٌ</b> مِنَ التَّكَلُّمِ إِلَى الْخِطَابِ: اسْتِمَالَةٌ ثُمَّ تَحْذِيرٌ (ص٢٥٧)؛ وَتَقْدِيمُ الْجَارِّ «إِلَيْهِ» يُفِيدُ الِاخْتِصَاصَ (ص٢٣٧).</li>
+  </ul>
+
+  <div class="sy q"><b>النَّصُّ الثَّانِي:</b> ﴿وَإِذَا لَقُوا الَّذِينَ آمَنُوا قَالُوا آمَنَّا وَإِذَا خَلَوْا إِلَى شَيَاطِينِهِمْ قَالُوا إِنَّا مَعَكُمْ إِنَّمَا نَحْنُ مُسْتَهْزِئُونَ * اللَّهُ يَسْتَهْزِئُ بِهِمْ﴾ [البقرة: ١٤–١٥]</div>
+  <ul class="pt">
+    <li><b>«آمَنَّا»</b> فِعْلِيَّةٌ (إِيمَانٌ ظَاهِرٌ عَارِضٌ) وَ<b>«إِنَّا مَعَكُمْ»</b> اسْمِيَّةٌ مُؤَكَّدَةٌ بِـ«إِنَّ» (الْكُفْرُ رَاسِخٌ) — ص١٨٧. <b>«إِنَّمَا نَحْنُ مُسْتَهْزِئُونَ»</b> قَصْرٌ بِـ«إِنَّمَا»، وَ«مُسْتَهْزِئُونَ» اسْمٌ: ثُبُوتٌ وَدَوَامٌ.</li>
+    <li><b>«اللَّهُ يَسْتَهْزِئُ بِهِمْ»</b> تَقْدِيمُ الْمُسْنَدِ إِلَيْهِ عَلَى الْخَبَرِ الْفِعْلِيِّ (تَقْوِيَةُ الْحُكْمِ)، وَالْمُضَارِعُ يُفِيدُ اسْتِمْرَارَ الِاسْتِهْزَاءِ مُتَجَدِّدًا، وَهُوَ <b>أَبْلَغُ</b> مِنَ الِاسْتِمْرَارِ الثَّابِتِ فِي الِاسْمِيَّةِ (ص٢١٤).</li>
+  </ul>
+
+  <div class="sy q"><b>النَّصُّ الثَّالِثُ:</b> ﴿وَاللَّهُ الَّذِي أَرْسَلَ الرِّيَاحَ فَتُثِيرُ سَحَابًا فَسُقْنَاهُ إِلَى بَلَدٍ مَيِّتٍ فَأَحْيَيْنَا بِهِ الْأَرْضَ بَعْدَ مَوْتِهَا﴾ [فاطر: ٩]</div>
+  <ul class="pt">
+    <li><b>«فَتُثِيرُ»</b> التَّعْبِيرُ عَنِ الْمَاضِي بِالْمُضَارِعِ لِاسْتِحْضَارِ صُورَتِهَا الْعَجِيبَةِ (ص٢٧٥). &nbsp;<b>«فَسُقْنَاهُ… فَأَحْيَيْنَا»</b> <b>الْتِفَاتٌ</b> مِنَ الْغَيْبَةِ إِلَى التَّكَلُّمِ لِأَهَمِّيَّةِ السَّوْقِ وَالْإِحْيَاءِ وَتَجَلِّي الْقُدْرَةِ (ص٢٦١).</li>
+    <li><b>«الَّذِي أَرْسَلَ»</b> مَوْصُولٌ: إِيمَاءٌ إِلَى وَجْهِ بِنَاءِ الْخَبَرِ مِنْ جِنْسِ الْقُدْرَةِ.</li>
+  </ul>
+
+  <div class="sy b"><b>النَّصُّ الرَّابِعُ:</b> وَمَا أَنَا أَسْقَمْتُ جِسْمِي بِهِ &nbsp;·&nbsp; وَلَا أَنَا أَضْرَمْتُ فِي الْقَلْبِ نَارَا — <b>الْمُتَنَبِّي</b></div>
+  <ul class="pt">
+    <li>تَقْدِيمُ الْمُسْنَدِ إِلَيْهِ «أَنَا» بَعْدَ أَدَاةِ النَّفْيِ = <b>اخْتِصَاصٌ</b>: نَفْيُ الْإِسْقَامِ وَالْإِضْرَامِ عَنِ الشَّاعِرِ وَإِثْبَاتُهُمَا لِغَيْرِهِ؛ وَفِيهِ عَجْزُهُ أَمَامَ عَوَاطِفِهِ (ص١٥١). وَلَا يَصِحُّ أَنْ يُعْطَفَ عَلَيْهِ «وَلَا غَيْرِي».</li>
+    <li>الْجُمْلَتَانِ فِعْلِيَّتَانِ مَاضِيَتَانِ (حُدُوثٌ)، وَ«نَارًا» نَكِرَةٌ لِلتَّعْظِيمِ وَالتَّهْوِيلِ.</li>
+  </ul>
+  <div class="idn"><b>Poin ujian:</b> Dalam soal analisis, jawab dengan pola: <i>(1) sebutkan uslub &rarr; (2) rujukan kaidah &rarr; (3) bandingkan dengan bentuk pengganti &rarr; (4) sirr balaghi sesuai maqam</i>. Empat teks di atas adalah contoh siap pakai: <i>Yasin 20&ndash;22</i> (tankir, taqdim, maushul, iltifat), <i>Al-Baqarah 14&ndash;15</i> (ismiyyah/fi&rsquo;liyyah, taqdim, inna, innama), <i>Fathir 9</i> (mudhari&rsquo; menggantikan madhi, iltifat), <i>bait Mutanabbi</i> (ikhtishash dengan <i>ma ana&hellip;</i>).</div>
+  <div class="pf"><a href="#p1">↑ الفهرس</a><span>12 / 15</span></div>
+</section>
+
+<!-- ============ ١٣: الموضوع ١٠ (أ) ============ -->
+<section class="lembar" id="p13">
+  <div class="lh"><div class="no">١٠</div><div class="lh-t"><div class="jd">الْقَصْرُ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(١) تَعْرِيفُهُ · أَرْكَانُهُ · أَنْوَاعُهُ</span></div><div class="idn-t">Qashr (1): ta&rsquo;rif, arkan, anwa&rsquo; &mdash; rujukan: Mulakhkhas al-Balaghah</div></div><div class="mr">الْمُلَخَّصُ · ص١٣–٢١</div></div>
+
+  <h3 class="s">١) تَعْرِيفُهُ</h3>
+  <p><b>لُغَةً:</b> الْحَبْسُ؛ قَصَرْتُهُ أَيْ حَبَسْتُهُ، كَقَوْلِهِ تَعَالَى: ﴿حُورٌ <b>مَقْصُورَاتٌ</b> فِي الْخِيَامِ﴾ [الرحمن: ٧٢] أَيْ مَحْبُوسَاتٌ قَصَرْنَ نَظَرَهُنَّ عَلَى أَزْوَاجِهِنَّ. <b>اصْطِلَاحًا:</b> <b>تَخْصِيصُ شَيْءٍ بِشَيْءٍ بِطَرِيقٍ مَخْصُوصٍ.</b> وَقَيَّدُوا بِـ«الطَّرِيقِ الْمَخْصُوصِ» لِيَخْرُجَ مَا أَفَادَ الِاخْتِصَاصَ بِغَيْرِهَا (زَيْدٌ مَقْصُورٌ عَلَى الْعِلْمِ، جَاءَ مُحَمَّدٌ وَحْدَهُ، خَالِدٌ يَنْفَرِدُ بِالشَّجَاعَةِ) فَلَيْسَ وَرَاءَهُ اعْتِبَارَاتٌ بَلَاغِيَّةٌ. وَالْقَصْرُ «فَنٌّ دَقِيقُ الْمَجْرَى، لَطِيفُ الْمَغْزَى، جَلِيلُ الْمِقْدَارِ، كَثِيرُ الْفَوَائِدِ، غَزِيرُ الْأَسْرَارِ».</p>
+
+  <h3 class="s">٢) أَرْكَانُهُ</h3>
+  <div class="cols">
+    <div><ul class="pt">
+      <li><b>الْمَقْصُورُ:</b> مَا خُصِّصَ وَحُبِسَ (فِي «زُهَيْرٌ شَاعِرٌ لَا كَاتِبٌ»: زُهَيْرٌ؛ وَفِي «مَا شَاعِرٌ إِلَّا زُهَيْرٌ»: الشَّاعِرِيَّةُ).</li>
+      <li><b>الْمَقْصُورُ عَلَيْهِ:</b> مَا خُصَّ بِهِ الْمَقْصُورُ وَلَا يَتَعَدَّاهُ.</li>
+    </ul></div>
+    <div><ul class="pt">
+      <li><b>الْمَنْفِيُّ عَنْهُ:</b> مَا يُنْفَى عَنْهُ الْمَقْصُورُ (عَامٌّ أَوْ مُعَيَّنٌ).</li>
+      <li><b>الطَّرِيقُ (الْأَدَاةُ):</b> الْعَطْفُ بِـ«لَا» وَ«بَلْ» وَ«لَكِنْ»، النَّفْيُ وَالِاسْتِثْنَاءُ، «إِنَّمَا»، التَّقْدِيمُ، (ضَمِيرُ الْفَصْلِ).</li>
+    </ul></div>
+  </div>
+  <div class="warn"><b>تَنْبِيهٌ:</b> تَحْدِيدُ الْمَقْصُورِ وَالْمَقْصُورِ عَلَيْهِ يَحْتَاجُ تَأَمُّلًا: «إِنَّمَا ضَرَبَ مُحَمَّدٌ زَيْدًا» (قَصْرُ الضَّرْبِ الْوَاقِعِ مِنْ مُحَمَّدٍ عَلَى زَيْدٍ) غَيْرُ «إِنَّمَا ضَرَبَ زَيْدًا مُحَمَّدٌ» (قَصْرُ الضَّرْبِ الْوَاقِعِ عَلَى زَيْدٍ عَلَى مُحَمَّدٍ).</div>
+
+  <h3 class="s">٣) أَنْوَاعُهُ <small>ثَلَاثُ اعْتِبَارَاتٍ</small></h3>
+  <div class="tbl-wrap"><table class="tbl nofirst">
+    <tr><th style="width:5.4rem">الِاعْتِبَارُ</th><th style="width:5.8rem">النَّوْعُ</th><th>التَّعْرِيفُ وَالشَّاهِدُ</th></tr>
+    <tr><td rowspan="3"><b>أ) الْوَاقِعُ</b><br><small>الْمَنْفِيُّ عَنْهُ عَامٌّ أَمْ مُعَيَّنٌ؟</small></td><td><b>حَقِيقِيٌّ تَحْقِيقِيٌّ</b></td><td>الْمَنْفِيُّ عَامٌّ مُطَابِقٌ لِلْوَاقِعِ: <span class="c-t">لَا يَحُجُّ إِلَى مَكَّةَ إِلَّا الْمُسْلِمُونَ</span> · <span class="q-t">﴿إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ﴾ · ﴿وَمَنْ يَغْفِرُ الذُّنُوبَ إِلَّا اللَّهُ﴾ [آل عمران: ١٣٥]</span>. (يَكْثُرُ إِذَا كَانَ الْمَقْصُورُ صِفَةً وَيَقِلُّ فِي قَصْرِ مَوْصُوفٍ عَلَى صِفَةٍ)</td></tr>
+    <tr><td><b>حَقِيقِيٌّ ادِّعَائِيٌّ</b></td><td>نَفْيٌ عَامٌّ قَائِمٌ عَلَى <b>الْمُبَالَغَةِ</b> لَا الْمُطَابَقَةِ: <span class="q-t">﴿إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ﴾ [فاطر: ٢٨]</span> · مَا شَاعِرٌ إِلَّا امْرُؤُ الْقَيْسِ (فِي مَقَامَاتِ الْمَدْحِ وَالتَّعْظِيمِ).</td></tr>
+    <tr><td><b>إِضَافِيٌّ</b></td><td>الْمَنْفِيُّ <b>مُعَيَّنٌ</b> بِالْإِضَافَةِ إِلَيْهِ: <span class="c-t">زُهَيْرٌ شَاعِرٌ لَا كَاتِبٌ</span> · <span class="c-t">الشَّاعِرُ ذُو الرُّمَّةِ لَا زِيَادٌ</span>.</td></tr>
+    <tr><td rowspan="3"><b>ب) حَالُ الْمُخَاطَبِ</b><br><small>لِلْقَصْرِ الْإِضَافِيِّ</small></td><td><b>قَلْبٌ</b></td><td>يُخَاطَبُ بِهِ مَنْ يَعْتَقِدُ <b>الْعَكْسَ</b>: <span class="c-t">جَاءَنِي زَيْدٌ لَا عَمْرٌو</span> · <span class="q-t">﴿أَلَا إِنَّهُمْ هُمُ السُّفَهَاءُ﴾ [البقرة: ١٣]</span> · <span class="q-t">﴿مَا الْمَسِيحُ ابْنُ مَرْيَمَ إِلَّا رَسُولٌ﴾ [المائدة: ٧٥]</span> (النَّصَارَى يَعْتَقِدُونَ أَنَّهُ إِلَهٌ).</td></tr>
+    <tr><td><b>إِفْرَادٌ</b></td><td>لِمَنْ يَعْتَقِدُ <b>الشَّرِكَةَ</b>: <span class="c-t">مُحَمَّدٌ الْجَوَادُ لَا عَلِيٌّ</span> · <span class="q-t">﴿وَمَا مِنْ إِلَهٍ إِلَّا إِلَهٌ وَاحِدٌ﴾ [المائدة: ٧٣]</span> · <span class="q-t">﴿وَمَا مُحَمَّدٌ إِلَّا رَسُولٌ﴾ [آل عمران: ١٤٤]</span> (نُزِّلَ الصَّحَابَةُ مَنْزِلَةَ مَنْ يَجْمَعُ لَهُ الرِّسَالَةَ وَالْخُلْدَ).</td></tr>
+    <tr><td><b>تَعْيِينٌ</b></td><td>لِلْمُتَرَدِّدِ بَيْنَ شَيْئَيْنِ: <span class="c-t">أَعَمْرٌو أَمْ بَكْرٌ؟ إِنَّمَا النَّاجِحُ عَمْرٌو</span> · <span class="c-t">زَيْدٌ مُقِيمٌ لَا مُسَافِرٌ</span>.</td></tr>
+    <tr><td rowspan="2"><b>ج) الطَّرَفَانِ</b></td><td><b>قَصْرُ صِفَةٍ عَلَى مَوْصُوفٍ</b></td><td>لَا تَتَجَاوَزُ الصِّفَةُ الْمَوْصُوفَ (وَلَا يَمْنَعُ أَنْ يَتَّصِفَ بِغَيْرِهَا): <span class="c-t">مَا شَاعِرٌ إِلَّا زُهَيْرٌ</span> · <span class="b-t">لَا يَطْرُدُ الْهَمَّ إِلَّا الْهَمُّ مِنْ رَجُلٍ</span> · قَصْرُ الْفِعْلِ عَلَى الْفَاعِلِ (مَا كَتَبَ إِلَّا مُحَمَّدٌ) أَوِ الْمَفْعُولِ (مَا ضَرَبَ مُحَمَّدٌ إِلَّا زَيْدًا).</td></tr>
+    <tr><td><b>قَصْرُ مَوْصُوفٍ عَلَى صِفَةٍ</b></td><td>لَا يَتَجَاوَزُ الْمَوْصُوفُ الصِّفَةَ: <span class="c-t">مَا زُهَيْرٌ إِلَّا شَاعِرٌ</span> · <span class="q-t">﴿إِنْ أَنْتَ إِلَّا نَذِيرٌ﴾ [فاطر: ٢٣]</span> · <span class="q-t">﴿وَمَا الْحَيَاةُ الدُّنْيَا إِلَّا مَتَاعُ الْغُرُورِ﴾</span>. «الصِّفَةُ» هُنَا الْمَعْنَوِيَّةُ لَا النَّعْتُ النَّحْوِيُّ.</td></tr>
+  </table></div>
+  <div class="warn"><b>الْعِبَارَةُ وَاحِدَةٌ وَالنَّوْعُ مُخْتَلِفٌ:</b> ﴿وَمَا مُحَمَّدٌ إِلَّا رَسُولٌ﴾ = <b>إِفْرَادٌ</b>، ﴿مَا الْمَسِيحُ ابْنُ مَرْيَمَ إِلَّا رَسُولٌ﴾ = <b>قَلْبٌ</b> — وَالَّذِي فَرَّقَ بَيْنَهُمَا الْوُقُوفُ عَلَى <b>حَالِ الْمُخَاطَبِينَ</b> مِنَ السِّيَاقِ.</div>
+
+  <div class="idn"><b>Poin ujian:</b> Qashr = takhshish syai&rsquo; bi syai&rsquo; bi-thariq makhshush. Arkan: <i>maqshur, maqshur &lsquo;alaih, manfi &lsquo;anhu, thariq</i>. Anwa&rsquo;: (a) <i>haqiqi</i> (tahqiqi/idda&rsquo;i) vs <i>idhafi</i>; (b) <i>qalb</i> (lawan keyakinan), <i>ifrad</i> (menyangka syirkah), <i>ta&rsquo;yin</i> (ragu); (c) <i>shifat &lsquo;ala mawshuf</i> vs <i>mawshuf &lsquo;ala shifat</i>.</div>
+  <div class="pf"><a href="#p1">↑ الفهرس</a><span>13 / 15</span></div>
+</section>
+
+<!-- ============ ١٤: الموضوع ١٠ (ب) ============ -->
+<section class="lembar" id="p14">
+  <div class="lh"><div class="no">١٠</div><div class="lh-t"><div class="jd">الْقَصْرُ <span style="font-weight:400;font-size:.8em;color:var(--muted)">(٢) طُرُقُهُ · بَلَاغَتُهُ</span></div><div class="idn-t">Qashr (2): thuruq (cara) dan balaghah &mdash; rujukan: Mulakhkhas al-Balaghah</div></div><div class="mr">الْمُلَخَّصُ · ص٢٢–٢٨</div></div>
+
+  <h3 class="s">٤) طُرُقُهُ <small>ص٢٢</small></h3>
+  <p>اصْطَلَحَ الْبَلَاغِيُّونَ عَلَى أَرْبَعَةٍ: <b>الْعَطْفِ بِـ«لَا» وَ«بَلْ» وَ«لَكِنْ»، وَالنَّفْيِ وَالِاسْتِثْنَاءِ، وَ«إِنَّمَا»، وَالتَّقْدِيمِ</b>، وَأَضَافَ بَعْضُهُمْ <b>ضَمِيرَ الْفَصْلِ</b> وَ<b>تَعْرِيفَ أَحَدِ رُكْنَيِ الْإِسْنَادِ بِأَلْ</b> (حَتَّى بَلَغَتْ عِنْدَ بَعْضِهِمْ أَرْبَعَةَ عَشَرَ طَرِيقًا). وَالْجُمْهُورُ عَلَى الْأَرْبَعَةِ الْأُولَى لِغِنَاهَا بِالِاعْتِبَارَاتِ الدَّقِيقَةِ.</p>
+  <div class="tbl-wrap"><table class="tbl nofirst">
+    <tr><th style="width:5.1rem">الطَّرِيقُ</th><th style="width:8rem">الْمَقْصُورُ عَلَيْهِ</th><th>الشُّرُوطُ وَالْمُلَاحَظَاتُ</th><th style="width:30%">الشَّاهِدُ</th></tr>
+    <tr><td><b>١ الْعَطْفُ</b><br><small>ص٢٣</small></td><td><b>«لَا»:</b> الْمُقَابِلُ لِمَا بَعْدَهَا.<br><b>«بَلْ/لَكِنْ»:</b> مَا بَعْدَهُمَا.</td><td>أَقْوَى الطُّرُقِ وَآكَدُهَا لِلتَّصْرِيحِ بِالْمُثْبَتِ وَالْمَنْفِيِّ، لَكِنْ يَتَضَاءَلُ فِيهِ الْإِيجَازُ. «لَا»: مَعْطُوفُهَا <b>مُفْرَدٌ</b>، وَلَا يَتَقَدَّمُهَا نَفْيٌ أَوْ نَهْيٌ، وَلَا يَدْخُلُ مَا بَعْدَهَا فِي عُمُومِ مَا قَبْلَهَا. «بَلْ/لَكِنْ»: بَعْدَ نَفْيٍ أَوْ نَهْيٍ وَيَلِيهِمَا مُفْرَدٌ؛ وَتَصْلُحُ لِلْإِضَافِيِّ (إِفْرَادًا وَقَلْبًا وَتَعْيِينًا). وَ«لَكِنْ» تُفِيدُ مَعَ الْوَاوِ أَيْضًا.</td><td><span class="c-t">زَيْدٌ شَاعِرٌ <b>لَا</b> كَاتِبٌ</span> · <span class="c-t">مَا جَاءَ زَيْدٌ <b>بَلْ</b> عَمْرٌو</span> · <span class="q-t">﴿مَا كَانَ مُحَمَّدٌ أَبَا أَحَدٍ مِنْ رِجَالِكُمْ <b>وَلَكِنْ</b> رَسُولَ اللَّهِ﴾ [الأحزاب: ٤٠]</span> · <span class="b-t">بِيضُ الصَّفَائِحِ لَا سُودُ الصَّحَائِفِ</span> · <span class="b-t">لَيْسَ الْيَتِيمُ… بَلِ الْيَتِيمُ يَتِيمُ الْعِلْمِ</span></td></tr>
+    <tr><td><b>٢ النَّفْيُ وَالِاسْتِثْنَاءُ</b><br><small>ص٢٦</small></td><td>مَا بَعْدَ «إِلَّا».</td><td>يُسْتَخْدَمُ فِيمَا يُنْكِرُهُ الْمُخَاطَبُ وَيَدْفَعُهُ، أَوْ يَجْهَلُهُ، أَوْ يَشُكُّ فِيهِ. يَصْلُحُ لِكُلِّ أَنْوَاعِ الْقَصْرِ.</td><td><span class="q-t">﴿إِنْ أَنْتَ إِلَّا نَذِيرٌ﴾ [فاطر: ٢٣]</span> · <span class="q-t">﴿لَا يَعْلَمُهَا إِلَّا هُوَ﴾ [الأنعام: ٥٩]</span> · ﴿إِنْ أَتَّبِعُ إِلَّا مَا يُوحَى إِلَيَّ﴾ (إِنْكَارُ الْكَفَرَةِ)</td></tr>
+    <tr><td><b>٣ إِنَّمَا</b><br><small>ص٢٦</small></td><td>الْمُؤَخَّرُ <b>دَائِمًا</b>.</td><td>دَلَالَتُهَا <b>وَضْعِيَّةٌ</b>، وَتَتَضَمَّنُ مَعْنَى «مَا وَإِلَّا»؛ تُفِيدُ كُلَّ أَنْوَاعِ الْقَصْرِ (الْحَقِيقِيَّ بِقِسْمَيْهِ وَالْإِضَافِيَّ بِأَنْوَاعِهِ)؛ وَتُوحِي بِأَنَّ الِاتِّصَافَ أَمْرٌ ظَاهِرٌ بَيِّنٌ. وَدَلِيلُ إِفَادَتِهَا الْحَصْرَ مُطَابَقَةُ الْجَوَابِ فِي ﴿إِنَّمَا الْعِلْمُ عِنْدَ اللَّهِ﴾.</td><td><span class="q-t">﴿قَالَ إِنَّمَا الْعِلْمُ عِنْدَ اللَّهِ﴾ [الأحقاف: ٢٣]</span> · <span class="q-t">﴿إِنَّمَا يُرِيدُ الشَّيْطَانُ أَنْ يُوقِعَ بَيْنَكُمُ الْعَدَاوَةَ﴾ [المائدة: ٩١]</span> · <span class="c-t">إِنَّمَا الْعَالِمُ مُحَمَّدٌ / إِنَّمَا مُحَمَّدٌ عَالِمٌ</span> · <span class="b-t">إِنَّمَا مُصْعَبٌ شِهَابٌ مِنَ اللَّهِ</span></td></tr>
+    <tr><td><b>٤ التَّقْدِيمُ</b><br><small>ص٢٧</small></td><td>الْمُقَدَّمُ.</td><td>تَقْدِيمُ الْمُسْنَدِ إِلَيْهِ وَإِيلَاؤُهُ أَدَاةَ النَّفْيِ يُفِيدُ غَالِبًا الِاخْتِصَاصَ (نَفْيُهُ عَنِ الْمُقَدَّمِ وَإِثْبَاتُهُ لِغَيْرِهِ)؛ وَتَقْدِيمُ الْمَعْمُولِ عَلَى عَامِلِهِ يَقْصُرُ الْعَامِلَ عَلَيْهِ.</td><td><span class="c-t">مَا <b>أَنَا</b> قُلْتُ هَذَا الشِّعْرَ</span> · <span class="b-t">وَمَا أَنَا وَحْدِي قُلْتُ ذَا الشِّعْرَ كُلَّهُ</span> · <span class="q-t">﴿<b>وَلِلَّهِ</b> مُلْكُ السَّمَاوَاتِ وَالْأَرْضِ﴾ [آل عمران: ١٨٩]</span> · <span class="q-t">﴿<b>إِيَّاكَ</b> نَعْبُدُ﴾</span></td></tr>
+    <tr><td><b>٥ ضَمِيرُ الْفَصْلِ</b><br><small>ص٢٧</small></td><td>الْمُبْتَدَأُ (وَالْخَبَرُ هُوَ الْمَقْصُورُ).</td><td>ضَمِيرٌ بَيْنَ الْمُبْتَدَإِ وَالْخَبَرِ (أَوْ مَا أَصْلُهُمَا ذَلِكَ: صَارَ امْرُؤُ الْقَيْسِ <b>هُوَ</b> الشَّاعِرَ). يُفِيدُ مَعَ الْقَصْرِ: تَأْكِيدَ نِسْبَةِ الْخَبَرِ، وَدَفْعَ تَوَهُّمِ أَنَّ مَا بَعْدَهُ صِفَةٌ.</td><td><span class="c-t">زُهَيْرٌ <b>هُوَ</b> الشَّاعِرُ</span> · <span class="q-t">﴿أَصْحَابُ الْجَنَّةِ <b>هُمُ</b> الْفَائِزُونَ﴾ [الحشر: ٢٠]</span> · <span class="q-t">﴿إِنَّ اللَّهَ <b>هُوَ</b> الرَّزَّاقُ﴾ [الذاريات: ٥٨]</span> · <span class="q-t">﴿إِنَّ شَانِئَكَ <b>هُوَ</b> الْأَبْتَرُ﴾ [الكوثر: ٣]</span></td></tr>
+  </table></div>
+
+  <h3 class="s">٥) بَلَاغَتُهُ <small>مَا يُحَقِّقُهُ الْقَصْرُ</small></h3>
+  <ul class="pt">
+    <li><b>الْإِيجَازُ</b> وَ<b>الْمُبَالَغَةُ</b> وَ<b>الدَّلَالَةُ عَلَى شُهْرَةِ الِاتِّصَافِ وَذُيُوعِهِ</b> بِعِبَارَةٍ مُخْتَصَرَةٍ: «إِنَّمَا مُصْعَبٌ شِهَابٌ مِنَ اللَّهِ» (ثَلَاثُ مَزَايَا — ص١٣).</li>
+    <li><b>تَأْكِيدُ الْحُكْمِ وَتَقْرِيرُهُ</b> بِجَمْعِ النَّفْيِ وَالْإِثْبَاتِ؛ وَ<b>تَكْرَارُ الْقَصْرِ</b> يُؤَكِّدُ الْحَقِيقَةَ: ﴿وَعِنْدَهُ مَفَاتِحُ الْغَيْبِ لَا يَعْلَمُهَا إِلَّا هُوَ﴾ [الأنعام: ٥٩] (طَرِيقَانِ: التَّقْدِيمُ، وَالنَّفْيُ وَالِاسْتِثْنَاءُ).</li>
+    <li><b>مُطَابَقَةُ حَالِ الْمُخَاطَبِ:</b> إِنْكَارٌ فَالنَّفْيُ وَالِاسْتِثْنَاءُ (إِبْطَالًا لِلْجُحُودِ)، وَظُهُورٌ فَـ«إِنَّمَا»، وَاعْتِقَادُ الْعَكْسِ فَقَصْرُ الْقَلْبِ؛ وَتَصْرِيحٌ بِالْمَنْفِيِّ فَالْعَطْفُ.</li>
+    <li><b>إِبْرَازُ الْأَغْرَاضِ:</b> الْمَدْحُ وَالتَّعْظِيمُ (ادِّعَائِيٌّ)، التَّوْبِيخُ وَالتَّحْقِيرُ (<span class="b-t">بِيضُ الصَّفَائِحِ لَا سُودُ الصَّحَائِفِ</span> — تَحْقِيرٌ لِكُتُبِ الْمُنَجِّمِينَ)، التَّحْرِيضُ (<span class="b-t">لَيْسَ الْيَتِيمُ…</span> حَثٌّ عَلَى الْعِلْمِ وَالْأَدَبِ).</li>
+  </ul>
+
+  <div class="idn"><b>Poin ujian:</b> Empat thuruq utama: <i>&lsquo;athf (la/bal/lakin), nafi-istitsna&rsquo;, innama, taqdim</i>; tambahan: <i>dhamir fashl</i> &amp; <i>ta&rsquo;rif dengan al</i>. Maqshur &lsquo;alaih: setelah <i>illa</i>; yang <b>terakhir</b> pada <i>innama</i>; yang <b>didahulukan</b> pada taqdim; <b>mubtada&rsquo;</b> pada dhamir fashl; lawan dari yang setelah <i>la</i>. <i>&lsquo;Athf</i> paling kuat tapi paling kurang ijaz; <i>nafi-istitsna&rsquo;</i> untuk yang diingkari/diragukan; <i>innama</i> untuk yang jelas. Balaghah: ijaz, mubalaghah, taukid, kesesuaian dengan keadaan mukhathab.</div>
+  <div class="pf"><a href="#p1">↑ الفهرس</a><span>14 / 15</span></div>
+</section>
+
+<!-- ============ ١٥: الموضوعان ١١ و١٢ ============ -->
+<section class="lembar" id="p15">
+  <div class="lh"><div class="no">١١</div><div class="lh-t"><div class="jd">نُصُوصٌ تَطْبِيقِيَّةٌ عَلَى أُسْلُوبِ الْقَصْرِ فِي النَّصِّ الْوَاحِدِ</div><div class="idn-t">Teks aplikatif qashr (syahid dari Mulakhkhas) &mdash; tentukan thariq, maqshur, maqshur &lsquo;alaih, dan jenisnya</div></div><div class="mr">تَطْبِيقٌ</div></div>
+
+  <div class="tbl-wrap"><table class="tbl nofirst">
+    <tr><th>النَّصُّ</th><th>الطَّرِيقُ</th><th>الْمَقْصُورُ</th><th>الْمَقْصُورُ عَلَيْهِ</th><th>النَّوْعُ</th></tr>
+    <tr><td class="q-t">﴿وَمَا مُحَمَّدٌ إِلَّا رَسُولٌ قَدْ خَلَتْ مِنْ قَبْلِهِ الرُّسُلُ﴾ [آل عمران: ١٤٤]</td><td>نَفْيٌ وَاسْتِثْنَاءٌ</td><td>مُحَمَّدٌ ﷺ</td><td>الرِّسَالَةُ (لَا الْخُلْدُ)</td><td>مَوْصُوفٌ عَلَى صِفَةٍ · إِضَافِيٌّ <b>إِفْرَادٌ</b></td></tr>
+    <tr><td class="q-t">﴿مَا الْمَسِيحُ ابْنُ مَرْيَمَ إِلَّا رَسُولٌ﴾ [المائدة: ٧٥]</td><td>نَفْيٌ وَاسْتِثْنَاءٌ</td><td>الْمَسِيحُ</td><td>الرِّسَالَةُ (لَا الْأُلُوهِيَّةُ)</td><td>مَوْصُوفٌ عَلَى صِفَةٍ · إِضَافِيٌّ <b>قَلْبٌ</b></td></tr>
+    <tr><td class="q-t">﴿إِنَّمَا يَخْشَى اللَّهَ مِنْ عِبَادِهِ الْعُلَمَاءُ﴾ [فاطر: ٢٨]</td><td>إِنَّمَا (الْمُؤَخَّرُ: الْعُلَمَاءُ)</td><td>خَشْيَةُ اللَّهِ</td><td>الْعُلَمَاءُ</td><td>صِفَةٌ عَلَى مَوْصُوفٍ · حَقِيقِيٌّ <b>ادِّعَائِيٌّ</b></td></tr>
+    <tr><td class="q-t">﴿إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ﴾ [الفاتحة: ٥]</td><td>التَّقْدِيمُ (إِيَّاكَ)</td><td>الْعِبَادَةُ وَالِاسْتِعَانَةُ</td><td>اللَّهُ تَعَالَى</td><td>صِفَةٌ عَلَى مَوْصُوفٍ · حَقِيقِيٌّ <b>تَحْقِيقِيٌّ</b></td></tr>
+    <tr><td class="b-t">بِيضُ الصَّفَائِحِ لَا سُودُ الصَّحَائِفِ (أَبُو تَمَّامٍ)</td><td>الْعَطْفُ بِـ«لَا» + التَّقْدِيمُ</td><td>السُّيُوفُ</td><td>كَوْنُهَا بِيضَ الصَّفَائِحِ</td><td>مَوْصُوفٌ عَلَى صِفَةٍ · إِضَافِيٌّ (نَفَاهَا عَنْ كَوْنِهَا سُودَ الصَّحَائِفِ)</td></tr>
+    <tr><td class="q-t">﴿أَصْحَابُ الْجَنَّةِ هُمُ الْفَائِزُونَ﴾ [الحشر: ٢٠]</td><td>ضَمِيرُ الْفَصْلِ (هُمُ)</td><td>الْفَوْزُ</td><td>أَصْحَابُ الْجَنَّةِ</td><td>صِفَةٌ عَلَى مَوْصُوفٍ · إِضَافِيٌّ (لَا أَصْحَابَ النَّارِ)</td></tr>
+    <tr><td class="b-t">إِنْ أَنْتَ إِلَّا نَذِيرٌ ﴿فاطر: ٢٣﴾ · وَعِنْدَهُ مَفَاتِحُ الْغَيْبِ لَا يَعْلَمُهَا إِلَّا هُوَ</td><td>نَفْيٌ وَاسْتِثْنَاءٌ · تَقْدِيمٌ + نَفْيٌ وَاسْتِثْنَاءٌ</td><td>الرَّسُولُ ﷺ · عِلْمُ مَفَاتِحِ الْغَيْبِ</td><td>الْإِنْذَارُ · اللَّهُ تَعَالَى</td><td>إِفْرَادٌ · حَقِيقِيٌّ تَحْقِيقِيٌّ (اجْتَمَعَ طَرِيقَانِ لِلتَّأْكِيدِ)</td></tr>
+  </table></div>
+
+  <div class="lh" style="margin-top:0.55rem"><div class="no">١٢</div><div class="lh-t"><div class="jd">مُرَاجَعَاتٌ وَتَطْبِيقَاتٌ</div><div class="idn-t">Ringkasan akhir: satu baris untuk tiap maudhu&rsquo;</div></div><div class="mr">جَدْوَلُ الْمُرَاجَعَةِ</div></div>
+  <div class="tbl-wrap"><table class="tbl nofirst" style="font-size:.94em;line-height:1.75">
+    <tr><th style="width:1.8rem">م</th><th style="width:7.4rem">الْمَوْضُوعُ</th><th>الْخُلَاصَةُ الَّتِي تُحْفَظُ</th></tr>
+    <tr><td>١</td><td>أَحْوَالُ التَّرَاكِيبِ</td><td>مُفْرَدٌ (إِخْبَارٌ) / سَبَبِيٌّ (وَصْلٌ بِالْآبَاءِ) / جُمْلَةٌ (تَقْوِيَةٌ)؛ الْفِعْلُ لِلتَّجَدُّدِ وَالِاسْمُ لِلثُّبُوتِ؛ الِاسْمِيَّةُ آكَدُ.</td></tr>
+    <tr><td>٢</td><td>التَّعْرِيفُ وَالتَّنْكِيرُ</td><td>سِتُّ طُرُقٍ: ضَمِيرٌ · عَلَمٌ · مَوْصُولٌ · إِشَارَةٌ · أَلْ · إِضَافَةٌ، وَلِكُلٍّ سِرُّهُ؛ التَّنْكِيرُ: إِفْرَادٌ · تَعْظِيمٌ · تَحْقِيرٌ · تَكْثِيرٌ · تَقْلِيلٌ.</td></tr>
+    <tr><td>٣</td><td>الذِّكْرُ وَالْحَذْفُ</td><td>الْحَذْفُ = قَرِينَةٌ + سِرٌّ (إِيجَازٌ · إِثَارَةُ الْخَيَالِ · دَفْعُ الْعَبَثِ)؛ الذِّكْرُ مَعَ الْقَرِينَةِ = تَقْرِيرٌ · تَسْجِيلٌ · غَبَاوَةُ السَّامِعِ.</td></tr>
+    <tr><td>٤</td><td>التَّقْدِيمُ وَالتَّأْخِيرُ</td><td>مَا أَنَا قُلْتُ = اخْتِصَاصٌ؛ أَنَا قُلْتُ = اخْتِصَاصٌ أَوْ تَوْكِيدٌ؛ كُلٌّ+نَفْيٌ = عُمُومُ السَّلْبِ، نَفْيٌ+كُلٌّ = سَلْبُ الْعُمُومِ؛ تَقْدِيمُ الْمُتَعَلِّقِ = اخْتِصَاصٌ غَالِبًا.</td></tr>
+    <tr><td>٥</td><td>التَّقْيِيدُ بِالْمَفْعُولِ وَالشَّرْطِ</td><td>الْقَيْدُ = تَرْبِيَةُ الْفَائِدَةِ؛ حَذْفُ الْمَفْعُولِ = إِثْبَاتُ الْمَعْنَى فِي نَفْسِهِ وَغَيْرُهُ؛ إِذَا = الْمَقْطُوعُ، إِنْ = الْمُتَرَدَّدُ، لَوْ = الْمُمْتَنِعُ.</td></tr>
+    <tr><td>٦–٧</td><td>التَّخْصِيصُ · التَّأْكِيدُ</td><td>الْوَصْفُ وَالْإِضَافَةُ لِتَكْثِيرِ الْمَعْنَى؛ ابْتِدَائِيٌّ · طَلَبِيٌّ · إِنْكَارِيٌّ؛ تَنْزِيلُ الْمُخَاطَبِ مَنْزِلَةَ غَيْرِهِ؛ تَوْكِيدُ الْمُسْنَدِ إِلَيْهِ يَدْفَعُ التَّجَوُّزَ وَالسَّهْوَ.</td></tr>
+    <tr><td>٨</td><td>خُرُوجُ الْكَلَامِ عَنِ الظَّاهِرِ</td><td>مُضْمَرٌ مَكَانَ مُظْهَرٍ (شَأْنٌ، نِعْمَ) وَعَكْسُهُ؛ الِالْتِفَاتُ (٦ صُوَرٍ)؛ الْحَكِيمُ؛ مَاضٍ/مُضَارِعٌ/أَمْرٌ/اسْمُ فَاعِلٍ بَدَلَ بَعْضٍ.</td></tr>
+    <tr><td>١٠</td><td>الْقَصْرُ</td><td>حَقِيقِيٌّ (تَحْقِيقِيٌّ · ادِّعَائِيٌّ) / إِضَافِيٌّ (قَلْبٌ · إِفْرَادٌ · تَعْيِينٌ)؛ صِفَةٌ عَلَى مَوْصُوفٍ وَعَكْسُهُ؛ الطُّرُقُ: عَطْفٌ · نَفْيٌ وَاسْتِثْنَاءٌ · إِنَّمَا · تَقْدِيمٌ (+ فَصْلٌ).</td></tr>
+  </table></div>
+
+  <div class="rule"><b>أَسْئِلَةٌ لِلتَّدَرُّبِ:</b> ١) لِمَاذَا قِيلَ «ثُمَّ نَفَخَ فِيهِ أُخْرَى» بِالْمَاضِي وَالْمُرَادُ الْمُسْتَقْبَلُ؟ ٢) اشْرَحْ خَطَأَ «مَا أَنَا قُلْتُ هَذَا وَلَا قَالَهُ أَحَدٌ». ٣) فَرِّقْ بَيْنَ «إِنْ» وَ«إِذَا» فِي ﴿فَإِذَا جَاءَتْهُمُ الْحَسَنَةُ وَإِنْ تُصِبْهُمْ سَيِّئَةٌ﴾. ٤) كَيْفَ يَكُونُ «إِنَّمَا» قَصْرَ قَلْبٍ تَارَةً وَإِفْرَادٍ تَارَةً؟ ٥) اذْكُرِ الْفَرْقَ بَيْنَ «كُلُّ ذَلِكَ لَمْ يَكُنْ» وَ«لَمْ يَكُنْ كُلُّ ذَلِكَ». ٦) مَا الْمَقْصُورُ وَالْمَقْصُورُ عَلَيْهِ فِي «إِنَّمَا ضَرَبَ زَيْدًا مُحَمَّدٌ»؟</div>
+
+  <div class="idn"><b>Poin ujian:</b> Pada soal qashr selalu jawab dengan empat hal: <b>thariq</b> &rarr; <b>maqshur</b> &rarr; <b>maqshur &lsquo;alaih</b> &rarr; <b>jenis</b> (haqiqi/idhafi; qalb/ifrad/ta&rsquo;yin; shifat/mawshuf). Perhatikan: <i>mawshuf &lsquo;ala shifat</i> kalau sifat dijadikan pembatas (<i>ma Muhammad illa rasul</i>), <i>shifat &lsquo;ala mawshuf</i> kalau yang dibatasi adalah sifat (<i>ma syair illa Zuhair</i>).</div>
+  <div class="pf"><a href="#p1">↑ الفهرس</a><span>15 / 15</span></div>
+</section>
+
+</body>
+</html>
