@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>تلخيص العروض — الموضوعات ١–٤ (٨ صفحات)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  a, a:link, a:visited, a:hover, a:focus, a:active { text-decoration: none; color: inherit; }
+
+  :root {
+    --bg: #f4f1e9; --card: #fffdf7; --border: #e4ddcb;
+    --ink: #23331f; --muted: #6f6857; --head: #1f4d3a; --soft: #eef2ea;
+    --q: #8a5a15;  --q-bg: #fbf0cf;
+    --b: #4b2a80;  --b-bg: #f0eaf9;
+    --c: #a8204f;  --c-bg: #fddce8;
+    --k: #1f5fae;  --k-bg: #e2edfb;
+    --w: #b4531a;  --w-bg: #fbe4d2;
+    --g: #2f6b4f;  --g-bg: #e6f1e8;
+    --bar-h: 96px; --zoom: 1;
+  }
+  :root[data-theme="dark"] {
+    --bg: #16181a; --card: #1f2124; --border: #33363a;
+    --ink: #e9e6dc; --muted: #a39d8e; --head: #7fc9a6; --soft: #1c2420;
+    --q: #e6b850;  --q-bg: #33280f;
+    --b: #d6c4fa;  --b-bg: #2a2140;
+    --c: #ff9cbc;  --c-bg: #4a2132;
+    --k: #b5d3fb;  --k-bg: #172a44;
+    --w: #f2a06b;  --w-bg: #3a2414;
+    --g: #7fc9a6;  --g-bg: #1b2a22;
+    color-scheme: dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #16181a; --card: #1f2124; --border: #33363a;
+      --ink: #e9e6dc; --muted: #a39d8e; --head: #7fc9a6; --soft: #1c2420;
+      --q: #e6b850;  --q-bg: #33280f;
+      --b: #d6c4fa;  --b-bg: #2a2140;
+      --c: #ff9cbc;  --c-bg: #4a2132;
+      --k: #b5d3fb;  --k-bg: #172a44;
+      --w: #f2a06b;  --w-bg: #3a2414;
+      --g: #7fc9a6;  --g-bg: #1b2a22;
+      color-scheme: dark;
+    }
+  }
+
+  body { background: var(--bg); color: var(--ink); font-family: 'Poppins', system-ui, -apple-system, sans-serif; line-height: 1.7; }
+  .ar, .lembar { font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif; }
+
+  /* ---------- lembar (halaman) ---------- */
+  .lembar { width: calc(100% - 1.5rem); max-width: 880px; margin: 1.2rem auto; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: clamp(1rem, 3.5vw, 2rem); box-shadow: 0 10px 36px rgba(70, 55, 20, 0.08); font-size: calc(1.12rem * var(--zoom)); line-height: 2.05; scroll-margin-top: calc(var(--bar-h) + 0.6rem); }
+  .lh { display: flex; align-items: flex-start; gap: 0.8rem; border-bottom: 2px solid var(--head); padding-bottom: 0.45rem; margin-bottom: 0.7rem; }
+  .no { flex: 0 0 auto; margin-top: 0.15rem; width: 2.5rem; height: 2.5rem; border-radius: 999px; background: var(--head); color: var(--card); display: grid; place-items: center; font-weight: 700; font-size: 1.35rem; line-height: 1; }
+  .lh-t { flex: 1; min-width: 0; }
+  .jd { font-weight: 700; font-size: 1.5rem; line-height: 1.55; color: var(--head); }
+  .idn-t { direction: ltr; text-align: right; font-family: 'Poppins', system-ui, sans-serif; font-size: 0.78rem; color: var(--muted); line-height: 1.4; }
+  .mr { display: inline-block; direction: rtl; margin: 0.1rem 0 0.05rem; font-size: 0.8rem; line-height: 1.55; color: var(--head); border: 1px solid var(--border); background: var(--soft); border-radius: 999px; padding: 0 0.75rem; }
+
+  h3.s { font-size: 1.22rem; line-height: 1.7; color: var(--head); margin: 0.55rem 0 0.1rem; display: flex; align-items: center; gap: 0.5rem; }
+  h3.s::before { content: ''; flex: 0 0 auto; width: 0.55rem; height: 0.55rem; border-radius: 3px; background: var(--head); align-self: center; }
+  h3.s { flex-wrap: wrap; row-gap: 0; }
+  h3.s small { font-family: 'Poppins', 'Amiri', system-ui, sans-serif; font-weight: 400; font-size: 0.68rem; line-height: 1.6; color: var(--muted); direction: rtl; unicode-bidi: isolate; border: 1px solid var(--border); background: var(--soft); border-radius: 999px; padding: 0 0.55rem; }
+  p { margin: 0.1rem 0; }
+  b, strong { font-weight: 700; color: var(--head); }
+  ul.pt, ol.pt { margin: 0.1rem 0; padding-inline-start: 1.3rem; }
+  ul.pt > li, ol.pt > li { margin: 0.02rem 0; padding-inline-start: 0.15rem; }
+  ul.pt > li::marker { color: var(--head); }
+  ol.pt > li::marker { color: var(--head); font-weight: 700; }
+
+  /* ---------- kotak ---------- */
+  .sy { margin: 0.2rem 0; padding: 0.12rem 0.7rem; border-radius: 10px; border-inline-start: 4px solid; }
+  .sy.q { background: var(--q-bg); border-color: var(--q); color: var(--q); }
+  .sy.b { background: var(--b-bg); border-color: var(--b); color: var(--b); }
+  .sy.c { background: var(--c-bg); border-color: var(--c); color: var(--c); }
+  .sy .n { color: var(--ink); font-size: 0.93em; }
+  .rule { margin: 0.3rem 0; padding: 0.2rem 0.8rem; border-radius: 10px; background: var(--g-bg); border-inline-start: 4px solid var(--g); }
+  .rule > b:first-child { color: var(--g); }
+  .warn { margin: 0.3rem 0; padding: 0.2rem 0.8rem; border-radius: 10px; background: var(--w-bg); border-inline-start: 4px solid var(--w); }
+  .warn > b:first-child { color: var(--w); }
+  .q-t { color: var(--q); } .b-t { color: var(--b); } .c-t { color: var(--c); } .k-t { color: var(--k); }
+  .tg { display: inline-block; font-size: 0.78em; line-height: 1.5; padding: 0 0.5rem; border-radius: 999px; background: var(--k-bg); color: var(--k); font-weight: 700; margin-inline-start: 0.25rem; vertical-align: 0.1em; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0.1rem 1rem; }
+  .cols > div { min-width: 0; }
+  @media (max-width: 640px) { .cols { grid-template-columns: 1fr; } }
+
+  /* ---------- tabel ---------- */
+  table.tbl { width: 100%; border-collapse: collapse; margin: 0.25rem 0; font-size: 0.97em; line-height: 1.9; }
+  .tbl th, .tbl td { border: 1px solid var(--border); padding: 0.05rem 0.55rem; vertical-align: top; text-align: right; }
+  .tbl th { background: var(--soft); color: var(--head); font-weight: 700; white-space: nowrap; }
+  .tbl td:first-child { font-weight: 700; color: var(--head); }
+  .tbl.nofirst td:first-child { font-weight: 400; color: inherit; }
+  .tbl-wrap { overflow-x: auto; }
+
+  /* ---------- catatan Indonesia ---------- */
+  .idn { direction: ltr; text-align: left; font-family: 'Poppins', system-ui, sans-serif; font-size: 0.8rem; line-height: 1.6; margin: 0.4rem 0 0.1rem; padding: 0.35rem 0.8rem; border-radius: 10px; background: var(--soft); border: 1px dashed var(--border); color: var(--muted); }
+  .idn b { color: var(--head); }
+  .pf { direction: ltr; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-top: 0.6rem; padding-top: 0.35rem; border-top: 1px solid var(--border); font-family: 'Poppins', system-ui, sans-serif; font-size: 0.74rem; line-height: 1.5; color: var(--muted); }
+  .pf a { color: var(--head); font-weight: 500; padding: 0.1rem 0.6rem; border-radius: 999px; border: 1px solid var(--border); background: var(--soft); }
+  .pf a:hover { background: var(--head); color: var(--card); }
+  .pf .pn { font-weight: 600; }
+
+  /* ---------- sampul ---------- */
+  .cover-t { text-align: center; padding: 0.3rem 0 0.2rem; }
+  .cover-t h1 { font-size: clamp(1.9rem, 1.3rem + 3vw, 2.7rem); color: var(--head); line-height: 1.6; }
+  .cover-t .s2 { font-size: 1.2rem; color: var(--ink); line-height: 1.8; }
+  .cover-t .s3 { font-size: 1rem; color: var(--muted); }
+  .cover-t .idn-t { text-align: center; }
+  .flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 0.35rem; margin: 0.3rem 0; font-size: 0.95em; line-height: 1.8; }
+  .flow > div { flex: 1 1 8rem; padding: 0.15rem 0.6rem; border-radius: 10px; background: var(--soft); border: 1px solid var(--border); }
+  .flow > i { align-self: center; font-style: normal; color: var(--head); font-weight: 700; }
+  .flow b { display: block; }
+  .toc a { color: var(--head); }
+  .toc a:hover { text-decoration: underline; }
+  .legend { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.3rem 0; font-size: 0.9em; line-height: 1.7; }
+  .legend span { padding: 0 0.7rem; border-radius: 8px; border-inline-start: 4px solid; }
+  .legend .l-q { background: var(--q-bg); border-color: var(--q); color: var(--q); }
+  .legend .l-b { background: var(--b-bg); border-color: var(--b); color: var(--b); }
+  .legend .l-c { background: var(--c-bg); border-color: var(--c); color: var(--c); }
+  .legend .l-g { background: var(--g-bg); border-color: var(--g); color: var(--g); }
+  .legend .l-w { background: var(--w-bg); border-color: var(--w); color: var(--w); }
+
+
+  /* ---------- bar alat (layar saja) ---------- */
+  .bar { position: sticky; top: 0; z-index: 30; direction: ltr; background: color-mix(in srgb, var(--card) 92%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); font-family: 'Poppins', system-ui, sans-serif; font-size: 0.82rem; line-height: 1.4; }
+  .bar-in { max-width: 880px; margin: 0 auto; padding: 0.45rem 0.75rem 0.4rem; }
+  .bar-row { display: flex; align-items: center; gap: 0.4rem; }
+  .bar-row + .bar-row { margin-top: 0.4rem; }
+  .bar .sp { flex: 1; }
+  .bt { appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.35rem; min-height: 2.2rem; min-width: 2.2rem; padding: 0 0.7rem; border: 1px solid var(--border); border-radius: 10px; background: var(--soft); color: var(--head); font: inherit; font-weight: 500; cursor: pointer; white-space: nowrap; }
+  .bt:hover { background: var(--head); color: var(--card); }
+  .bt:active { transform: translateY(1px); }
+  .bt:disabled { opacity: 0.4; cursor: default; background: var(--soft); color: var(--head); }
+  .bt.pr { background: var(--head); color: var(--card); border-color: var(--head); }
+  .bt.pr:hover { filter: brightness(1.12); }
+  .bt svg { width: 1.05rem; height: 1.05rem; flex: 0 0 auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .cur { min-width: 4.4rem; text-align: center; font-weight: 600; color: var(--head); }
+  .chips { display: flex; gap: 0.3rem; overflow-x: auto; scrollbar-width: none; padding: 0.05rem 0; margin: 0 -0.2rem; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { appearance: none; flex: 0 0 auto; min-width: 2rem; height: 1.9rem; padding: 0 0.5rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--muted); font: inherit; font-size: 0.78rem; font-weight: 500; cursor: pointer; }
+  .chip:hover { border-color: var(--head); color: var(--head); }
+  .chip[aria-current="true"] { background: var(--head); border-color: var(--head); color: var(--card); font-weight: 600; }
+  .lbl { display: none; }
+  @media (min-width: 560px) { .lbl { display: inline; } }
+
+  .drw-bg { position: fixed; inset: 0; z-index: 40; background: rgba(10, 14, 10, 0.45); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .drw { position: fixed; top: 0; bottom: 0; left: 0; z-index: 41; width: min(25rem, 92vw); direction: ltr; background: var(--card); border-right: 1px solid var(--border); box-shadow: 8px 0 30px rgba(0, 0, 0, 0.18); transform: translateX(-102%); transition: transform 0.22s ease; display: flex; flex-direction: column; font-family: 'Poppins', system-ui, sans-serif; }
+  body.open .drw { transform: none; }
+  body.open .drw-bg { opacity: 1; pointer-events: auto; }
+  .drw-h { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--border); font-weight: 600; color: var(--head); }
+  .drw-l { overflow-y: auto; padding: 0.4rem 0.5rem 1rem; flex: 1; }
+  .it { display: flex; align-items: center; gap: 0.7rem; width: 100%; padding: 0.45rem 0.55rem; border: 0; border-radius: 10px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+  .it:hover { background: var(--soft); }
+  .it[aria-current="true"] { background: var(--soft); outline: 1px solid var(--head); }
+  .it .n { flex: 0 0 auto; width: 1.9rem; height: 1.9rem; border-radius: 999px; background: var(--head); color: var(--card); display: grid; place-items: center; font-size: 0.8rem; font-weight: 600; }
+  .it .t { flex: 1; min-width: 0; }
+  .it .a { display: block; direction: rtl; text-align: right; font-family: 'Amiri', serif; font-size: 1.05rem; line-height: 1.7; color: var(--head); }
+  .it .i { display: block; font-size: 0.72rem; line-height: 1.4; color: var(--muted); }
+  .toast { position: fixed; left: 50%; bottom: 1.2rem; z-index: 50; transform: translate(-50%, 150%); max-width: 92vw; padding: 0.6rem 1rem; border-radius: 12px; background: var(--head); color: var(--card); font-family: 'Poppins', system-ui, sans-serif; font-size: 0.82rem; line-height: 1.5; box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25); transition: transform 0.25s; direction: ltr; text-align: center; }
+  .toast.on { transform: translate(-50%, 0); }
+  .totop { position: fixed; right: 0.9rem; bottom: 0.9rem; z-index: 25; width: 2.6rem; height: 2.6rem; padding: 0; border-radius: 999px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2); opacity: 0; pointer-events: none; transition: opacity 0.2s; }
+  .totop.on { opacity: 1; pointer-events: auto; }
+
+  /* ---------- cetak: tepat 8 halaman A4 ---------- */
+  @page { size: A4; margin: 9mm 10mm; }
+  @media print {
+    html, body { background: #fff; }
+    .lembar { width: auto; max-width: none; margin: 0; border: none; border-radius: 0; box-shadow: none; background: #fff; padding: 0; font-size: 9.2pt; line-height: 1.8; break-after: page; page-break-after: always; }
+    .lembar:last-of-type { break-after: auto; page-break-after: auto; }
+    .no { width: 1.9rem; height: 1.9rem; font-size: 1.05rem; }
+    .jd { font-size: 1.28rem; }
+    .pf a { display: none; }
+    .bar, .drw, .drw-bg, .toast, .totop { display: none !important; }
+    .lembar { zoom: var(--fit, 1); padding-top: 1.5mm; }
+    :root { --zoom: 1 !important; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    :root { --bg: #fff; --card: #fff; --border: #d7d0bd; --ink: #1d2a1a; --muted: #5d5747; --head: #1f4d3a; --soft: #eef2ea; --q: #8a5a15; --q-bg: #fbf0cf; --b: #4b2a80; --b-bg: #f0eaf9; --c: #a8204f; --c-bg: #fddce8; --k: #1f5fae; --k-bg: #e2edfb; --w: #b4531a; --w-bg: #fbe4d2; --g: #2f6b4f; --g-bg: #e6f1e8; }
+  }
+
+  table.bhr td { vertical-align: top; font-size: 0.95em; line-height: 1.85; }
+  table.bhr .jd-b { font-size: 1.25em; color: var(--head); }
+  table.bhr .wz, table.bhr .mf { margin-top: 0.15rem; }
+  table.bhr .mf { color: var(--muted); font-size: 0.92em; }
+  table.bhr .sy { font-size: 0.92em; line-height: 1.8; }
+</style>
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="bar-in">
+    <div class="bar-row">
+      <button class="bt" id="b-toc" type="button" aria-label="Buka daftar isi" title="Daftar isi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lbl">Daftar isi</span></button>
+      <span class="sp"></span>
+      <button class="bt" id="b-prev" type="button" aria-label="Halaman sebelumnya" title="Halaman sebelumnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <span class="cur" id="b-cur" aria-live="polite">1 / 8</span>
+      <button class="bt" id="b-next" type="button" aria-label="Halaman berikutnya" title="Halaman berikutnya"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <span class="sp"></span>
+      <button class="bt" id="b-sm" type="button" aria-label="Perkecil huruf" title="Perkecil huruf">A&minus;</button>
+      <button class="bt" id="b-lg" type="button" aria-label="Perbesar huruf" title="Perbesar huruf">A+</button>
+      <button class="bt" id="b-th" type="button" aria-label="Ganti tema terang/gelap" title="Terang / gelap"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+      <button class="bt pr" id="b-pdf" type="button" aria-label="Unduh PDF" title="Unduh sebagai PDF"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 11l4.5 4.5 4.5-4.5M5 19h14"/></svg><span class="lbl">PDF</span></button>
+    </div>
+    <div class="bar-row"><nav class="chips" id="chips" aria-label="Loncat ke halaman"></nav></div>
+  </div>
+</header>
+<div class="drw-bg" id="drw-bg"></div>
+<aside class="drw" id="drw" aria-label="Daftar isi" aria-hidden="true">
+  <div class="drw-h"><span>Daftar isi &middot; 8 halaman</span><button class="bt" id="drw-x" type="button" aria-label="Tutup daftar isi">&times;</button></div>
+  <div class="drw-l" id="drw-l"></div>
+</aside>
+<button class="bt pr totop" id="b-top" type="button" aria-label="Ke atas" title="Ke halaman 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+<div class="toast" id="toast" role="status"></div>
+
+
+
+<section class="lembar" id="p1">
+  <div class="lh"><div class="no">١</div><div class="lh-t"><div class="jd">مُقَدِّمَةٌ عَنِ الْعَرُوضِ</div><div class="mr">ص٦–١٣</div><div class="idn-t">Muqaddimah: ta’rif, nasy’ah, dan kebutuhan terhadap ilmu ’arudh</div></div></div>
+
+  <h3 class="s">التَّعْرِيفُ <small>ص٦</small></h3>
+  <div class="rule"><b>لُغَةً:</b> النَّاحِيَةُ. &nbsp;<b>اصْطِلَاحًا:</b> عِلْمٌ يُعْرَفُ بِهِ <b>صَحِيحُ الشِّعْرِ مِنْ فَاسِدِهِ</b>، وَمَا يَعْتَرِيهِ مِنْ <b>زِحَافَاتٍ وَعِلَلٍ</b>.</div>
+  <p><b>الشِّعْرُ:</b> كَلَامٌ مَوْزُونٌ <b>قَصْدًا</b>؛ «مَوْزُونٌ» يُخْرِجُ الْمَنْثُورَ، وَ«قَصْدًا» يُخْرِجُ مَا اتَّفَقَ وَزْنُهُ، كَآيَةِ ﴿لَنْ تَنَالُوا الْبِرَّ حَتَّى تُنْفِقُوا مِمَّا تُحِبُّونَ﴾ (مَجْزُوءُ الرَّمَلِ الْمُسَبَّغِ) وَحَدِيثِ «هَلْ أَنْتِ إِلَّا إِصْبَعٌ دَمِيتِ».</p>
+
+  <h3 class="s">سَبَبُ التَّسْمِيَةِ بِـ«الْعَرُوضِ» <small>ص٦</small></h3>
+  <ul class="pt">
+    <li>أُلْهِمَهُ الْخَلِيلُ بِمَكَّةَ فَسَمَّاهُ تَيَمُّنًا بِهَا. &nbsp;·&nbsp; الْعَرُوضُ نَاحِيَةٌ، فَهُوَ نَاحِيَةٌ مِنْ نَوَاحِي الْعُلُومِ.</li>
+    <li>صَعْبٌ عَلَى دَارِسِهِ أَوَّلَ عَهْدِهِ. &nbsp;·&nbsp; الْعَرُوضُ جُزْءٌ مُهِمٌّ مِنَ الْبَيْتِ فَسُمِّيَ الْعِلْمُ بِاسْمِ جُزْئِهِ.</li>
+    <li><b>يُعْرَضُ عَلَيْهِ الشِّعْرُ</b> فَمَا وَافَقَهُ صَحَّ وَمَا خَالَفَهُ فَسَدَ — <span class="tg">أَقْرَبُهَا عِنْدَ الدَّمَامِينِيِّ</span></li>
+  </ul>
+
+  <h3 class="s">الْوَاضِعُ وَالنَّشْأَةُ <small>ص٧–١٣</small></h3>
+  <ul class="pt">
+    <li><b>الْخَلِيلُ بْنُ أَحْمَدَ الْفَرَاهِيدِيُّ</b> (ت ١٧٤هـ)، أُسْتَاذُ سِيبَوَيْهِ؛ حَصَرَ أَنْغَامَ الشِّعْرِ فِي <b>خَمْسِ دَوَائِرَ</b> وَ<b>خَمْسَةَ عَشَرَ بَحْرًا</b>.</li>
+    <li>زَادَ تِلْمِيذُهُ <b>الْأَخْفَشُ الْأَوْسَطُ</b> بَحْرًا وَاحِدًا هُوَ <b>الْمُتَدَارَكُ</b> (فَصَارَتْ ١٦).</li>
+    <li>أَقْوَالُ النَّشْأَةِ: غَيْرَةٌ مِنْ شُهْرَةِ سِيبَوَيْهِ (<b>غَيْرُ سَلِيمٍ</b>) · سَمَاعُ مَطَارِقِ الصَّفَّارِينَ (<b>غَيْرُ سَلِيمٍ</b>؛ فَالْخَلِيلُ ذُو دِرَايَةٍ بِالنَّغَمِ وَالْإِيقَاعِ) · إِشْفَاقُهُ مِنْ أَوْزَانٍ لَمْ تَعْرِفْهَا الْعَرَبُ · بِيئَةُ الْغِنَاءِ بِمَكَّةَ وَ«التَّنْعِيمُ» (نَعَمْ لَا نَعَمْ لَالَا).</li>
+  </ul>
+
+  <h3 class="s">الْحَاجَةُ إِلَيْهِ (الْفَائِدَةُ) <small>ص٨–١٢</small></h3>
+  <ol class="pt">
+    <li>مَعْرِفَةُ <b>صَحِيحِ الشِّعْرِ مِنْ فَاسِدِهِ</b> (لِئَلَّا يَرْوِيَهُ مَكْسُورًا).</li>
+    <li>أَمْنُ الْمُوَلَّدِ مِنِ <b>اخْتِلَاطِ الْبُحُورِ</b>، وَتَمْيِيزُ الشِّعْرِ مِنْ غَيْرِهِ كَالسَّجْعِ.</li>
+    <li>التَّأَكُّدُ أَنَّ <b>الْقُرْآنَ وَالْحَدِيثَ لَيْسَا شِعْرًا</b> (﴿وَمَا عَلَّمْنَاهُ الشِّعْرَ﴾).</li>
+  </ol>
+  <div class="rule"><b>الرَّدُّ عَلَى مَنْ أَنْكَرَ جَدْوَاهُ:</b> «<b>الْعَرُوضُ لِلشِّعْرِ كَالنَّحْوِ لِلْكَلَامِ</b>»؛ وَالْجَاحِظُ ذَمَّهُ ثُمَّ مَدَحَهُ لِيُظْهِرَ قُدْرَتَهُ عَلَى جَمْعِ الْمَدْحِ وَالذَّمِّ.</div>
+  <div class="warn"><b>تَنْبِيهٌ:</b> الِاقْتِبَاسُ مِنَ الْقُرْآنِ فِي الشِّعْرِ <b>جَائِزٌ</b> مَا لَمْ يَشْتَمِلْ عَلَى سُوءِ أَدَبٍ، وَإِلَّا <b>حَرُمَ</b> (ص١٢).</div>
+
+  <div class="idn"><b>Poin ujian:</b> (1) Arudh = “sisi/arah” (bahasa); ilmu pembeda syair sahih dari rusak (istilah). (2) Syair = kalam mauzun <i>qashdan</i>. (3) Pencetus: al-Khalil (w. 174 H), 15 bahr/5 dawair; al-Akhfasy menambah Mutadarik. (4) Alasan penamaan paling dekat: syair di-<i>’ardh</i>-kan kepadanya. (5) Tiga faedah + perumpamaan “’arudh bagi syair = nahwu bagi kalam”.</div>
+  <div class="pf"><span></span><a href="#p1">☰ Awal</a><span class="pn">1 / 8</span><a href="#p2">Hal 2 ›</a></div>
+</section>
+
+<section class="lembar" id="p2">
+  <div class="lh"><div class="no">٢</div><div class="lh-t"><div class="jd">الْكِتَابَةُ الْعَرُوضِيَّةُ</div><div class="mr">ص١٥–١٧</div><div class="idn-t">Tathbiqat ’ala al-kitabah al-’arudhiyyah: kaidah penulisan</div></div></div>
+
+  <div class="rule"><b>الْقَاعِدَتَانِ:</b> (١) <b>كُلُّ مَا يُلْفَظُ يُكْتَبُ</b> وَلَوْ لَمْ يَكُنْ مَكْتُوبًا. &nbsp;(٢) <b>كُلُّ مَا لَا يُنْطَقُ لَا يُكْتَبُ</b> وَلَوْ كَانَ مَكْتُوبًا. &nbsp;ثُمَّ نَضَعُ (<b>|</b>) لِلْمُتَحَرِّكِ وَ(<b>o</b>) لِلسَّاكِنِ، وَنَضَعُ التَّفَاعِيلَ تَحْتَهَا.</div>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>فِي الْإِمْلَاءِ</th><th>عَرُوضِيًّا</th><th>الْقَاعِدَةُ</th></tr>
+    <tr><td class="c-t">شَدَّ</td><td class="c-t">شَدْدَ</td><td>الْمُشَدَّدُ حَرْفَانِ: سَاكِنٌ فَمُتَحَرِّكٌ</td></tr>
+    <tr><td class="c-t">جَبَلٌ</td><td class="c-t">جَبَلُنْ</td><td>التَّنْوِينُ نُونٌ سَاكِنَةٌ</td></tr>
+    <tr><td class="c-t">آمَنَ</td><td class="c-t">أَأْمَنَ</td><td>الْمَدَّةُ هَمْزَةٌ بَعْدَهَا أَلِفٌ</td></tr>
+    <tr><td class="c-t">هَذَا · الرَّحْمَنُ</td><td class="c-t">هَاذَا · أَرْرَحْمَانُ</td><td>أَلِفٌ تُنْطَقُ وَلَا تُكْتَبُ</td></tr>
+    <tr><td class="c-t">لَهُ · بِهِ</td><td class="c-t">لَهُو · بِهِي</td><td>هَاءُ الضَّمِيرِ الْمُشْبَعَةُ تُكْتَبُ حَرْفًا مُجَانِسًا لِحَرَكَتِهَا؛ وَلَا تُشْبَعُ إِنْ وَلِيَهَا سَاكِنٌ</td></tr>
+    <tr><td class="c-t">أَتَاكَ · الشَّبَابُ · الزُّجَاجِ</td><td class="c-t">أَتَاكَا · الشَّبَابُو · الزُّجَاجِي</td><td>حُرُوفُ الْإِطْلَاقِ: الْفَتْحَةُ أَلِفٌ، الضَّمَّةُ وَاوٌ، الْكَسْرَةُ يَاءٌ (آخِرَ الصَّدْرِ وَالْعَجُزِ)</td></tr>
+    <tr><td class="c-t">فَانْطَلَقَ</td><td class="c-t">فَنْطَلَقَ</td><td>تُحْذَفُ هَمْزَةُ الْوَصْلِ الَّتِي لَا تُنْطَقُ</td></tr>
+    <tr><td class="c-t">طَلَعَ الْقَمَرُ</td><td class="c-t">طَلَعَلْ قَمَرُ</td><td>«أَلْ» الْقَمَرِيَّةُ تُحْذَفُ أَلِفُهَا فَقَطْ (وَتُحْذَفُ وَاوُ «عَمْرٍو»)</td></tr>
+    <tr><td class="c-t">فِي الْبَحْرِ مَشَى الْفَتَى</td><td class="c-t">فَلْبَحْرِ مَشَلْ فَتَى</td><td>يُحْذَفُ الْأَلِفُ وَالْوَاوُ وَالْيَاءُ السَّاكِنَةُ مِنَ الْأَوَاخِرِ إِذَا وَلِيَهَا سَاكِنٌ</td></tr>
+  </table></div>
+
+
+  <div class="idn"><b>Poin ujian:</b> (1) Dua kaidah kitabah ’arudhiyyah: yang diucapkan ditulis, yang tidak diucapkan tidak ditulis. (2) Contoh: tasydid = 2 huruf, tanwin = nun sukun, mad = hamzah + alif, ha’ dhamir diisyba’, huruf itlaq, hamzah washl dibuang. (3) Setelah ditulis, beri tanda harakat (|) dan sukun (o), lalu letakkan tafa’il.</div>
+  <div class="pf"><a href="#p1">‹ Hal 1</a><a href="#p1">☰ Awal</a><span class="pn">2 / 8</span><a href="#p3">Hal 3 ›</a></div>
+</section>
+
+<section class="lembar" id="p3">
+  <div class="lh"><div class="no">٢</div><div class="lh-t"><div class="jd">الْمَقَاطِعُ وَالتَّفَاعِيلُ وَأَجْزَاءُ الْبَيْتِ</div><div class="mr">ص١٧–٢٧</div><div class="idn-t">Maqathi’ ’arudhiyyah, 10 tafa’il, bagian dan jenis bait</div></div></div>
+  <h3 class="s">الْمَقَاطِعُ الْعَرُوضِيَّةُ <small>ص١٧</small></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>الْمَقْطَعُ</th><th>صُورَتُهُ</th><th>مِثَالُهُ</th></tr>
+    <tr><td><b>سَبَبٌ خَفِيفٌ</b></td><td>حَرَكَةٌ + سُكُونٌ (/o)</td><td class="c-t">هَلْ · بَلْ</td></tr>
+    <tr><td><b>سَبَبٌ ثَقِيلٌ</b></td><td>حَرَكَتَانِ (//)</td><td class="c-t">لِمَ · لَكَ</td></tr>
+    <tr><td><b>وَتِدٌ مَجْمُوعٌ</b></td><td>مُتَحَرِّكَانِ فَسَاكِنٌ (//o)</td><td class="c-t">نَعَمْ · غَزَا</td></tr>
+    <tr><td><b>وَتِدٌ مَفْرُوقٌ</b></td><td>مُتَحَرِّكَانِ بَيْنَهُمَا سَاكِنٌ (/o/)</td><td class="c-t">قَالَ · بَاعَ</td></tr>
+    <tr><td><b>فَاصِلَةٌ صُغْرَى / كُبْرَى</b></td><td>٣ حَرَكَاتٍ + سَاكِنٌ / ٤ حَرَكَاتٍ + سَاكِنٌ</td><td class="c-t">جَبَلٌ · نَصَرَهُمْ</td></tr>
+  </table></div>
+  <div class="warn"><b>تَنْبِيهٌ:</b> لَا يَجُوزُ فِي الشِّعْرِ اجْتِمَاعُ أَكْثَرَ مِنْ <b>أَرْبَعِ حَرَكَاتٍ</b> مُتَوَالِيَةٍ.</div>
+
+  <h3 class="s">التَّفَاعِيلُ الْعَشَرَةُ <small>ص١٩–٢١</small></h3>
+  <ul class="pt">
+    <li><b>أَحْرُفُ التَّقْطِيعِ:</b> «لَمَعَتْ سُيُوفُنَا» (مَعَ الْفَاءِ وَالْعَيْنِ وَاللَّامِ). &nbsp;<b>التَّفَاعِيلُ:</b> <b>خُمَاسِيَّتَانِ</b> (فَعُولُنْ، فَاعِلُنْ) وَ<b>ثَمَانٍ سُبَاعِيَّةٌ</b>.</li>
+    <li><b>الْأُصُولُ (تَبْدَأُ بِوَتِدٍ):</b> فَعُولُنْ · مَفَاعِيلُنْ · مُفَاعَلَتُنْ · فَاعِ لَاتُنْ.</li>
+    <li><b>الْفُرُوعُ (تَبْدَأُ بِسَبَبٍ):</b> فَاعِلُنْ · مُسْتَفْعِلُنْ · فَاعِلَاتُنْ · مُتَفَاعِلُنْ · مَفْعُولَاتُ · مُسْتَفْعِ لُنْ.</li>
+  </ul>
+
+  <h3 class="s">أَجْزَاءُ الْبَيْتِ وَأَلْقَابُهُ <small>ص٢٤–٢٧</small></h3>
+  <ul class="pt">
+    <li><b>الصَّدْرُ</b> وَ<b>الْعَجُزُ</b>؛ آخِرُ تَفْعِيلَةٍ فِي الصَّدْرِ = <b>الْعَرُوضُ</b> (مُؤَنَّثَةٌ)، وَفِي الْعَجُزِ = <b>الضَّرْبُ</b> (مُذَكَّرٌ)، وَمَا سِوَاهُمَا <b>الْحَشْوُ</b>.</li>
+    <li><b>التَّامُّ</b>: اسْتَوْفَى أَجْزَاءَهُ بِلَا نَقْصٍ · <b>الْوَافِي</b>: اسْتَوْفَاهَا بِنَقْصٍ · <b>الْمَجْزُوءُ</b>: حُذِفَتْ تَفْعِيلَةُ عَرُوضِهِ وَضَرْبِهِ · <b>الْمَشْطُورُ</b>: حُذِفَ نِصْفُهُ · <b>الْمَنْهُوكُ</b>: حُذِفَ ثُلُثَاهُ · <b>الْمُدَوَّرُ</b>: اشْتَرَكَ شَطْرَاهُ فِي كَلِمَةٍ.</li>
+  </ul>
+
+  <div class="idn"><b>Poin ujian:</b> (1) Sabab khafif /o, tsaqil //, watad majmu’ //o, mafruq /o/, fashilah sughra ///o, kubra ////o. (2) 10 tafa’il: 4 ushul (diawali watad), 6 furu’ (diawali sabab). (3) ’Arudh = tafilah akhir shadr (muannats), dharb = tafilah akhir ’ajuz (mudzakkar); majzu’, masythur, manhuk.</div>
+  <div class="pf"><a href="#p2">‹ Hal 2</a><a href="#p1">☰ Awal</a><span class="pn">3 / 8</span><a href="#p4">Hal 4 ›</a></div>
+</section>
+
+<section class="lembar" id="p4">
+  <div class="lh"><div class="no">٣</div><div class="lh-t"><div class="jd">الزِّحَافَاتُ</div><div class="mr">ص٢٨–٣٢</div><div class="idn-t">Zihafat: definisi, 8 zihaf mufrad, 4 zihaf muzdawij</div></div></div>
+
+  <div class="rule"><b>الزِّحَافُ:</b> تَغْيِيرٌ يَطْرَأُ عَلَى <b>ثَوَانِي الْأَسْبَابِ</b> دُونَ الْأَوْتَادِ، وَهُوَ <b>غَيْرُ لَازِمٍ</b> (دُخُولُهُ فِي بَيْتٍ لَا يَسْتَلْزِمُ دُخُولَهُ فِي بَقِيَّةِ الْأَبْيَاتِ). وَسُمِّيَ زِحَافًا لِأَنَّهُ يُضْعِفُ الْكَلِمَةَ وَيُسْرِعُ النُّطْقَ بِهَا.</div>
+
+  <h3 class="s">أَوَّلًا: الزِّحَافُ الْمُفْرَدُ (ثَمَانِيَةٌ)</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>الزِّحَافُ</th><th>مَعْنَاهُ</th><th>مِثَالُهُ</th></tr>
+    <tr><td><b>الْخَبْنُ</b></td><td>حَذْفُ الثَّانِي السَّاكِنِ</td><td class="c-t">مُسْتَفْعِلُنْ ← مُتَفْعِلُنْ</td></tr>
+    <tr><td><b>الْإِضْمَارُ</b></td><td>تَسْكِينُ الثَّانِي الْمُتَحَرِّكِ</td><td class="c-t">مُتَفَاعِلُنْ ← مُتْفَاعِلُنْ</td></tr>
+    <tr><td><b>الْوَقْصُ</b></td><td>حَذْفُ الثَّانِي الْمُتَحَرِّكِ</td><td class="c-t">مُتَفَاعِلُنْ ← مُفَاعِلُنْ</td></tr>
+    <tr><td><b>الطَّيُّ</b></td><td>حَذْفُ الرَّابِعِ السَّاكِنِ</td><td class="c-t">مُسْتَفْعِلُنْ ← مُسْتَعِلُنْ</td></tr>
+    <tr><td><b>الْقَبْضُ</b></td><td>حَذْفُ الْخَامِسِ السَّاكِنِ</td><td class="c-t">مَفَاعِيلُنْ ← مَفَاعِلُنْ</td></tr>
+    <tr><td><b>الْعَقْلُ</b></td><td>حَذْفُ الْخَامِسِ الْمُتَحَرِّكِ</td><td class="c-t">مُفَاعَلَتُنْ ← مُفَاعَتُنْ</td></tr>
+    <tr><td><b>الْعَصْبُ</b></td><td>تَسْكِينُ الْخَامِسِ الْمُتَحَرِّكِ</td><td class="c-t">مُفَاعَلَتُنْ ← مُفَاعَلْتُنْ</td></tr>
+    <tr><td><b>الْكَفُّ</b></td><td>حَذْفُ السَّابِعِ السَّاكِنِ</td><td class="c-t">فَاعِلَاتُنْ ← فَاعِلَاتُ</td></tr>
+  </table></div>
+
+  <h3 class="s">ثَانِيًا: الزِّحَافُ الْمُزْدَوِجُ (الْمُرَكَّبُ) — أَرْبَعَةٌ</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>الزِّحَافُ</th><th>التَّرْكِيبُ</th><th>مِثَالُهُ</th></tr>
+    <tr><td><b>الْخَبْلُ</b></td><td>الْخَبْنُ + الطَّيُّ</td><td class="c-t">مُسْتَفْعِلُنْ ← مُتَعِلُنْ</td></tr>
+    <tr><td><b>الْخَزْلُ</b></td><td>الْإِضْمَارُ + الطَّيُّ</td><td class="c-t">مُتَفَاعِلُنْ ← مُتْفَعِلُنْ</td></tr>
+    <tr><td><b>الشَّكْلُ</b></td><td>الْخَبْنُ + الْكَفُّ</td><td class="c-t">فَاعِلَاتُنْ ← فَعِلَاتُ</td></tr>
+    <tr><td><b>النَّقْصُ</b></td><td>الْعَصْبُ + الْكَفُّ</td><td class="c-t">مُفَاعَلَتُنْ ← مُفَاعَلْتُ</td></tr>
+  </table></div>
+
+  <div class="idn"><b>Poin ujian:</b> (1) Zihaf = perubahan pada huruf kedua sabab, tidak lazim. (2) Hafal 8 mufrad: khabn (ke-2 sukun hilang), idhmar (ke-2 disukunkan), waqsh (ke-2 hilang), thayy (ke-4 sukun hilang), qabdh (ke-5 sukun hilang), ’aql (ke-5 harakat hilang), ’ashb (ke-5 disukunkan), kaff (ke-7 sukun hilang). (3) 4 muzdawij: khabl = khabn+thayy, khazl = idhmar+thayy, syakl = khabn+kaff, naqsh = ’ashb+kaff.</div>
+  <div class="pf"><a href="#p3">‹ Hal 3</a><a href="#p1">☰ Awal</a><span class="pn">4 / 8</span><a href="#p5">Hal 5 ›</a></div>
+</section>
+
+<section class="lembar" id="p5">
+  <div class="lh"><div class="no">٣</div><div class="lh-t"><div class="jd">الْعِلَلُ: الزِّيَادَةُ وَالنَّقْصُ</div><div class="mr">ص٣٣–٣٧</div><div class="idn-t">’Ilal: definisi, ziyadah (3), naqsh (9)</div></div></div>
+
+  <div class="rule"><b>الْعِلَّةُ:</b> تَغْيِيرٌ يَطْرَأُ عَلَى <b>الْأَسْبَابِ وَالْأَوْتَادِ</b> مِنَ <b>الْعَرُوضِ أَوِ الضَّرْبِ</b> فَقَطْ، وَهِيَ <b>لَازِمَةٌ</b> غَالِبًا. وَسُمِّيَتْ عِلَّةً لِأَنَّهَا تُمْرِضُ التَّفْعِيلَةَ. وَهِيَ قِسْمَانِ: <b>زِيَادَةٌ</b> وَ<b>نُقْصَانٌ</b>.</div>
+
+  <h3 class="s">عِلَلُ الزِّيَادَةِ (ثَلَاثٌ)</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>الْعِلَّةُ</th><th>مَعْنَاهَا</th><th>مِثَالُهَا</th></tr>
+    <tr><td><b>التَّرْفِيلُ</b></td><td>زِيَادَةُ <b>سَبَبٍ خَفِيفٍ</b> عَلَى مَا آخِرُهُ وَتِدٌ مَجْمُوعٌ</td><td class="c-t">مُتَفَاعِلُنْ ← مُتَفَاعِلَاتُنْ</td></tr>
+    <tr><td><b>التَّذْيِيلُ</b></td><td>زِيَادَةُ <b>سَاكِنٍ</b> عَلَى مَا آخِرُهُ وَتِدٌ مَجْمُوعٌ</td><td class="c-t">فَاعِلُنْ ← فَاعِلَانْ</td></tr>
+    <tr><td><b>التَّسْبِيغُ</b></td><td>زِيَادَةُ <b>سَاكِنٍ</b> عَلَى مَا آخِرُهُ سَبَبٌ خَفِيفٌ</td><td class="c-t">فَاعِلَاتُنْ ← فَاعِلَاتَانْ</td></tr>
+  </table></div>
+
+  <h3 class="s">عِلَلُ النَّقْصِ (تِسْعٌ)</h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th>الْعِلَّةُ</th><th>مَعْنَاهَا</th><th>مِثَالُهَا</th></tr>
+    <tr><td><b>الْحَذْفُ</b></td><td>إِسْقَاطُ سَبَبٍ خَفِيفٍ مِنْ آخِرِ التَّفْعِيلَةِ</td><td class="c-t">فَعُولُنْ ← فَعُو</td></tr>
+    <tr><td><b>الْقَطْفُ</b></td><td>الْعَصْبُ + الْحَذْفُ</td><td class="c-t">مُفَاعَلَتُنْ ← مُفَاعَلْ (فَعُولُنْ)</td></tr>
+    <tr><td><b>الْحَذَذُ</b></td><td>حَذْفُ الْوَتِدِ الْمَجْمُوعِ مِنَ الْآخِرِ</td><td class="c-t">مُتَفَاعِلُنْ ← مُتَفَا</td></tr>
+    <tr><td><b>الصَّلْمُ</b></td><td>حَذْفُ الْوَتِدِ الْمَفْرُوقِ مِنَ الْآخِرِ</td><td class="c-t">مَفْعُولَاتُ ← مَفْعُو</td></tr>
+    <tr><td><b>الْوَقْفُ</b></td><td>تَسْكِينُ السَّابِعِ الْمُتَحَرِّكِ</td><td class="c-t">مَفْعُولَاتُ ← مَفْعُولَاتْ</td></tr>
+    <tr><td><b>الْكَشْفُ</b></td><td>حَذْفُ السَّابِعِ الْمُتَحَرِّكِ</td><td class="c-t">مَفْعُولَاتُ ← مَفْعُولَا</td></tr>
+    <tr><td><b>الْقَصْرُ</b></td><td>حَذْفُ سَاكِنِ <b>السَّبَبِ الْخَفِيفِ</b> وَإِسْكَانُ مَا قَبْلَهُ</td><td class="c-t">مَفَاعِيلُنْ ← مَفَاعِيلْ</td></tr>
+    <tr><td><b>الْقَطْعُ</b></td><td>حَذْفُ سَاكِنِ <b>الْوَتِدِ الْمَجْمُوعِ</b> وَإِسْكَانُ مَا قَبْلَهُ</td><td class="c-t">فَاعِلُنْ ← فَاعِلْ</td></tr>
+    <tr><td><b>الْبَتْرُ</b></td><td>الْحَذْفُ + الْقَطْعُ</td><td class="c-t">فَعُولُنْ ← فَعْ</td></tr>
+  </table></div>
+  <div class="warn"><b>تَنْبِيهٌ:</b> الْقَطْعُ لَا يَكُونُ فِي الْأَسْبَابِ، وَالْقَصْرُ لَا يَكُونُ فِي الْأَوْتَادِ.</div>
+
+
+  <div class="idn"><b>Poin ujian:</b> (1) ’Illah = perubahan pada sabab dan watad, hanya di ’arudh/dharb, umumnya lazim. (2) Ziyadah: tarfil (+sabab khafif), tadzyil (+sakin pada watad majmu’), tasbigh (+sakin pada sabab khafif). (3) Naqsh: hadzf, qathf, hadzadz, shalm, waquf, kasyf, qashr, qath’, batr.</div>
+  <div class="pf"><a href="#p4">‹ Hal 4</a><a href="#p1">☰ Awal</a><span class="pn">5 / 8</span><a href="#p6">Hal 6 ›</a></div>
+</section>
+
+<section class="lembar" id="p6">
+  <div class="lh"><div class="no">٣</div><div class="lh-t"><div class="jd">الْعِلَلُ الْجَارِيَةُ مَجْرَى الزِّحَافِ وَالْفَرْقُ</div><div class="mr">ص٣٨</div><div class="idn-t">’Ilal jariyah majra az-zihaf & beda zihaf vs ’illah</div></div></div>
+  <h3 class="s">الْعِلَلُ الْجَارِيَةُ مَجْرَى الزِّحَافِ (غَيْرُ لَازِمَةٍ — أَرْبَعٌ)</h3>
+  <ul class="pt">
+    <li><b>التَّشْعِيثُ:</b> حَذْفُ أَوَّلِ الْوَتِدِ الْمَجْمُوعِ مِنْ «فَاعِلَاتُنْ» ← «فَالَاتُنْ» (مَفْعُولُنْ). &nbsp;<b>الْحَذْفُ:</b> فِي عَرُوضِ الْمُتَقَارِبِ التَّامِّ.</li>
+    <li><b>الْخَرْمُ:</b> إِسْقَاطُ أَوَّلِ الْوَتِدِ الْمَجْمُوعِ فِي أَوَّلِ الشَّطْرِ الْأَوَّلِ، وَلَهُ أَسْمَاءٌ: <b>ثَلْمٌ</b> (فَعُولُنْ ← عُولُنْ) · <b>ثَرْمٌ</b> (فَعُولُ ← عُولُ) · <b>خَرْمٌ</b> (مَفَاعِيلُنْ ← فَاعِيلُنْ) · <b>شَتْرٌ</b> (الْمَقْبُوضَةُ ← فَاعِلُنْ) · <b>خَرْبٌ</b> (الْمَكْفُوفَةُ ← فَاعِيلُ) · <b>عَقْصٌ</b> (الْمَنْقُوصَةُ) · <b>قَصْمٌ</b> (الْمَعْصُوبَةُ) · <b>جَمَمٌ</b> (الْمَعْقُولَةُ).</li>
+    <li><b>الْخَزْمُ:</b> زِيَادَةُ حَرْفٍ إِلَى أَرْبَعَةِ أَحْرُفٍ فِي أَوَّلِ الصَّدْرِ غَالِبًا.</li>
+  </ul>
+
+  <h3 class="s">الْفَرْقُ بَيْنَ الزِّحَافِ وَالْعِلَّةِ <small>ص٣٨</small></h3>
+  <div class="tbl-wrap"><table class="tbl">
+    <tr><th></th><th>الزِّحَافُ</th><th>الْعِلَّةُ</th></tr>
+    <tr><td>الْمَحَلُّ</td><td>يَخْتَصُّ بِالْأَسْبَابِ</td><td>تَدْخُلُ الْأَسْبَابَ وَالْأَوْتَادَ</td></tr>
+    <tr><td>الْمَوْضِعُ</td><td>الْحَشْوُ وَالْعَرُوضُ وَالضَّرْبُ</td><td>الْعَرُوضُ وَالضَّرْبُ فَقَطْ</td></tr>
+    <tr><td>اللُّزُومُ</td><td>لَا يَلْزَمُ غَالِبًا</td><td>تَلْزَمُ غَالِبًا</td></tr>
+  </table></div>
+
+  <div class="idn"><b>Poin ujian:</b> (1) Jariyah majra az-zihaf (tidak lazim): tasy’its, hadzf (Mutaqarib), kharm, khazm. (2) Bedakan zihaf vs ’illah (tempat, posisi, kelaziman).</div>
+  <div class="pf"><a href="#p5">‹ Hal 5</a><a href="#p1">☰ Awal</a><span class="pn">6 / 8</span><a href="#p7">Hal 7 ›</a></div>
+</section>
+
+<section class="lembar" id="p7">
+  <div class="lh"><div class="no">٤</div><div class="lh-t"><div class="jd">الْوَافِرُ وَالْكَامِلُ وَالْهَزَجُ</div><div class="mr">ص٦٥–٧٧</div><div class="idn-t">Al-Bahr al-mufrad at-taf’ilah (1): Wafir, Kamil, Hazaj</div></div></div>
+  <div class="tbl-wrap"><table class="tbl bhr">
+    <tr><th style="width:30%">الْبَحْرُ · التَّسْمِيَةُ · الْوَزْنُ</th><th style="width:32%">الْأَعَارِيضُ وَالْأَضْرُبُ</th><th>الزِّحَافُ وَالْعِلَّةُ · شَاهِدٌ</th></tr>
+    <tr><td><b class="jd-b">الْوَافِرُ</b><br>لِوُفُورِ حَرَكَاتِهِ؛ لَا يَأْتِي تَامًّا، بَلْ مَقْطُوفًا أَوْ مَجْزُوءًا.<div class="wz"><span class="c-t">مُفَاعَلَتُنْ ×٦</span> (الْمُسْتَعْمَلُ: مُفَاعَلَتُنْ مُفَاعَلَتُنْ فَعُولُنْ)</div><div class="mf">مِفْتَاحُهُ: «بُحُورُ الشِّعْرِ وَافِرُهَا جَمِيلُ»</div></td><td><b>عَرُوضَانِ وَثَلَاثَةُ أَضْرُبٍ:</b><br>١) مَقْطُوفَةٌ (عَصْبٌ + حَذْفٌ: مُفَاعَلْ ← فَعُولُنْ) وَضَرْبُهَا مَقْطُوفٌ.<br>٢) مَجْزُوءَةٌ صَحِيحَةٌ وَضَرْبَاهَا: <b>صَحِيحٌ</b> وَ<b>مَعْصُوبٌ</b> (مُفَاعَلْتُنْ ← مَفَاعِيلُنْ).</td><td>الْخَرْمُ فِيهِ: <b>عَقْصٌ</b> (الْمَنْقُوصَةُ) · <b>قَصْمٌ</b> (الْمَعْصُوبَةُ) · <b>جَمَمٌ</b> (الْمَعْقُولَةُ).<div class="sy b" style="margin-top:.25rem">إِذَا ذَهَبَ الْعِتَابُ فَلَيْسَ وُدٌّ ... وَيَبْقَى الْوُدُّ مَا بَقِيَ الْعِتَابُ</div></td></tr>
+    <tr><td><b class="jd-b">الْكَامِلُ</b><br>لِكَمَالِهِ فِي الْحَرَكَاتِ؛ بَيْتُهُ التَّامُّ <b>٣٠ حَرَكَةً</b>.<div class="wz"><span class="c-t">مُتَفَاعِلُنْ ×٦</span></div><div class="mf">مِفْتَاحُهُ: «جَمَعَ الْجَمَالَ مِنَ الْبُحُورِ الْكَامِلُ»</div></td><td><b>ثَلَاثُ أَعَارِيضَ وَتِسْعَةُ أَضْرُبٍ:</b><br>١) تَامَّةٌ صَحِيحَةٌ: <b>صَحِيحٌ · مَقْطُوعٌ</b> (مُتَفَاعِلْ) <b>· أَحَذُّ مُضْمَرٌ</b> (مُتْفَا ← فَعْلُنْ).<br>٢) تَامَّةٌ حَذَّاءُ (مُتَفَا): ضَرْبَاهَا <b>أَحَذُّ · أَحَذُّ مُضْمَرٌ</b>.<br>٣) مَجْزُوءَةٌ صَحِيحَةٌ: <b>مُرَفَّلٌ</b> (مُتَفَاعِلَاتُنْ) · <b>مُذَيَّلٌ</b> (مُتَفَاعِلَانْ) · <b>صَحِيحٌ</b> · <b>مَقْطُوعٌ</b>.</td><td>يَصْلُحُ لِكُلِّ الْأَغْرَاضِ، وَهُوَ أَقْرَبُ إِلَى الشِّدَّةِ مِنَ الرِّقَّةِ.<div class="sy b" style="margin-top:.25rem">وَإِذَا صَحَوْتُ فَمَا أُقَصِّرُ عَنْ نَدًى ... وَكَمَا عَلِمْتِ شَمَائِلِي وَتَكَرُّمِي</div></td></tr>
+    <tr><td><b class="jd-b">الْهَزَجُ</b><br>لِأَنَّ الْعَرَبَ تَهْزِجُ بِهِ أَيْ تُغَنِّي؛ لَا يُسْتَعْمَلُ إِلَّا <b>مَجْزُوءًا</b> وَشَذَّ مَجِيئُهُ تَامًّا.<div class="wz"><span class="c-t">مَفَاعِيلُنْ ×٦</span> (يُسْتَعْمَلُ ×٤)</div><div class="mf">مِفْتَاحُهُ: «عَلَى الْأَهْزَاجِ تَسْهِيلُ»</div></td><td><b>عَرُوضٌ وَاحِدَةٌ وَضَرْبَانِ:</b> عَرُوضٌ مَجْزُوءَةٌ صَحِيحَةٌ، وَضَرْبُهَا <b>صَحِيحٌ</b> أَوْ <b>مَحْذُوفٌ</b> (مَفَاعِي ← فَعُولُنْ)؛ وَقِيلَ <b>مَقْصُورٌ</b> (مَفَاعِيلْ) وَفِيهِ خِلَافٌ.</td><td>الْكَفُّ حَسَنٌ كَثِيرٌ (مَفَاعِيلُ)، وَالْقَبْضُ يَعَافُهُ الذَّوْقُ. الْخَرْمُ فِي الْأُولَى: <b>خَرْمٌ</b> (فَاعِيلُنْ) · <b>خَرْبٌ</b> (فَاعِيلُ) · <b>شَتْرٌ</b> (فَاعِلُنْ). يَصْلُحُ لِلْغِنَاءِ وَالْقَصَصِ.<div class="sy b" style="margin-top:.25rem">غَرَامِي فِيكَ مَعْرُوفُ ... وَصَبْرِي عَنْكَ مَكْفُوفُ</div></td></tr>
+  </table></div>
+
+  <div class="idn"><b>Poin ujian:</b> (1) Wazan dasar + kunci hafalan tiap bahr. (2) Wafir: 2 ’arudh, 3 dharb; qathf = ’ashb + hadzf. (3) Kamil: 3 ’arudh, 9 dharb (3 + 2 + 4); murafal vs mudzayyal. (4) Hazaj: hanya majzu’, 1 ’arudh, 2 dharb (shahih, mahdzuf).</div>
+  <div class="pf"><a href="#p6">‹ Hal 6</a><a href="#p1">☰ Awal</a><span class="pn">7 / 8</span><a href="#p8">Hal 8 ›</a></div>
+</section>
+
+<section class="lembar" id="p8">
+  <div class="lh"><div class="no">٤</div><div class="lh-t"><div class="jd">الرَّجَزُ وَالرَّمَلُ وَالْمُتَقَارِبُ وَالْمُتَدَارَكُ</div><div class="mr">ص٧٩–١٣٠</div><div class="idn-t">Al-Bahr al-mufrad at-taf’ilah (2): Rajaz, Ramal, Mutaqarib, Mutadarik</div></div></div>
+  <div class="tbl-wrap"><table class="tbl bhr">
+    <tr><th style="width:30%">الْبَحْرُ · التَّسْمِيَةُ · الْوَزْنُ</th><th style="width:32%">الْأَعَارِيضُ وَالْأَضْرُبُ</th><th>الزِّحَافُ وَالْعِلَّةُ · شَاهِدٌ</th></tr>
+    <tr><td><b class="jd-b">الرَّجَزُ</b><br>لِاضْطِرَابِهِ (كَالنَّاقَةِ يَرْتَعِشُ فَخِذَاهَا)؛ وَقِيلَ لِأَنَّ الشَّائِعَ مِنْهُ الْمَشْطُورُ.<div class="wz"><span class="c-t">مُسْتَفْعِلُنْ ×٦</span></div><div class="mf">مِفْتَاحُهُ: «فِي أَبْحُرِ الْأَرْجَازِ بَحْرٌ يَسْهُلُ»</div></td><td><b>التَّامُّ:</b> عَرُوضٌ صَحِيحَةٌ وَضَرْبَانِ: <b>صَحِيحٌ · مَقْطُوعٌ</b> (مُسْتَفْعِلْ).<br><b>الْمَجْزُوءُ:</b> عَرُوضُهُ وَضَرْبُهُ صَحِيحَانِ. &nbsp;<b>الْمَشْطُورُ</b> (نِصْفٌ، فِي الرَّجَزِ وَالسَّرِيعِ فَقَطْ) · <b>الْمَنْهُوكُ</b> (ثُلُثٌ): عَرُوضُهُمَا هِيَ ضَرْبُهُمَا.</td><td>يَجُوزُ <b>الْخَبْنُ وَالطَّيُّ وَالْخَبْلُ</b>؛ وَالضَّرْبُ الْمَقْطُوعُ لَا يَجُوزُ فِيهِ إِلَّا الْخَبْنُ (<b>مَكْبُولٌ</b>). <b>الْمُزْدَوِجُ:</b> قَافِيَةٌ وَاحِدَةٌ بَيْنَ الشَّطْرَيْنِ (أَنْكَرَهُ الْخَلِيلُ).<div class="sy b" style="margin-top:.25rem">حَسْبِي بِعِلْمِي إِنْ نَفَعْ ... مَا الذُّلُّ إِلَّا فِي الطَّمَعْ (مَجْزُوءٌ)</div></td></tr>
+    <tr><td><b class="jd-b">الرَّمَلُ</b><br>لِسُرْعَةِ النُّطْقِ بِهِ؛ وَالرَّمَلُ لُغَةً: الْهَرْوَلَةُ.<div class="wz"><span class="c-t">فَاعِلَاتُنْ ×٦</span></div><div class="mf">مِفْتَاحُهُ: «رَمَلُ الْأَبْحُرِ تَرْوِيهِ الثِّقَاتُ»</div></td><td><b>التَّامُّ:</b> عَرُوضٌ <b>مَحْذُوفَةٌ</b> (فَاعِلُنْ) وَثَلَاثَةُ أَضْرُبٍ: <b>صَحِيحٌ · مَقْصُورٌ</b> (فَاعِلَاتْ) <b>· مَحْذُوفٌ</b>.<br><b>الْمَجْزُوءُ:</b> عَرُوضٌ صَحِيحَةٌ وَثَلَاثَةُ أَضْرُبٍ: <b>مُسَبَّغٌ</b> (فَاعِلَاتَانْ) <b>· صَحِيحٌ · مَحْذُوفٌ</b>.</td><td>يَجُوزُ <b>الْخَبْنُ</b> (كَثِيرٌ) وَ<b>الْكَفُّ</b> وَ<b>الشَّكْلُ</b> (قَبِيحٌ). بَحْرٌ رَقِيقٌ لِلْغَزَلِ، قَلِيلٌ فِي الْجَاهِلِيِّ.<div class="sy b" style="margin-top:.25rem">قَالَتِ الْخَنْسَاءُ لَمَّا جِئْتُهَا ... شَابَ بَعْدِي رَأْسُ هَذَا وَاشْتَهَبْ</div></td></tr>
+    <tr><td><b class="jd-b">الْمُتَقَارِبُ</b><br>لِقُرْبِ أَسْبَابِهِ مِنْ أَوْتَادِهِ: بَيْنَ كُلِّ وَتِدَيْنِ سَبَبٌ خَفِيفٌ وَاحِدٌ.<div class="wz"><span class="c-t">فَعُولُنْ ×٨</span></div><div class="mf">مِفْتَاحُهُ: «فَقَارِبْ وَوَاصِلْ فَمَا لِي عَدُولُ»</div></td><td><b>التَّامُّ:</b> عَرُوضٌ صَحِيحَةٌ وَأَرْبَعَةُ أَضْرُبٍ: <b>صَحِيحٌ · مَقْصُورٌ</b> (فَعُولْ) <b>· مَحْذُوفٌ</b> (فَعُو) <b>· أَبْتَرُ</b> (فَعْ).<br><b>الْمَجْزُوءُ:</b> عَرُوضٌ مَحْذُوفَةٌ وَضَرْبَانِ: <b>مَحْذُوفٌ · مَبْتُورٌ</b>.</td><td><b>الْقَبْضُ</b> فِي الْحَشْوِ مُسْتَحْسَنٌ (فَعُولُ). الْخَرْمُ فِي الْأُولَى: <b>ثَلْمٌ</b> (عُولُنْ) · <b>ثَرْمٌ</b> (عُولُ). الْحَذْفُ فِي عَرُوضِهِ التَّامَّةِ جَارٍ مَجْرَى الزِّحَافِ. يَصْلُحُ لِلسَّرْدِ وَالْعَوَاطِفِ.<div class="sy b" style="margin-top:.25rem">تَلَقَّ الْأُمُورَ بِصَبْرٍ جَمِيلٍ ... وَصَدْرٍ رَحِيبٍ وَخَلِّ الْحَرَجْ</div></td></tr>
+    <tr><td><b class="jd-b">الْمُتَدَارَكُ</b><br>تَدَارَكَ بِهِ الْأَخْفَشُ عَلَى الْخَلِيلِ الَّذِي أَهْمَلَهُ. وَيُسَمَّى أَيْضًا: الْمُحْدَثَ · الْمُتَّسِقَ · الشَّقِيقَ، وَ<b>الْخَبَبَ</b> إِذَا خُبِنَتْ كُلُّ تَفَاعِيلِهِ.<div class="wz"><span class="c-t">فَاعِلُنْ ×٨</span></div><div class="mf">مِفْتَاحُهُ: «حَرَكَاتُ الْمُحْدَثِ تَنْتَقِلُ»</div></td><td><b>التَّامُّ:</b> عَرُوضٌ صَحِيحَةٌ وَضَرْبٌ صَحِيحٌ.<br><b>الْمَجْزُوءُ:</b> عَرُوضٌ صَحِيحَةٌ وَثَلَاثَةُ أَضْرُبٍ: <b>صَحِيحٌ · مَخْبُونٌ مُرَفَّلٌ</b> (فَعِلَاتُنْ) <b>· مُذَيَّلٌ</b> (فَاعِلَانْ).</td><td>أَهْمَلَهُ الْخَلِيلُ لِأَنَّهُ لَمْ يَبْلُغْهُ، أَوْ لِدُخُولِ التَّشْعِيثِ وَالْقَطْعِ فِي حَشْوِهِ. الْخَبْنُ كَثِيرٌ، وَالْقَطْعُ فِي الْحَشْوِ (فَاعِلْ ← فَعْلُنْ). نَادِرٌ قَدِيمًا، شَائِعٌ حَدِيثًا، لِلْغِنَاءِ وَالْمُوَشَّحَاتِ.<div class="sy b" style="margin-top:.25rem">جَاءَنَا عَامِرٌ سَالِمًا صَالِحًا ... بَعْدَمَا كَانَ مَا كَانَ مِنْ عَامِرِ</div></td></tr>
+  </table></div>
+
+  <div class="idn"><b>Poin ujian:</b> (1) Rajaz: bentuk tam/majzu’/masythur/manhuk, zihaf khabn-thayy-khabl. (2) Ramal: ’arudh tam mahdzufah; majzu’ punya dharb musabbagh. (3) Mutaqarib: 4 dharb tam (shahih, maqshur, mahdzuf, abtar); tsalm vs tsarm. (4) Mutadarik: ditambahkan al-Akhfasy; dharb majzu’: shahih, makhbun murafal, mudzayyal.</div>
+  <div class="pf"><a href="#p7">‹ Hal 7</a><a href="#p1">☰ Awal</a><span class="pn">8 / 8</span><span></span></div>
+</section>
+
+<script>
+(function () {
+  'use strict';
+  var HAL = [
+    ['١ · مُقَدِّمَةٌ عَنِ الْعَرُوضِ', 'M1 · Muqaddimah: ta’rif, nasy’ah, hajah'],
+    ['٢ · الْكِتَابَةُ الْعَرُوضِيَّةُ', 'M2 · Kitabah ’arudhiyyah'],
+    ['٢ · الْمَقَاطِعُ وَالتَّفَاعِيلُ وَأَجْزَاءُ الْبَيْتِ', 'M2 · Maqathi’, tafa’il, bagian bait'],
+    ['٣ · الزِّحَافَاتُ', 'M3 · Zihafat'],
+    ['٣ · الْعِلَلُ (الزِّيَادَةُ وَالنَّقْصُ)', 'M3 · ’Ilal: ziyadah & naqsh'],
+    ['٣ · الْعِلَلُ الْجَارِيَةُ وَالْفَرْقُ', 'M3 · ’Ilal jariyah & beda zihaf-’illah'],
+    ['٤ · الْوَافِرُ وَالْكَامِلُ وَالْهَزَجُ', 'M4 · Wafir, Kamil, Hazaj'],
+    ['٤ · الرَّجَزُ وَالرَّمَلُ وَالْمُتَقَارِبُ وَالْمُتَدَارَكُ', 'M4 · Rajaz, Ramal, Mutaqarib, Mutadarik']
+  ];
+  var N = HAL.length, root = document.documentElement, body = document.body;
+  var $ = function (id) { return document.getElementById(id); };
+  var lembar = [].slice.call(document.querySelectorAll('.lembar'));
+  var cur = 1, kunci = false, kt;
+  var KEY = 'talkhis-arudh.';
+  var simpan = function (k, v) { try { localStorage.setItem(KEY + k, v); } catch (e) {} };
+  var muat = function (k) { try { return localStorage.getItem(KEY + k); } catch (e) { return null; } };
+
+  /* tinggi bar -> jarak gulir yang tepat */
+  var ukurBar = function () { root.style.setProperty('--bar-h', $('bar').offsetHeight + 'px'); };
+  ukurBar(); window.addEventListener('resize', ukurBar);
+
+  /* chip nomor halaman + daftar isi */
+  var chips = $('chips'), dl = $('drw-l');
+  HAL.forEach(function (h, i) {
+    var c = document.createElement('button');
+    c.type = 'button'; c.className = 'chip'; c.textContent = i + 1; c.title = h[1];
+    c.setAttribute('aria-label', 'Halaman ' + (i + 1) + ': ' + h[1]);
+    c.onclick = function () { pergi(i + 1); };
+    chips.appendChild(c);
+    var it = document.createElement('button');
+    it.type = 'button'; it.className = 'it';
+    it.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="t"><span class="a">' + h[0] + '</span><span class="i">' + h[1] + '</span></span>';
+    it.onclick = function () { tutup(); pergi(i + 1); };
+    dl.appendChild(it);
+  });
+  var chipEl = [].slice.call(chips.children), itEl = [].slice.call(dl.children);
+
+  function tandai(n) {
+    cur = n;
+    $('b-cur').textContent = n + ' / ' + N;
+    $('b-prev').disabled = n <= 1;
+    $('b-next').disabled = n >= N;
+    chipEl.forEach(function (c, i) { if (i + 1 === n) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
+    itEl.forEach(function (c, i) { if (i + 1 === n) c.setAttribute('aria-current', 'true'); else c.removeAttribute('aria-current'); });
+    var c = chipEl[n - 1];
+    if (c) { var l = c.offsetLeft - (chips.clientWidth - c.offsetWidth) / 2; chips.scrollTo({ left: l, behavior: 'smooth' }); }
+  }
+  function pergi(n) {
+    n = Math.max(1, Math.min(N, n));
+    kunci = true; clearTimeout(kt); kt = setTimeout(function () { kunci = false; deteksi(); }, 1600);
+    lembar[n - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+    tandai(n);
+  }
+  function deteksi() {
+    var y = $('bar').offsetHeight + window.innerHeight * 0.25, best = 1;
+    lembar.forEach(function (el, i) { if (el.getBoundingClientRect().top <= y) best = i + 1; });
+    if (best !== cur) tandai(best);
+    $('b-top').classList.toggle('on', window.scrollY > 500);
+  }
+  var tick = false;
+  window.addEventListener('scroll', function () {
+    if (kunci) { clearTimeout(kt); kt = setTimeout(function () { kunci = false; deteksi(); }, 180); return; }
+    if (tick) return; tick = true; requestAnimationFrame(function () { tick = false; deteksi(); }); }, { passive: true });
+
+  /* ke halaman dari #hash / link footer */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#p"]');
+    if (!a) return;
+    var n = parseInt(a.getAttribute('href').slice(2), 10);
+    if (n) { e.preventDefault(); pergi(n); }
+  });
+
+  /* daftar isi */
+  function buka() { body.classList.add('open'); $('drw').setAttribute('aria-hidden', 'false'); var a = itEl[cur - 1]; if (a) a.scrollIntoView({ block: 'center' }); }
+  function tutup() { body.classList.remove('open'); $('drw').setAttribute('aria-hidden', 'true'); }
+  $('b-toc').onclick = buka; $('drw-x').onclick = tutup; $('drw-bg').onclick = tutup;
+  $('b-prev').onclick = function () { pergi(cur - 1); };
+  $('b-next').onclick = function () { pergi(cur + 1); };
+  $('b-top').onclick = function () { pergi(1); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') tutup();
+    else if (/INPUT|SELECT|TEXTAREA/.test((e.target.tagName || ''))) return;
+    else if (e.key === 'ArrowLeft') pergi(cur - 1);
+    else if (e.key === 'ArrowRight') pergi(cur + 1);
+  });
+
+  /* ukuran huruf di layar */
+  var z = parseFloat(muat('zoom')) || 1;
+  function terapkanZoom() { root.style.setProperty('--zoom', z); simpan('zoom', z); ukurBar(); }
+  $('b-sm').onclick = function () { z = Math.max(0.8, +(z - 0.1).toFixed(2)); terapkanZoom(); };
+  $('b-lg').onclick = function () { z = Math.min(1.6, +(z + 0.1).toFixed(2)); terapkanZoom(); };
+  terapkanZoom();
+
+  /* tema */
+  var th = muat('tema');
+  if (th === 'dark' || th === 'light') root.setAttribute('data-theme', th);
+  $('b-th').onclick = function () {
+    var gelap = root.getAttribute('data-theme') === 'dark' || (!root.getAttribute('data-theme') && matchMedia('(prefers-color-scheme: dark)').matches);
+    var t = gelap ? 'light' : 'dark';
+    root.setAttribute('data-theme', t); simpan('tema', t);
+  };
+
+  /* PDF: dialog cetak browser -> "Simpan sebagai PDF" (tata letak A4 sudah disiapkan) */
+  var toast = $('toast'), tt;
+  function pesan(t) { toast.textContent = t; toast.classList.add('on'); clearTimeout(tt); tt = setTimeout(function () { toast.classList.remove('on'); }, 5200); }
+  /* pas-kan tiap halaman ke satu lembar A4: cari ukuran terbesar yang masih muat */
+  function sesuaikanCetak() {
+    var maks = 1025; /* tinggi area cetak A4 (279 mm \u2248 1054 px) dikurangi sedikit ruang aman */
+    lembar.forEach(function (el) {
+      var tinggi = function (f) { el.style.setProperty('--fit', f); return el.getBoundingClientRect().height; };
+      var lo = 0.85, hi = 1.2;
+      if (tinggi(hi) <= maks) { return; }
+      for (var i = 0; i < 8; i++) { var mid = (lo + hi) / 2; if (tinggi(mid) <= maks) lo = mid; else hi = mid; }
+      el.style.setProperty('--fit', lo.toFixed(3));
+    });
+  }
+  window.addEventListener('beforeprint', sesuaikanCetak);
+  window.addEventListener('afterprint', function () { lembar.forEach(function (el) { el.style.removeProperty('--fit'); }); });
+  $('b-pdf').onclick = function () {
+    pesan('Pada dialog cetak, pilih “Simpan sebagai PDF” (Save as PDF), ukuran A4. Hasilnya 8 halaman.');
+    setTimeout(function () { window.print(); }, 450);
+  };
+
+  deteksi(); tandai(1);
+  if (/^#p\d+$/.test(location.hash)) setTimeout(function () { pergi(parseInt(location.hash.slice(2), 10)); }, 60);
+})();
+</script>
+
+</body>
+</html>
