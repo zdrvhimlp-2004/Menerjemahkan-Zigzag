@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="color-scheme" content="light dark">
+<title>شرح القواعد الأربع — النص العربي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  a, a:link, a:visited, a:hover, a:focus, a:active { text-decoration: none; }
+
+  :root {
+    --bg: #f4f1e9; --card: #fffdf7; --border: #e4ddcb;
+    --ar-color: #23331f; --id-color: #5a5343; --heading: #1f4d3a; --muted: #8a8270; --pasal-bg: #eef2ea;
+
+    --isi: #2f6b4f;      --isi-bg: #f1f6ee;
+    --nz: #6a3fa0;       --nz-ink: #4b2a80;   --nz-id: #6d5a8e;  --nz-bg: #f0eaf9;  --nz-line: #d9cbee;
+    --q: #9a6a00;        --q-bg: #fbf0cf;
+    --h: #0b6e6e;        --h-bg: #daf1ef;
+    --sy: #1f5fae;       --sy-ink: #164a8a;   --sy-id: #4f6f97;  --sy-bg: #e2edfb;  --sy-line: #bcd3f0;
+    --k: #b4531a;        --k-bg: #fbe4d2;
+    --c: #a8204f;        --c-bg: #fddce8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #16181a; --card: #1f2124; --border: #33363a;
+      --ar-color: #e9e6dc; --id-color: #b9b3a4; --heading: #7fc9a6; --muted: #9a9384; --pasal-bg: #1c2420;
+
+      --isi: #7fc9a6;    --isi-bg: #1b2320;
+      --nz: #b99cee;     --nz-ink: #d6c4fa;   --nz-id: #a898c8;  --nz-bg: #2a2140;  --nz-line: #45375f;
+      --q: #e6b850;      --q-bg: #33280f;
+      --h: #63d2cc;      --h-bg: #12302f;
+      --sy: #7fb2f2;     --sy-ink: #b5d3fb;   --sy-id: #8fa9c9;  --sy-bg: #172a44;  --sy-line: #2c4a72;
+      --k: #f2a06b;      --k-bg: #3a2414;
+      --c: #ff9cbc;      --c-bg: #4a2132;
+    }
+  }
+
+  body { background: var(--bg); color: var(--ar-color); font-family: 'Poppins', system-ui, -apple-system, sans-serif; line-height: 1.7; }
+
+  .isi { min-height: 100vh; display: flex; align-items: flex-start; justify-content: center; padding: clamp(1rem, 4vw, 3rem) clamp(0.75rem, 3vw, 2.5rem); }
+  .isi__wrap { width: 100%; max-width: 880px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: clamp(1.25rem, 5vw, 3.25rem); box-shadow: 0 12px 44px rgba(70, 55, 20, 0.09); }
+  .isi__judul { font-family: 'Amiri', serif; font-weight: 700; font-size: clamp(1.6rem, 1.1rem + 2.6vw, 2.4rem); text-align: center; color: var(--heading); margin-bottom: 0.35rem; }
+  .isi__ket { direction: ltr; text-align: center; font-size: clamp(0.72rem, 0.62rem + 0.6vw, 0.9rem); color: var(--muted); margin-bottom: clamp(1.25rem, 4vw, 2rem); }
+
+  /* ---------- baris Arab + Indonesia ---------- */
+  .ayat { display: flex; flex-direction: column; gap: 0.1rem; padding: clamp(0.5rem, 1.6vw, 0.75rem) 0; }
+  .ayat .ar { direction: rtl; font-family: 'Amiri', 'Traditional Arabic', 'Scheherazade New', serif; font-weight: 700; font-size: clamp(1.35rem, 1rem + 2vw, 2rem); line-height: 2.05; color: var(--ar-color); }
+  .ayat .id { direction: ltr; text-align: left; font-size: clamp(0.85rem, 0.78rem + 0.5vw, 1rem); color: var(--id-color); }
+
+  /* ---------- jenis teks ---------- */
+  .blk { margin: 0.5rem 0; }
+  .blk-p { border-right: 3px solid var(--isi); padding: 0 clamp(0.6rem, 2vw, 1rem); margin: 0.9rem 0; }
+  .blk-p .ayat .ar { color: var(--ar-color); }
+
+  .blk-nz { background: var(--nz-bg); border-right: 5px solid var(--nz); border-radius: 12px; padding: 0.55rem clamp(0.75rem, 2.5vw, 1.4rem) 0.7rem; margin: 1.4rem 0; }
+  .blk-nz .ayat .ar { color: var(--nz-ink); }
+  .blk-nz .ayat .id { color: var(--nz-id); }
+  .blk-nz .bait { padding: 0.15rem 0 0.25rem; }
+  .blk-nz .bait + .bait { margin-top: 0.45rem; }
+
+  .blk-sy { background: var(--sy-bg); border-right: 5px solid var(--sy); border-radius: 12px; padding: 0.55rem clamp(0.75rem, 2.5vw, 1.4rem) 0.7rem; margin: 1.2rem 0; }
+  .blk-sy .ayat .ar { color: var(--sy-ink); }
+  .blk-sy .ayat .id { color: var(--sy-id); }
+  .blk-sy .bait { padding: 0.15rem 0 0.25rem; }
+  .blk-sy .bait + .bait { margin-top: 0.45rem; }
+
+  .tag { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem 0.8rem; padding: 0.2rem 0 0.35rem; direction: rtl; }
+  .tag__k { font-family: 'Amiri', serif; font-weight: 700; font-size: 1rem; }
+  .tag__t { direction: ltr; font-size: clamp(0.72rem, 0.66rem + 0.35vw, 0.85rem); font-weight: 500; }
+  .blk-nz .tag__k, .blk-nz .tag__t { color: var(--nz); }
+  .blk-sy .tag__k, .blk-sy .tag__t { color: var(--sy); }
+  .tag--cont .tag__t { font-style: italic; opacity: 0.8; }
+
+  /* ---------- span dalam baris ---------- */
+  .ayat .c, .legend .c { background: var(--c-bg); color: var(--c); border-radius: 0.45em; padding: 0.05em 0.3em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .ayat .q, .legend .q { background: var(--q-bg); color: var(--q); border-radius: 0.4em; padding: 0.05em 0.25em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .ayat .h, .legend .h { background: var(--h-bg); color: var(--h); border-radius: 0.4em; padding: 0.05em 0.25em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .ayat .k, .legend .k { background: var(--k-bg); color: var(--k); border-radius: 0.4em; padding: 0.05em 0.25em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+  .ayat .ref { font-size: 0.85em; color: var(--q); opacity: 0.9; }
+  .ayat .id .c { font-weight: 500; }
+
+  /* baris yang hampir seluruhnya syahid */
+  .ayat.rq, .ayat.rh, .ayat.rk { border-radius: 10px; padding: clamp(0.5rem, 1.6vw, 0.75rem) clamp(0.6rem, 2vw, 0.9rem); margin: 0.15rem 0; }
+  .ayat.rq { background: var(--q-bg); border-right: 3px solid var(--q); }
+  .ayat.rh { background: var(--h-bg); border-right: 3px solid var(--h); }
+  .ayat.rk { background: var(--k-bg); border-right: 3px solid var(--k); }
+
+  /* ---------- judul bab & pembatas halaman ---------- */
+  .bab { background: var(--pasal-bg); border-radius: 12px; padding: clamp(0.9rem, 3vw, 1.3rem) clamp(0.75rem, 2vw, 1.25rem); margin: clamp(2.5rem, 7vw, 4rem) 0 clamp(1.25rem, 4vw, 1.75rem); text-align: center; scroll-margin-top: 1rem; }
+  .bab__ar { font-family: 'Amiri', serif; font-weight: 700; font-size: clamp(1.5rem, 1.1rem + 2vw, 2.1rem); color: var(--heading); line-height: 1.6; }
+  .bab__id { direction: ltr; font-size: clamp(0.78rem, 0.7rem + 0.4vw, 0.95rem); color: var(--id-color); font-weight: 500; }
+  .sub { font-family: 'Amiri', serif; font-size: 1.3rem; color: var(--heading); text-align: center; margin-top: 1.5rem; }
+  .sub__id { text-align: center; direction: ltr; font-size: 0.85rem; color: var(--muted); }
+  .hal { text-align: center; margin: 1.25rem 0; direction: ltr; }
+  .hal span { display: inline-block; background: var(--pasal-bg); padding: 0.1rem 0.9rem; border-radius: 999px; font-size: 0.72rem; letter-spacing: 0.04em; color: var(--muted); }
+  [id^="nz-"], [id^="sy-"], [id^="qs-"], [id^="hd-"], [id^="kl-"] { scroll-margin-top: 1rem; }
+
+  /* ---------- ringkasan bab ---------- */
+  .ringkasan { background: var(--isi-bg); border: 1px solid var(--border); border-radius: 12px; padding: clamp(0.9rem, 2.5vw, 1.3rem) clamp(1rem, 3vw, 1.4rem); margin: 0 0 clamp(1.5rem, 4vw, 2.25rem); }
+  .ringkasan__judul { direction: ltr; font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.6rem; }
+  .ringkasan__ar { direction: rtl; font-family: 'Amiri', serif; font-size: clamp(1rem, 0.9rem + 0.4vw, 1.15rem); line-height: 2; color: var(--ar-color); margin-bottom: 0.7rem; }
+  .ringkasan__id { direction: ltr; font-size: clamp(0.85rem, 0.8rem + 0.3vw, 0.95rem); color: var(--id-color); }
+
+  /* ---------- legenda ---------- */
+  .legend { direction: ltr; border: 1px solid var(--border); border-radius: 12px; padding: clamp(0.8rem, 2.5vw, 1.2rem) clamp(1rem, 3vw, 1.5rem); margin-bottom: clamp(1rem, 3vw, 1.5rem); }
+  .legend__judul { font-weight: 600; font-size: clamp(0.85rem, 0.8rem + 0.4vw, 1rem); color: var(--heading); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 0.6rem; }
+  .legend ul { list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 0.5rem 1rem; }
+  .legend li { display: flex; align-items: center; gap: 0.6rem; font-size: 0.85rem; color: var(--id-color); }
+  .legend .sw { flex: 0 0 auto; min-width: 4.2rem; text-align: center; border-radius: 8px; padding: 0.2rem 0.5rem; font-family: 'Amiri', serif; font-weight: 700; font-size: 1.1rem; line-height: 1.6; direction: rtl; }
+  .sw--isi { border-right: 3px solid var(--isi); color: var(--ar-color); background: var(--isi-bg); }
+  .sw--nz { background: var(--nz-bg); border-right: 4px solid var(--nz); color: var(--nz-ink); }
+  .sw--sy { background: var(--sy-bg); border-right: 4px solid var(--sy); color: var(--sy-ink); }
+  .legend .sw.c, .legend .sw.q, .legend .sw.h, .legend .sw.k { padding: 0.2rem 0.5rem; border-radius: 8px; }
+
+  /* ---------- Fihris ---------- */
+  .daftar-isi { direction: ltr; background: var(--pasal-bg); border: 1px solid var(--border); border-radius: 12px; padding: clamp(1rem, 3vw, 1.5rem) clamp(1.1rem, 3.5vw, 1.75rem); margin-bottom: clamp(1.5rem, 5vw, 2.5rem); scroll-margin-top: 1rem; }
+  .daftar-isi__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.9rem; }
+  .daftar-isi__judul { font-weight: 600; font-size: clamp(0.95rem, 0.85rem + 0.5vw, 1.1rem); color: var(--heading); text-transform: uppercase; letter-spacing: 0.04em; }
+  .daftar-isi__judul span { font-family: 'Amiri', serif; text-transform: none; letter-spacing: 0; margin-left: 0.5rem; font-size: 1.2em; }
+  .toc__btn { font: inherit; font-size: 0.75rem; padding: 0.3rem 0.8rem; border: 1px solid var(--border); border-radius: 999px; background: var(--card); color: var(--id-color); cursor: pointer; }
+  .toc__btn:hover { color: var(--heading); border-color: var(--heading); }
+  .toc { list-style: none; }
+  .toc__bab { margin-bottom: 0.7rem; }
+  .toc__bab > details > summary { cursor: pointer; display: grid; grid-template-columns: auto 1fr; column-gap: 0.5rem; row-gap: 0.05rem; align-items: baseline; list-style-position: inside; padding: 0.3rem 0; }
+  .toc__no { grid-row: 1 / span 3; font-weight: 600; color: var(--id-color); }
+  .toc__ar { direction: rtl; text-align: right; font-family: 'Amiri', serif; font-weight: 700; font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.25rem); color: var(--ar-color); text-decoration: none; }
+  .toc__ar:hover { color: var(--heading); }
+  .toc__id { font-size: 0.82rem; color: var(--id-color); }
+  .toc__meta { font-size: 0.72rem; color: var(--muted); }
+  .toc__sec { margin: 0.6rem 0 0.4rem 1.6rem; }
+  .toc__sec h4 { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 0.3rem; }
+  .toc__sec h4 small { text-transform: none; letter-spacing: 0; font-weight: 400; }
+  .toc__sec ol { list-style: decimal; padding-left: 1.4rem; }
+  .toc__sec ul { list-style: none; }
+  .toc__sec li { margin-bottom: 0.3rem; font-size: 0.82rem; color: var(--muted); }
+  .toc__sec a { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.15rem 0.6rem; text-decoration: none; color: var(--id-color); }
+  .toc__sec a:hover .toc__t { color: var(--heading); }
+  .toc__t { flex: 1 1 60%; }
+  .toc__a { direction: rtl; font-family: 'Amiri', serif; font-size: 1.05rem; color: var(--nz-ink); flex: 0 1 auto; }
+  .toc__sy .toc__a { color: var(--ar-color); }
+  .toc__ref { font-size: 0.72rem; color: var(--q); }
+  .chip { flex: 0 0 auto; font-size: 0.66rem; font-weight: 600; padding: 0.05rem 0.5rem; border-radius: 999px; letter-spacing: 0.02em; }
+  .chip--sy { background: var(--sy-bg); color: var(--sy); }
+  .chip--q { background: var(--q-bg); color: var(--q); }
+  .chip--h { background: var(--h-bg); color: var(--h); }
+  .chip--k { background: var(--k-bg); color: var(--k); }
+
+  /* ---------- tombol mengambang & popup ---------- */
+  .fab { position: fixed; z-index: 30; width: 3.1rem; height: 3.1rem; border-radius: 999px; border: 1px solid var(--border); cursor: pointer; box-shadow: 0 8px 24px rgba(0,0,0,0.28); display: flex; align-items: center; justify-content: center; font-size: 1.3rem; font-weight: 700; transition: transform .15s, box-shadow .15s; }
+  .fab:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(0,0,0,0.32); }
+  .fab--legend { top: clamp(0.8rem, 2vw, 1.4rem); left: clamp(0.8rem, 2vw, 1.4rem); background: var(--card); color: var(--heading); }
+  .fab--toc { bottom: clamp(0.8rem, 2vw, 1.4rem); right: clamp(0.8rem, 2vw, 1.4rem); background: var(--heading); color: var(--card); border-color: var(--heading); }
+  .fab--toc svg { width: 1.4rem; height: 1.4rem; }
+
+  dialog.modal { position: fixed; inset: 0; margin: auto; border: none; border-radius: 16px; padding: clamp(2.6rem, 5vw, 3.2rem) clamp(1.1rem, 3.5vw, 1.75rem) clamp(1.25rem, 4vw, 1.75rem); background: var(--card); color: var(--ar-color); max-width: min(720px, 92vw); max-height: 85vh; overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.32); }
+  dialog.modal.modal--wide { max-width: min(900px, 94vw); }
+  dialog.modal::backdrop { background: rgba(15, 13, 8, 0.55); }
+  dialog.modal .modal__close { position: absolute; top: 0.85rem; right: 1rem; width: 2.1rem; height: 2.1rem; border-radius: 999px; border: 1px solid var(--border); background: var(--card); color: var(--id-color); cursor: pointer; font-size: 1.2rem; line-height: 1; display: flex; align-items: center; justify-content: center; z-index: 2; }
+  dialog.modal .modal__close:hover { color: var(--heading); border-color: var(--heading); }
+
+  /* ---------- breadcrumb mengambang ---------- */
+  .crumb { position: fixed; top: clamp(0.8rem, 2vw, 1.4rem); left: calc(clamp(0.8rem, 2vw, 1.4rem) + 3.1rem + 0.6rem); z-index: 25; max-width: min(60vw, 380px); display: none; align-items: center; gap: 0.5rem; background: var(--card); border: 1px solid var(--border); border-radius: 999px; padding: 0.45rem 0.95rem; box-shadow: 0 6px 18px rgba(0,0,0,0.18); font-size: 0.74rem; color: var(--id-color); }
+  .crumb.crumb--visible { display: flex; }
+  .crumb__path { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .crumb__page { flex: 0 0 auto; color: var(--muted); border-left: 1px solid var(--border); padding-left: 0.55rem; white-space: nowrap; }
+  @media (max-width: 560px) { .crumb { display: none !important; } }
+  dialog.modal .legend, dialog.modal .daftar-isi { border: none; padding: 0; margin: 0; }
+
+  @media (max-width: 520px) {
+    .toc__sec { margin-left: 0.6rem; }
+    .toc__t { flex-basis: 100%; }
+  }
+
+  /* ---------- tambahan halaman naqd ---------- */
+  .sw--pt { border-right: 3px solid var(--h); color: var(--h); background: var(--h-bg); }
+  .sw--qt { border-right: 3px solid var(--q); color: var(--q); background: var(--q-bg); }
+  .blk-li { position: relative; border-right: 3px solid var(--h); background: var(--h-bg); border-radius: 10px; padding: 0.2rem clamp(0.6rem, 2vw, 1rem); margin: 0.6rem 0; }
+  .blk-li.has-no { padding-left: 2.6rem; }
+  .blk__no { position: absolute; left: 0.55rem; top: 0.75rem; width: 1.7rem; height: 1.7rem; border-radius: 50%; display: grid; place-items: center; background: var(--h); color: var(--card); font-size: 0.8rem; font-weight: 600; direction: ltr; }
+  .blk-q { border-right: 3px solid var(--q); background: var(--q-bg); border-radius: 10px; padding: 0.2rem clamp(0.6rem, 2vw, 1rem); margin: 0.6rem 0; }
+  .blk-li .ayat .ar, .blk-q .ayat .ar { color: var(--ar-color); }
+  .blk-sy .bait .ayat { gap: 0.1rem; }
+  .cover { margin: 0 0 1.5rem; text-align: center; }
+  .cover .ayat { align-items: center; padding: 0.2rem 0; }
+  .cover .ayat .ar { font-size: clamp(1.1rem, 0.95rem + 1vw, 1.5rem); line-height: 1.9; text-align: center; }
+  .cover .ayat .id { text-align: center; font-size: 0.8rem; }
+  .jadwal { border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin: 1rem 0 2rem; direction: rtl; }
+  .sat { display: grid; grid-template-columns: 3.2rem minmax(0, 1fr) 6rem; border-bottom: 1px solid var(--border); }
+  .sat:last-child { border-bottom: none; }
+  .sel { padding: 0.2rem 0.7rem; border-inline-start: 1px solid var(--border); min-width: 0; }
+  .sel:first-child { border-inline-start: none; }
+  .sel .ayat { padding: 0.3rem 0; }
+  .sel .ayat .ar { font-size: clamp(1.05rem, 0.9rem + 0.9vw, 1.4rem); line-height: 1.8; }
+  .sel .ayat .id { font-size: 0.82rem; }
+  .sel--kepala, .sel--grup, .sel--total { background: var(--pasal-bg); }
+  @media (max-width: 640px) {
+    .sat { grid-template-columns: 1fr auto; }
+    .sat .sel:nth-child(1) { order: 1; border-inline-start: none; }
+    .sat .sel:nth-child(3) { order: 2; }
+    .sat .sel:nth-child(2) { order: 3; grid-column: 1 / -1; border-inline-start: none; border-top: 1px dashed var(--border); }
+  }
+
+  .sub--3 { font-size: 1.1rem; margin-top: 1.1rem; }
+  .bab__ar .br, .sub .br { display: block; }
+  .catatan { direction: ltr; text-align: left; margin: 0 0 1.4rem; padding: 0.8rem 1rem; border: 1px solid #d9a441; border-left-width: 5px; border-radius: 10px; background: color-mix(in srgb, #d9a441 14%, transparent); font-size: 0.85rem; line-height: 1.6; }
+  .catatan strong { display: block; margin-bottom: 0.25rem; }
+  .catatan ul { margin: 0.2rem 0 0 1.1rem; }
+
+  /* ---------- tambahan halaman ilmu lughah ---------- */
+  .sat.sat--2 { grid-template-columns: 3.2rem minmax(0, 1fr); }
+  .sat.sat--3b { grid-template-columns: 3.2rem minmax(0, 1fr) 6rem; }
+  .jadwal .sel .ayat .ar { text-align: right; }
+  .blk strong { font-weight: 700; }
+
+  .blk-c { text-align: center; }
+  .blk-fn { border-top: 1px solid var(--border); margin-top: 1.2rem; }
+  .blk-fn .ayat .ar { font-size: clamp(1.1rem, 0.9rem + 1vw, 1.45rem); color: var(--muted); }
+  .ayat .ar a { font-size: 0.6em; overflow-wrap: anywhere; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="../../assets/halaman.css?v=30">
+<link rel="stylesheet" href="../../assets/pdfpanel.css?v=8">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="../../assets/pengaturan.css?v=10">
+</head>
+<body>
+
+<div id="crumb-bar" class="crumb" aria-hidden="true">
+  <span class="crumb__path"></span>
+  <span class="crumb__page"></span>
+</div>
+
+<section class="isi">
+  <div class="isi__wrap">
+    <h1 class="isi__judul">شَرْحُ الْقَوَاعِدِ الْأَرْبَعِ</h1>
+    <p class="isi__ket" lang="ar">إِعْدَادُ فَضِيلَةِ الشَّيْخِ د. عَبْدِ الْعَزِيزِ الرَّيِّسِ · النَّصُّ الْعَرَبِيُّ فَقَطْ (١٦ صَفْحَةً بِحَسَبِ أَرْقَامِ الصَّفَحَاتِ فِي الْأَصْلِ)</p>
+
+    <dialog id="legend-modal" class="modal" aria-label="دليل الألوان">
+      <button type="button" class="modal__close" data-close aria-label="إغلاق">&times;</button>
+      <section class="legend" aria-label="دليل الألوان">
+        <h2 class="legend__judul" lang="ar">دَلِيلُ الْأَلْوَانِ</h2>
+        <ul><li><span class="sw sw--isi" lang="ar">الشَّرْحُ</span></li><li><span class="sw sw--nz" lang="ar">الْمَتْنُ</span></li><li><span class="sw q" lang="ar">آيَةٌ</span></li><li><span class="sw h" lang="ar">حَدِيثٌ</span></li><li><span class="sw sw--isi" lang="ar"><strong>عُنْوَانٌ</strong></span></li></ul>
+      </section>
+    </dialog>
+    <dialog id="fihris-modal" class="modal modal--wide" aria-label="الفهرس">
+      <button type="button" class="modal__close" data-close aria-label="إغلاق">&times;</button>
+      <nav class="daftar-isi" id="fihris" aria-label="Fihris">
+        <div class="daftar-isi__head">
+          <h2 class="daftar-isi__judul"><span lang="ar">الْفِهْرِسُ</span></h2>
+          <button type="button" class="toc__btn" id="toc-toggle" data-open="0">فتح الكل</button>
+        </div>
+<ol class="toc">
+<li class="toc__bab"><details><summary><span class="toc__no">1.</span><a class="toc__ar" lang="ar" href="#taqdim">مُقَدِّمَةُ الْمُؤَلِّفِ</a><span class="toc__meta">Hlm. 1</span></summary>
+</details></li>
+<li class="toc__bab"><details><summary><span class="toc__no">2.</span><a class="toc__ar" lang="ar" href="#muqaddimah">مُقَدِّمَةٌ</a><span class="toc__meta">Hlm. 2</span></summary>
+<div class="toc__sec"><ol><li><a href="#umur"><span class="toc__a" lang="ar">أُمُورٌ تُمَيِّزُ مُؤَلَّفَاتِ الْإِمَامِ مُحَمَّدِ بْنِ عَبْدِ الْوَهَّابِ</span><span class="toc__ref">Hlm. 2</span></a></li></ol></div></details></li>
+<li class="toc__bab"><details><summary><span class="toc__no">3.</span><a class="toc__ar" lang="ar" href="#muqaddimah-1">الْمُقَدِّمَةُ الْأُولَى: أَعْظَمُ الْوَاجِبَاتِ عَلَى الْمُسْلِمِ</a><span class="toc__meta">Hlm. 3</span></summary>
+</details></li>
+<li class="toc__bab"><details><summary><span class="toc__no">4.</span><a class="toc__ar" lang="ar" href="#muqaddimah-2">الْمُقَدِّمَةُ الثَّانِيَةُ: أَقْسَامُ التَّوْحِيدِ</a><span class="toc__meta">Hlm. 3</span></summary>
+<div class="toc__sec"><ol><li><a href="#tanbihan"><span class="toc__a" lang="ar">تَنْبِيهَانِ</span><span class="toc__ref">Hlm. 5</span></a></li></ol></div></details></li>
+<li class="toc__bab"><details><summary><span class="toc__no">5.</span><a class="toc__ar" lang="ar" href="#muqaddimah-3">الْمُقَدِّمَةُ الثَّالِثَةُ: أَنْوَاعُ الشِّرْكِ</a><span class="toc__meta">Hlm. 6</span></summary>
+</details></li>
+<li class="toc__bab"><details><summary><span class="toc__no">6.</span><a class="toc__ar" lang="ar" href="#matn">بَدَاءَةُ التَّعْلِيقِ عَلَى الْمَتْنِ</a><span class="toc__meta">Hlm. 8</span></summary>
+<div class="toc__sec"><ol><li><a href="#hanifiyyah"><span class="toc__a" lang="ar">مَعَانِي (الْحَنِيفِيَّةِ)</span><span class="toc__ref">Hlm. 9</span></a></li></ol></div></details></li>
+<li class="toc__bab"><details><summary><span class="toc__no">7.</span><a class="toc__ar" lang="ar" href="#qaidah-1">الْقَاعِدَةُ الْأُولَى: إِقْرَارُ كُفَّارِ قُرَيْشٍ بِالرُّبُوبِيَّةِ لَمْ يُدْخِلْهُمْ فِي الْإِسْلَامِ</a><span class="toc__meta">Hlm. 9</span></summary>
+</details></li>
+<li class="toc__bab"><details><summary><span class="toc__no">8.</span><a class="toc__ar" lang="ar" href="#qaidah-2">الْقَاعِدَةُ الثَّانِيَةُ: تَعَلُّقُ الْمُشْرِكِينَ بِالشَّفَاعَةِ</a><span class="toc__meta">Hlm. 10</span></summary>
+<div class="toc__sec"><ol><li><a href="#anwa-syafaah"><span class="toc__a" lang="ar">أَنْوَاعُ الشَّفَاعَةِ وَشُرُوطُهَا</span><span class="toc__ref">Hlm. 11</span></a></li></ol></div></details></li>
+<li class="toc__bab"><details><summary><span class="toc__no">9.</span><a class="toc__ar" lang="ar" href="#qaidah-3">الْقَاعِدَةُ الثَّالِثَةُ: لَا فَرْقَ بَيْنَ مَنْ عَبَدَ حَجَرًا أَوْ مَلَكًا أَوْ نَبِيًّا أَوْ صَالِحًا</a><span class="toc__meta">Hlm. 13</span></summary>
+<div class="toc__sec"><ol><li><a href="#mabudat"><span class="toc__a" lang="ar">الْمَعْبُودَاتُ مِنْ دُونِ اللَّهِ ثَلَاثَةُ أَقْسَامٍ</span><span class="toc__ref">Hlm. 14</span></a></li></ol></div></details></li>
+<li class="toc__bab"><details><summary><span class="toc__no">10.</span><a class="toc__ar" lang="ar" href="#qaidah-4">الْقَاعِدَةُ الرَّابِعَةُ: مُشْرِكُو زَمَانِنَا أَغْلَظُ شِرْكًا مِنَ الْأَوَّلِينَ</a><span class="toc__meta">Hlm. 14</span></summary>
+<div class="toc__sec"><ol><li><a href="#khamsah-aujuh"><span class="toc__a" lang="ar">خَمْسَةُ أَوْجُهٍ تُوَضِّحُ أَنَّ شِرْكَ الْمُتَأَخِّرِينَ أَغْلَظُ مِنْ شِرْكِ الْأَوَّلِينَ</span><span class="toc__ref">Hlm. 15</span></a></li></ol></div></details></li>
+</ol>
+      </nav>
+    </dialog>
+<header class="bab" id="taqdim"><h2 class="bab__ar" lang="ar">مُقَدِّمَةُ الْمُؤَلِّفِ</h2></header>
+<div class="blk blk-c"><div class="ayat"><p class="ar" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">سَلَامٌ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ ... أَمَّا بَعْدُ:</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">فَهَذَا شَرْحٌ ثَانٍ مُخْتَصَرٌ لِرِسَالَةِ (الْقَوَاعِدِ الْأَرْبَعِ) لِلْإِمَامِ</p></div><div class="ayat"><p class="ar" lang="ar">الْمُجَدِّدِ مُحَمَّدِ بْنِ عَبْدِ الْوَهَّابِ - رَحِمَهُ اللَّهُ</p></div><div class="ayat"><p class="ar" lang="ar">رَحْمَةً وَاسِعَةً - فَرَّغَهَا أَحَدُ إِخْوَانِنَا الْأَفَاضِلِ -</p></div><div class="ayat"><p class="ar" lang="ar">جَزَاهُ اللَّهُ خَيْرًا - ثُمَّ رَاجَعْتُهَا مُرَاجَعَةً سَرِيعَةً،</p></div><div class="ayat"><p class="ar" lang="ar">وَأَصْلُهَا دَرْسٌ مَرْئِيٌّ فِي تْيُوبِ الْإِسْلَامِ الْعَتِيقِ: <a href="https://www.islamancient.com/ar/?p=17268" dir="ltr">https://www.islamancient.com/ar/?p=17268</a></p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">أَسْأَلُ اللَّهَ أَنْ يَجْزِيَ أَخَانَا خَيْرًا وَيَجْعَلَ هَذَا</p></div><div class="ayat"><p class="ar" lang="ar">الشَّرْحَ الْمُخْتَصَرَ مُشَارَكَةً فِي نَشْرِ التَّوْحِيدِ الَّذِي هُوَ</p></div><div class="ayat"><p class="ar" lang="ar">حَقُّ اللَّهِ عَلَى الْعَبِيدِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَأَنْ يَتَقَبَّلَهُ وَيَجْعَلَ لَهُ الْقَبُولَ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p></div></div>
+<div class="blk blk-c"><div class="ayat"><p class="ar" lang="ar">د. عَبْدُ الْعَزِيزِ بْنُ رَيِّسٍ الرَّيِّسُ</p></div></div>
+<div class="blk blk-c"><div class="ayat"><p class="ar" lang="ar">الْمُشْرِفُ عَلَى مَوْقِعِ الْإِسْلَامِ الْعَتِيقِ</p></div></div>
+<div class="blk blk-c"><div class="ayat"><p class="ar" lang="ar"><a href="http://islamancient.com" dir="ltr">http://islamancient.com</a></p></div></div>
+<div class="blk blk-c"><div class="ayat"><p class="ar" lang="ar">٢٢ / ٤ / ١٤٤٧ هـ</p></div></div>
+<div class="hal" id="hal-1" data-kitab="1"><span dir="ltr">Hlm. 1</span><button type="button" class="hal__pdf" data-pdf="3" title="PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button></div>
+<header class="bab" id="muqaddimah"><h2 class="bab__ar" lang="ar">مُقَدِّمَةٌ</h2></header>
+<div class="blk blk-c"><div class="ayat"><p class="ar" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">إِنَّ الْحَمْدَ لِلَّهِ نَحْمَدُهُ وَنَسْتَعِينُهُ،</p></div><div class="ayat"><p class="ar" lang="ar">وَنَسْتَغْفِرُهُ، وَنَعُوذُ بِاللَّهِ مِنْ شُرُورِ أَنْفُسِنَا وَسَيِّئَاتِ أَعْمَالِنَا</p></div><div class="ayat"><p class="ar" lang="ar">مَنْ يَهْدِهِ اللَّهُ فَلَا مُضِلَّ لَهُ،</p></div><div class="ayat"><p class="ar" lang="ar">وَمَنْ يُضْلِلْ فَلَا هَادِيَ لَهُ،</p></div><div class="ayat"><p class="ar" lang="ar">أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ،</p></div><div class="ayat"><p class="ar" lang="ar">وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ، أَمَّا بَعْدُ:</p></div></div>
+<h3 class="sub" id="umur" lang="ar">أُمُورٌ تُمَيِّزُ مُؤَلَّفَاتِ الْإِمَامِ مُحَمَّدِ بْنِ عَبْدِ الْوَهَّابِ</h3>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">فَهَذِهِ الْقَوَاعِدُ الْأَرْبَعُ مِنْ جُمْلَةِ رَسَائِلِ وَمُؤَلَّفَاتِ الْإِمَامِ</p></div><div class="ayat"><p class="ar" lang="ar">مُحَمَّدِ بْنِ عَبْدِ الْوَهَّابِ رَحِمَهُ اللَّهُ وَالَّتِي جَمَعَتْ أُمُورًا ثَلَاثَةً:</p></div></div>
+<div class="blk blk-li"><div class="ayat"><p class="ar" lang="ar"><strong>الْأَمْرُ الْأَوَّلُ:</strong> سُهُولَةُ الْعِبَارَةِ.</p></div></div>
+<div class="blk blk-li"><div class="ayat"><p class="ar" lang="ar"><strong>الْأَمْرُ الثَّانِي:</strong> كَثْرَةُ الْفَائِدَةِ</p></div></div>
+<div class="blk blk-li"><div class="ayat"><p class="ar" lang="ar"><strong>الْأَمْرُ الثَّالِثُ:</strong> اخْتِصَارُ الْكَلَامِ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">وَمِثْلُ ذَلِكَ رِسَالَةُ الْأُصُولِ الثَّلَاثَةِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَسِتَّةُ الْمَوَاضِعِ مِنَ السِّيرَةِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَفَضْلُ الْإِسْلَامِ، وَكِتَابُ التَّوْحِيدِ وَهَكَذَا...</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">وَذَكَرَ الْإِمَامُ مُحَمَّدُ بْنُ عَبْدِ الْوَهَّابِ فِي هَذَا</p></div><div class="ayat"><p class="ar" lang="ar">الْمَوْضِعِ أَرْبَعَ قَوَاعِدَ، وَفِي مَوْضِعٍ آخَرَ ذَكَرَ أُصُولًا</p></div><div class="ayat"><p class="ar" lang="ar">ثَلَاثَةً وَأُصُولًا سِتَّةً وَهَكَذَا،</p></div><div class="ayat"><p class="ar" lang="ar">وَهَذَا لِأَجْلِ أَهَمِّيَّتِهَا وَهُوَ كَذَلِكَ مِنْ بَابِ تَقْرِيبِ</p></div><div class="ayat"><p class="ar" lang="ar">الْعِلْمِ؛ لِيَسْهُلَ حِفْظُهُ وَضَبْطُهُ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">وَهَذَا الْأُسْلُوبُ مُسْتَفَادٌ مِنَ السُّنَّةِ،</p></div><div class="ayat"><p class="ar" lang="ar">فَفِي الصَّحِيحَيْنِ وَاللَّفْظُ لِلْبُخَارِيِّ:</p></div><div class="ayat"><p class="ar" lang="ar">عَنْ أَبِي هُرَيْرَةَ رَضِيَ اللَّهُ عَنْهُ،</p></div><div class="ayat"><p class="ar" lang="ar">عَنِ النَّبِيِّ ﷺ قَالَ:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="h">«اجْتَنِبُوا السَّبْعَ الْمُوبِقَاتِ»،</span> قَالُوا:</p></div><div class="ayat"><p class="ar" lang="ar">يَا رَسُولَ اللَّهِ وَمَا هُنَّ؟</p></div><div class="ayat"><p class="ar" lang="ar">قَالَ: <span class="h">«الشِّرْكُ بِاللَّهِ، وَالسِّحْرُ،</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="h">وَقَتْلُ النَّفْسِ الَّتِي حَرَّمَ اللَّهُ إِلَّا بِالْحَقِّ،</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="h">وَأَكْلُ الرِّبَا، وَأَكْلُ مَالِ الْيَتِيمِ،</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="h">وَالتَّوَلِّي يَوْمَ الزَّحْفِ، وَقَذْفُ الْمُحْصَنَاتِ الْمُؤْمِنَاتِ الْغَافِلَاتِ».</span></p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">مَعَ انَّ الْمُوبِقَاتِ أَكْثَرُ مِنْ سَبْعٍ،</p></div><div class="ayat"><p class="ar" lang="ar">وَفِي الْبُخَارِيِّ: عَنْ أَبِي بَكْرَةَ رَضِيَ اللَّهُ عَنْهُ</p></div><div class="ayat"><p class="ar" lang="ar">قَالَ: قَالَ النَّبِيُّ ﷺ:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="h">«أَلَا أُنَبِّئُكُمْ بِأَكْبَرِ الْكَبَائِرِ؟»</span> ثَلَاثًا،</p></div><div class="ayat"><p class="ar" lang="ar">قَالُوا: بَلَى يَا رَسُولَ اللَّهِ،</p></div><div class="ayat"><p class="ar" lang="ar">قَالَ: <span class="h">«الْإِشْرَاكُ بِاللَّهِ، وَعُقُوقُ الْوَالِدَيْنِ - وَجَلَسَ وَكَانَ</span></p></div></div>
+<div class="hal" id="hal-2" data-kitab="2"><span dir="ltr">Hlm. 2</span><button type="button" class="hal__pdf" data-pdf="4" title="PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">مُتَّكِئًا فَقَالَ - أَلَا وَقَوْلُ الزُّورِ»،</p></div><div class="ayat"><p class="ar" lang="ar">قَالَ: فَمَا زَالَ يُكَرِّرُهَا حَتَّى قُلْنَا:</p></div><div class="ayat"><p class="ar" lang="ar">لَيْتَهُ سَكَتَ. فَذَكَرَ ثَلَاثًا مِنَ الْكَبَائِرِ مَعَ كَوْنِهَا أَكْثَرَ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">وَقَبْلَ الْبَدْءِ بِالتَّعْلِيقِ عَلَى الْقَوَاعِدِ الْأَرْبَعِ أُقَدِّمُ بِمُقَدِّمَاتٍ:</p></div></div>
+<header class="bab" id="muqaddimah-1"><h2 class="bab__ar" lang="ar">الْمُقَدِّمَةُ الْأُولَى: أَعْظَمُ الْوَاجِبَاتِ عَلَى الْمُسْلِمِ</h2></header>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الْمُقَدِّمَةُ الْأُولَى:</strong> اعْلَمْ - حَفِظَكَ اللَّهُ وَرَعَاكَ- أَنَّ</p></div><div class="ayat"><p class="ar" lang="ar">أَعْظَمَ الْوَاجِبَاتِ التَّوْحِيدُ لِذَا ابْتَدَأَ اللَّهُ بِهِ فِي</p></div><div class="ayat"><p class="ar" lang="ar">قَوْلِهِ تَعَالَى: <span class="q">﴿وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ﴾</span> <span class="ref">[الإسراء: ٢٣]</span></p></div><div class="ayat"><p class="ar" lang="ar">وَأَعْظَمُ الْمُحَرَّمَاتِ مَا هُوَ ضِدُّهُ وَنَقِيضُهُ وَهُوَ الشِّرْكُ</p></div><div class="ayat"><p class="ar" lang="ar">لِذَا ابْتَدَأَ اللَّهُ بِهِ لَمَّا ذَكَرَ الْمُحَرَّمَاتِ فَقَالَ:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿قُلْ تَعَالَوْا أَتْلُ مَا حَرَّمَ رَبُّكُمْ عَلَيْكُمْ أَلَّا</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">تُشْرِكُوا بِهِ شَيْئًا﴾</span> <span class="ref">[الأنعام: ١٥١].</span></p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>وَالتَّوْحِيدُ هُوَ:</strong> إِفْرَادُ اللَّهِ بِمَا يَخْتَصُّ بِهِ كَالْعِبَادَةِ</p></div><div class="ayat"><p class="ar" lang="ar">فَإِنَّهُ قَالَ سُبْحَانَهُ: <span class="q">﴿وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">إِيَّاهُ﴾</span> فَلَا تَكُونُ إِلَّا لِلَّهِ وَحْدَهُ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>وَضِدُّ التَّوْحِيدِ الشِّرْكُ:</strong> وَهُوَ تَسْوِيَةُ غَيْرِ اللَّهِ بِاللَّهِ</p></div><div class="ayat"><p class="ar" lang="ar">فِي شَيْءٍ مِنْ خَصَائِصِ اللَّهِ كَمَا قَالَ سُبْحَانَهُ</p></div><div class="ayat"><p class="ar" lang="ar">وَتَعَالَى: <span class="q">﴿تَاللَّهِ إِنْ كُنَّا لَفِي ضَلَالٍ مُبِينٍ إِذْ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">نُسَوِّيكُمْ بِرَبِّ الْعَالَمِينَ﴾</span> <span class="ref">[الشعراء: ٩٧]</span></p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">هَذَا مَا يَقُولُهُ الْمُشْرِكُونَ فِي النَّارِ لِمَنْ سَوَّوْهُمْ بِالْعَزِيزِ الْجَبَّارِ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">وَقَالَ سُبْحَانَهُ: <span class="q">﴿ثُمَّ الَّذِينَ كَفَرُوا بِرَبِّهِمْ يَعْدِلُونَ﴾</span> <span class="ref">[الأنعام: ١]</span></p></div><div class="ayat"><p class="ar" lang="ar">وَقَالَ سُبْحَانَهُ: <span class="q">﴿فَلَا تَجْعَلُوا لِلَّهِ أَنْدَادًا وَأَنْتُمْ تَعْلَمُونَ﴾</span> <span class="ref">[البقرة: ٢٢].</span></p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">وَقَدْ ذَكَرَ تَعْرِيفَ التَّوْحِيدِ هَذَا شَيْخُنَا الْعَلَّامَةُ مُحَمَّدُ</p></div><div class="ayat"><p class="ar" lang="ar">بْنُ الصَّالِحِ الْعُثَيْمِينُ رَحِمَهُ اللَّهُ فِي شَرْحِهِ عَلَى</p></div><div class="ayat"><p class="ar" lang="ar">الْأُصُولِ الثَّلَاثَةِ وَكِتَابِ التَّوْحِيدِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَذَكَرَهُ بِمَعْنَاهُ شَيْخُ الْإِسْلَامِ ابْنُ تَيْمِيَّةَ رَحِمَهُ اللَّهُ فِي (التَّدْمُرِيَّةِ).</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>أَمَّا تَعْرِيفُ الشِّرْكِ</strong> فَذَكَرَهُ بِمَعْنَاهُ شَيْخُ الْإِسْلَامِ ابْنُ</p></div><div class="ayat"><p class="ar" lang="ar">تَيْمِيَةَ فِي (التَّدْمُرِيَّةِ) وَكِتَابِ (الِاسْتِقَامَةِ) وَكَمَا فِي (مَجْمُوعِ</p></div><div class="ayat"><p class="ar" lang="ar">الْفَتَاوَى) وَابْنُ الْقَيِّمِ فِي (مَدَارِجِ السَّالِكِينَ) وَ(إِغَاثَةِ اللَّهْفَانِ)</p></div><div class="ayat"><p class="ar" lang="ar">وَابْنُ رَجَبٍ فِي (رِسَالَةِ الْإِخْلَاصِ) وَالشَّيْخُ عَبْدُ الرَّحْمَنِ</p></div><div class="ayat"><p class="ar" lang="ar">بْنُ حَسَنٍ فِي (فَتْحِ الْمَجِيدِ).</p></div></div>
+<header class="bab" id="muqaddimah-2"><h2 class="bab__ar" lang="ar">الْمُقَدِّمَةُ الثَّانِيَةُ: أَقْسَامُ التَّوْحِيدِ</h2></header>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الْمُقَدِّمَةُ الثَّانِيَةُ:</strong> التَّوْحِيدُ ثَلَاثَةُ أَقْسَامٍ:</p></div><div class="ayat"><p class="ar" lang="ar">تَوْحِيدُ الرُّبُوبِيَّةِ وَتَوْحِيدُ الْأُلُوهِيَّةِ وَتَوْحِيدُ الْأَسْمَاءِ الصِّفَاتِ.</p></div></div>
+<div class="hal" id="hal-3" data-kitab="3"><span dir="ltr">Hlm. 3</span><button type="button" class="hal__pdf" data-pdf="5" title="PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>وَتَوْحِيدُ الرُّبُوبِيَّةِ هُوَ:</strong> إِفْرَادُ اللَّهِ بِأَفْعَالِهِ،</p></div><div class="ayat"><p class="ar" lang="ar">كَالْخَلْقِ وَالرِّزْقِ وَالْإِحْيَاءِ وَالْإِمَاتَةِ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>وَتَوْحِيدُ الْأُلُوهِيَّةِ هُوَ:</strong> إِفْرَادُ اللَّهِ بِالْعِبَادَةِ،</p></div><div class="ayat"><p class="ar" lang="ar">كَالذَّبْحِ وَالنَّذْرِ وَالدُّعَاءِ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>وَتَوْحِيدُ الْأَسْمَاءِ وَالصِّفَاتِ هُوَ:</strong></p></div><div class="ayat"><p class="ar" lang="ar">إِفْرَادُ اللَّهِ بِأَسْمَائِهِ وَصِفَاتِهِ،</p></div><div class="ayat"><p class="ar" lang="ar">كَالرَّحْمَنِ وَالرَّحِيمِ وَالسَّمِيعِ وَالرَّحْمَةِ وَالسَّمْعِ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>وَالدَّلِيلُ عَلَى تَوْحِيدِ الرُّبُوبِيَّةِ</strong> قَوْلُهُ سُبْحَانَهُ:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿وَلَئِنْ سَأَلْتَهُمْ مَنْ خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ لَيَقُولُنَّ اللَّهُ﴾</span> <span class="ref">[لقمان: ٢٥]</span></p></div><div class="ayat"><p class="ar" lang="ar">وَقَالَ سُبْحَانَهُ: <span class="q">﴿أَلَا لَهُ الْخَلْقُ وَالْأَمْرُ﴾</span> <span class="ref">[الأعراف: ٥٤].</span></p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>أَمَّا دَلِيلُ تَوْحِيدِ الْإِلَهِيَّةِ:</strong></p></div><div class="ayat"><p class="ar" lang="ar">قَوْلُهُ تَعَالَى: <span class="q">﴿وَقَضَىٰ رَبُّكَ أَلَّا تَعْبُدُوا إِلَّا إِيَّاهُ﴾</span> <span class="ref">[الإسراء: ٢٣]</span></p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>أَمَّا دَلِيلُ تَوْحِيدِ الْأَسْمَاءِ وَالصِّفَاتِ</strong> فَقَوْلُهُ تَعَالَى:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿وَلِلَّهِ الْأَسْمَاءُ الْحُسْنَىٰ فَادْعُوهُ بِهَا﴾</span> <span class="ref">[الأعراف: ١٨٠]</span></p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>وَدَلِيلُ الصِّفَاتِ</strong> قَوْلُهُ سُبْحَانَهُ:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿سُبْحَانَ رَبِّكَ رَبِّ الْعِزَّةِ عَمَّا يَصِفُونَ.</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">وَسَلَامٌ عَلَى الْمُرْسَلِينَ. وَالْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾</span> <span class="ref">[الصافات: ١٨٠ - ١٨٢]</span></p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>وَجْهُ الدَّلَالَةِ:</strong> أَنَّ اللَّهَ نَزَّهَ نَفْسَهُ عَمَّا وَصَفَهُ</p></div><div class="ayat"><p class="ar" lang="ar">الْمُخَالِفُونَ لِلرُّسُلِ وَسَلَّمَ عَلَى الْمُرْسَلِينَ؛</p></div><div class="ayat"><p class="ar" lang="ar">لِأَنَّهُمْ وَصَفُوهُ بِمَا يَلِيقُ بِهِ سُبْحَانَهُ فَدَلَّ هَذَا</p></div><div class="ayat"><p class="ar" lang="ar">عَلَى أَنَّ لَهُ سُبْحَانَهُ صِفَاتٍ،</p></div><div class="ayat"><p class="ar" lang="ar">وَفِي الصَّحِيحَيْنِ وَاللَّفْظُ لِلْبُخَارِيِّ:</p></div><div class="ayat"><p class="ar" lang="ar">أَنَّ النَّبِيَّ ﷺ بَعَثَ رَجُلًا عَلَى سَرِيَّةٍ،</p></div><div class="ayat"><p class="ar" lang="ar">وَكَانَ يَقْرَأُ لِأَصْحَابِهِ فِي صَلَاتِهِمْ فَيَخْتِمُ بِقُلْ هُوَ</p></div><div class="ayat"><p class="ar" lang="ar">اللَّهُ أَحَدٌ، فَلَمَّا رَجَعُوا ذَكَرُوا ذَلِكَ لِلنَّبِيِّ ﷺ،</p></div><div class="ayat"><p class="ar" lang="ar">فَقَالَ: <span class="h">«سَلُوهُ لِأَيِّ شَيْءٍ يَصْنَعُ ذَلِكَ؟»،</span></p></div><div class="ayat"><p class="ar" lang="ar">فَسَأَلُوهُ، فَقَالَ: لِأَنَّهَا صِفَةُ الرَّحْمَنِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَأَنَا أُحِبُّ أَنْ أَقْرَأَ بِهَا،</p></div><div class="ayat"><p class="ar" lang="ar">فَقَالَ النَّبِيُّ ﷺ: <span class="h">«أَخْبِرُوهُ أَنَّ اللَّهَ يُحِبُّهُ».</span></p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">فَالنَّبِيُّ ﷺ أَقَرَّ الصَّحَابِيَّ عَلَى قَوْلِهِ:</p></div><div class="ayat"><p class="ar" lang="ar"><strong>(لِأَنَّهَا صِفَةُ الرَّحْمَنِ)،</strong> وَهَذَا صَرِيحٌ فِي أَنَّ لِلَّهِ</p></div><div class="ayat"><p class="ar" lang="ar">سُبْحَانَهُ وَتَعَالَى صِفَاتٍ، وَفِي هَذَا رَدٌّ عَلَى ابْنِ</p></div><div class="ayat"><p class="ar" lang="ar">حَزْمٍ الَّذِي أَنْكَرَ أَنْ تَكُونَ لِلَّهِ صِفَاتٌ،</p></div><div class="ayat"><p class="ar" lang="ar">حَتَّى قَالَ ابْنُ عَبْدِ الْهَادِي فِي كِتَابِهِ طَبَقَاتِ</p></div><div class="ayat"><p class="ar" lang="ar">أَهْلِ الْحَدِيثِ: إِنَّ ابْنَ حَزْمٍ جَهْمِيٌّ جَلْدٌ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>فَإِنْ قِيلَ:</strong> مَا الدَّلِيلُ عَلَى تَقْسِيمِ التَّوْحِيدِ إِلَى</p></div><div class="ayat"><p class="ar" lang="ar">هَذِهِ الْأَقْسَامِ الثَّلَاثَةِ؟</p></div></div>
+<div class="hal" id="hal-4" data-kitab="4"><span dir="ltr">Hlm. 4</span><button type="button" class="hal__pdf" data-pdf="6" title="PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>فَيُقَالُ:</strong> الِاسْتِقْرَاءُ فَإِنَّهُ بِمُقْتَضَى الِاسْتِقْرَاءِ يُقْسَمُ التَّوْحِيدُ لِهَذِهِ</p></div><div class="ayat"><p class="ar" lang="ar">الْأَقْسَامِ الثَّلَاثَةِ، وَنَتِيجَةُ دَلِيلِ الِاسْتِقْرَاءِ أَنَّهُ حِكَايَةٌ لِلْوَاقِعِ</p></div><div class="ayat"><p class="ar" lang="ar">لَا إِحْدَاثُ شَيْءٍ جَدِيدٍ،</p></div><div class="ayat"><p class="ar" lang="ar">وَمِنْ هَاهُنَا ذَكَرَ ابْنُ هِشَامٍ أَنَّ الْكَلَامَ اسْمٌ</p></div><div class="ayat"><p class="ar" lang="ar">وَفِعْلٌ وَحَرْفٌ بِنَاءً عَلَى الِاسْتِقْرَاءِ (١).</p></div></div>
+<h3 class="sub" id="tanbihan" lang="ar">تَنْبِيهَانِ</h3>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>التَّنْبِيهُ الْأَوَّلُ:</strong> قَدْ أَشَارَ الَى أَقْسَامِ التَّوْحِيدِ الثَّلَاثَةِ</p></div><div class="ayat"><p class="ar" lang="ar">جَمْعٌ مِنْ أَهْلِ الْعِلْمِ مِنَ السَّابِقِينَ وَاللَّاحِقِينَ؛</p></div><div class="ayat"><p class="ar" lang="ar">فَقَدْ أَشَارَ الَيْهِ أَبُو حَنِيفَةَ فِي الْفِقْهِ الْأَكْبَرِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَابْنُ مَنْدَهْ فِي كِتَابِ التَّوْحِيدِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَابْنُ جَرِيرٍ فِي تَفْسِيرِهِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَاشْتُهِرَ بِذِكْرِهِ شَيْخُ الْإِسْلَامِ ابْنُ تَيْمِيَةَ وَتِلْمِيذُهُ ابْنُ</p></div><div class="ayat"><p class="ar" lang="ar">الْقَيِّمِ، وَذَكَرَهُ الْمَقْرِيزِيُّ الشَّافِعِيُّ فِي تَجْرِيدِ التَّوْحِيدِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَاشْتُهِرَ بِذِكْرِهِ أَئِمَّةُ الدَّعْوَةِ النَّجْدِيَّةِ السَّلَفِيَّةِ مِنَ الْإِمَامِ</p></div><div class="ayat"><p class="ar" lang="ar">مُحَمَّدِ بْنِ عَبْدِ الْوَهَّابِ إِلَى أَتْبَاعِهِ فِي نُصْرَةِ التَّوْحِيدِ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>التَّنْبِيهُ الثَّانِي:</strong> أَرَادَ بَعْضُهُمْ أَنْ يُدْخِلَ تَوْحِيدَ الْحَاكِمِيَّةِ</p></div><div class="ayat"><p class="ar" lang="ar">فِي أَقْسَامِ التَّوْحِيدِ فَيَجْعَلَهُ قِسْمًا رَابِعًا،</p></div><div class="ayat"><p class="ar" lang="ar">وَهَذَا لَا يَصِحُّ لِأَمْرَيْنِ:</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الْأَمْرُ الْأَوَّلُ:</strong> أَنَّهُ بِمُقْتَضَى مَفْهُومِ التَّقْسِيمِ يَكُونُ كُلُّ</p></div><div class="ayat"><p class="ar" lang="ar">قِسْمٍ مُغَايِرًا لِلْقِسْمِ الْآخَرِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَلَوْ قِيلَ إِنَّ تَوْحِيدَ الْحَاكِمِيَّةِ قِسْمٌ رَابِعٌ لَكَانَ</p></div><div class="ayat"><p class="ar" lang="ar">دَاخِلًا فِي تَوْحِيدِ الرُّبُوبِيَّةِ أَوِ الْأُلُوهِيَّةِ،</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">وَذَلِكَ إِنْ أُرِيدَ بِهِ التَّشْرِيعُ وَالتَّحْلِيلُ وَالتَّحْرِيمُ <strong>فَهَذَا</strong></p></div><div class="ayat"><p class="ar" lang="ar"><strong>تَوْحِيدُ الرُّبُوبِيَّةِ</strong> وَإِنْ أُرِيدَ بِهِ التَّعَبُّدُ بِذَلِكَ <strong>فَهَذَا تَوْحِيدُ الْأُلُوهِيَّةِ.</strong></p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الْأَمْرُ الثَّانِي:</strong> أَنَّ إِفْرَادَ الْحَاكِمِيَّةِ بِقِسْمٍ يَكُونُ سَبَبَ</p></div><div class="ayat"><p class="ar" lang="ar">غُلُوٍّ فِي هَذَا التَّوْحِيدِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَالْغُلُوُّ فِيهِ هُوَ سَبَبُ أَوَّلِ تَفَرُّقٍ وَتَحَزُّبٍ بِدْعِيٍّ</p></div><div class="ayat"><p class="ar" lang="ar">كَانَ فِي الْأُمَّةِ الْإِسْلَامِيَّةِ،</p></div><div class="ayat"><p class="ar" lang="ar">فَإِنَّ سَبَبَ خُرُوجِ فِرْقَةِ الْخَوَارِجِ هُوَ الْغُلُوُّ فِي مَسْأَلَةِ الْحَاكِمِيَّةِ،</p></div></div>
+<div class="blk blk-fn"><div class="ayat"><p class="ar" lang="ar">(١) قَطْرُ النَّدَى (ص:</p></div><div class="ayat"><p class="ar" lang="ar">١٢): "وَهِيَ اسْمٌ وَفِعْلٌ وَحَرْفٌ لَمَّا ذَكَرْتُ حَدَّ</p></div><div class="ayat"><p class="ar" lang="ar">الْكَلِمَةِ بَيَّنْتُ أَنَّهَا جِنْسٌ تَحْتَهُ ثَلَاثَةُ أَنْوَاعٍ الِاسْمُ</p></div><div class="ayat"><p class="ar" lang="ar">وَالْفِعْلُ وَالْحَرْفُ وَالدَّلِيلُ عَلَى انْحِصَارِ أَنْوَاعِهَا فِي هَذِهِ</p></div><div class="ayat"><p class="ar" lang="ar">الثَّلَاثَةِ الِاسْتِقْرَاءُ فَإِنَّ عُلَمَاءَ هَذَا الْفَنِّ تَتَبَّعُوا كَلَامَ</p></div><div class="ayat"><p class="ar" lang="ar">الْعَرَبِ فَلَمْ يَجِدُوا إِلَّا ثَلَاثَةَ أَنْوَاعٍ وَلَوْ كَانَ</p></div><div class="ayat"><p class="ar" lang="ar">ثَمَّ نَوْعٌ رَابِعٌ لَعَثَرُوا عَلَى شَيْءٍ مِنْهُ".</p></div></div>
+<div class="hal" id="hal-5" data-kitab="5"><span dir="ltr">Hlm. 5</span><button type="button" class="hal__pdf" data-pdf="7" title="PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>وَالْخَوَارِجُ</strong> أَوَّلُ فِرْقَةٍ تَحَزَّبَتْ عَلَى بِدْعَةٍ فِي الْأُمَّةِ</p></div><div class="ayat"><p class="ar" lang="ar">الْإِسْلَامِيَّةِ كَمَا ذَكَرَ هَذَا ابْنُ تَيْمِيَةَ فِي مَجْمُوعِ</p></div><div class="ayat"><p class="ar" lang="ar">الْفَتَاوَى وَالِاسْتِقَامَةِ وَابْنُ كَثِيرٍ فِي تَفْسِيرِهِ وَابْنُ رَجَبٍ</p></div><div class="ayat"><p class="ar" lang="ar">فِي جَامِعِ الْعُلُومِ وَالْحِكَمِ وَمَا زَالَتِ الْأُمَّةُ تَعِيشُ</p></div><div class="ayat"><p class="ar" lang="ar">مَفَاسِدَ الْغُلُوِّ فِي هَذَا الْمُسَمَّى بِتَوْحِيدِ الْحَاكِمِيَّةِ.</p></div></div>
+<header class="bab" id="muqaddimah-3"><h2 class="bab__ar" lang="ar">الْمُقَدِّمَةُ الثَّالِثَةُ: أَنْوَاعُ الشِّرْكِ</h2></header>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الْمُقَدِّمَةُ الثَّالِثَةُ:</strong> الشِّرْكُ نَوْعَانِ:</p></div><div class="ayat"><p class="ar" lang="ar">الشِّرْكُ الْأَكْبَرُ وَالشِّرْكُ الْأَصْغَرُ وَيَدُلُّ عَلَى أَنَّ الشِّرْكَ</p></div><div class="ayat"><p class="ar" lang="ar">أَكْبَرُ وَأَصْغَرُ مَا ثَبَتَ عِنْدَ الْإِمَامِ أَحْمَدَ وَالْبَيْهَقِيِّ:</p></div><div class="ayat"><p class="ar" lang="ar">وَاللَّفْظُ لِأَحْمَدَ عَنْ مَحْمُودِ بْنِ لَبِيدٍ،</p></div><div class="ayat"><p class="ar" lang="ar">أَنَّ رَسُولَ اللَّهِ ﷺ قَالَ:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="h">«إِنَّ أَخْوَفَ مَا أَخَافُ عَلَيْكُمُ الشِّرْكُ الْأَصْغَرُ»</span> قَالُوا:</p></div><div class="ayat"><p class="ar" lang="ar">وَمَا الشِّرْكُ الْأَصْغَرُ يَا رَسُولَ اللَّهِ؟ قَالَ: <span class="h">«الرِّيَاءُ».</span></p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">فَتَبَيَّنَ مِنْ هَذَا الْحَدِيثِ أَنَّ:</p></div><div class="ayat"><p class="ar" lang="ar">هُنَاكَ شِرْكًا أَكْبَرَ وَشِرْكًا أَصْغَرَ وَالْأَصْلُ فِي لَفْظِ</p></div><div class="ayat"><p class="ar" lang="ar">الشِّرْكِ وَالْكُفْرِ وَالْإِيمَانِ أَنَّهُ مَحْمُولٌ عَلَى كَمَالِهِ أَيْ عَلَى الْأَكْبَرِ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">ذَكَرَ هَذِهِ الْقَاعِدَةَ شَيْخُ الْإِسْلَامِ ابْنُ تَيْمِيَةَ فِي</p></div><div class="ayat"><p class="ar" lang="ar">الْمُجَلَّدِ السَّابِعِ وَالشَّيْخُ عَبْدُ اللَّطِيفِ بْنُ عَبْدِ الرَّحْمَنِ</p></div><div class="ayat"><p class="ar" lang="ar">بْنِ حَسَنٍ فِي الدُّرَرِ السَّنِيَّةِ وَالرَّسَائِلِ النَّجْدِيَّةِ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">وَتَعْرِيفُ الشِّرْكِ الْأَكْبَرِ قَدْ تَقَدَّمَ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>أَمَّا تَعْرِيفُ الشِّرْكِ الْأَصْغَرِ عَلَى الصَّحِيحِ:</strong></p></div><div class="ayat"><p class="ar" lang="ar">أَنَّهُ كُلُّ مَا أُطْلِقَ عَلَيْهِ شِرْكٌ وَدَلَّتِ الْأَدِلَّةُ</p></div><div class="ayat"><p class="ar" lang="ar">عَلَى أَنَّهُ لَيْسَ الشِّرْكَ الْأَكْبَرَ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">وَعَلَى أَصَحِّ أَقْوَالِ أَهْلِ الْعِلْمِ أَنَّ الشِّرْكَ الْأَصْغَرَ</p></div><div class="ayat"><p class="ar" lang="ar">يُغْفَرُ؛ كَمَا ذَهَبَ إِلَى ذَلِكَ ابْنُ الْقَيِّمِ فِي</p></div><div class="ayat"><p class="ar" lang="ar">كِتَابِهِ الدَّاءِ وَالدَّوَاءِ وَابْنُ حَجَرٍ فِي الْفَتْحِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَعَزَاهُ إِلَى الطِّيبِيِّ، وَالشَّوْكَانِيُّ فِي نَيْلِ الْأَوْطَارِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَالشَّيْخُ الْعَلَّامَةُ عَبْدُ الرَّحْمَنِ بْنُ نَاصِرٍ السَّعْدِيُّ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">وَالْقَائِلُونَ بِأَنَّ الشِّرْكَ الْأَصْغَرَ لَا يُغْفَرُ اسْتَدَلُّوا بِعُمُومِ</p></div><div class="ayat"><p class="ar" lang="ar">قَوْلِهِ تَعَالَى <span class="q">﴿إِنَّ اللَّهَ لَا يَغْفِرُ أَنْ يُشْرَكَ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">بِهِ وَيَغْفِرُ مَا دُونَ ذَٰلِكَ لِمَنْ يَشَاءُ﴾</span> <span class="ref">[النساء: ٤٨]</span></p></div><div class="ayat"><p class="ar" lang="ar">فَقَالُوا: هَذَا عَامٌّ يَشْمَلُ جَمِيعَ صُوَرِ الشِّرْكِ سَوَاءٌ</p></div><div class="ayat"><p class="ar" lang="ar">كَانَ الْأَكْبَرَ أَوِ الْأَصْغَرَ،</p></div><div class="ayat"><p class="ar" lang="ar">وَإِلَى هَذَا الْقَوْلِ ذَهَبَ ابْنُ تَيْمِيَةَ فِي كِتَابِهِ</p></div><div class="ayat"><p class="ar" lang="ar">تَفْسِيرِ آيَاتٍ أَشْكَلَتْ عَلَى الْعُلَمَاءِ وَكَمَا فِي مَجْمُوعِ</p></div><div class="ayat"><p class="ar" lang="ar">الْفَتَاوَى، وَفِي الرَّدِّ عَلَى الْبَكْرِيِّ،</p></div><div class="ayat"><p class="ar" lang="ar">وَهُوَ قَوْلُ الشَّيْخِ عَبْدِ الرَّحْمَنِ بْنِ حَسَنٍ فِي</p></div><div class="ayat"><p class="ar" lang="ar">قُرَّةِ عُيُونِ الْمُوَحِّدِينَ.</p></div></div>
+<div class="hal" id="hal-6" data-kitab="6"><span dir="ltr">Hlm. 6</span><button type="button" class="hal__pdf" data-pdf="8" title="PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>وَالصَّوَابُ وَاللَّهُ أَعْلَمُ</strong> أَنَّ الشِّرْكَ الْأَصْغَرَ يُغْفَرُ وَذَلِكَ</p></div><div class="ayat"><p class="ar" lang="ar">أَنَّ أَكْثَرَ مَا يُذْكَرُ الشِّرْكُ فِي الْقُرْآنِ يُرَادُ</p></div><div class="ayat"><p class="ar" lang="ar">بِهِ الشِّرْكُ الْأَكْبَرُ، فَإِذًا انْصِرَافُ لَفْظِ الشِّرْكِ إِلَى</p></div><div class="ayat"><p class="ar" lang="ar">الْأَكْبَرِ يُسَمَّى أُصُولِيًّا الظَّاهِرَ فَيَكُونُ مَعْنَى الْآيَةِ:</p></div><div class="ayat"><p class="ar" lang="ar">إِنَّ اللَّهَ لَا يَغْفِرُ جَمِيعَ الشِّرْكِ الْأَكْبَرِ،</p></div><div class="ayat"><p class="ar" lang="ar">فَالْعُمُومُ يَعُودُ إِلَى الشِّرْكِ الْأَكْبَرِ؛</p></div><div class="ayat"><p class="ar" lang="ar">لِأَنَّهُ الظَّاهِرُ عِنْدَ إِطْلَاقِ لَفْظِ الشِّرْكِ فَعَلَى هَذَا</p></div><div class="ayat"><p class="ar" lang="ar">يَدْخُلُ الشِّرْكُ الْأَصْغَرُ فِي قَوْلِهِ <span class="q">﴿وَيَغْفِرُ مَا دُونَ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">ذَٰلِكَ لِمَنْ يَشَاءُ﴾</span> <span class="ref">[النساء: ٤٨].</span></p></div></div>
+<div class="hal" id="hal-7" data-kitab="7"><span dir="ltr">Hlm. 7</span><button type="button" class="hal__pdf" data-pdf="9" title="PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button></div>
+<header class="bab" id="matn"><h2 class="bab__ar" lang="ar">بَدَاءَةُ التَّعْلِيقِ عَلَى الْمَتْنِ</h2></header>
+<div class="blk blk-c"><div class="ayat"><p class="ar" lang="ar">(الْقَوَاعِدُ الْأَرْبَعُ)</p></div></div>
+<div class="blk blk-c"><div class="ayat"><p class="ar" lang="ar">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p></div></div>
+<div class="blk blk-nz"><div class="ayat"><p class="ar" lang="ar">قَالَ الْإِمَامُ الْمُجَدِّدُ مُحَمَّدُ بْنُ عَبْدِ الْوَهَّابِ رَحِمَهُ</p></div><div class="ayat"><p class="ar" lang="ar">اللَّهُ: (أَسْأَلُ اللَّهَ الْكَرِيمَ رَبَّ الْعَرْشِ الْعَظِيمِ أَنْ</p></div><div class="ayat"><p class="ar" lang="ar">يَتَوَلَّاكَ فِي الدُّنْيَا وَالْآخِرَةِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَأَنْ يَجْعَلَكَ مُبَارَكًا أَيْنَمَا كُنْتَ،</p></div><div class="ayat"><p class="ar" lang="ar">وَأَنْ يَجْعَلَكَ مِمَّنْ إِذَا أُعْطِيَ شَكَرَ،</p></div><div class="ayat"><p class="ar" lang="ar">وَإِذَا ابْتُلِيَ صَبَرَ، وَإِذَ أَذْنَبَ اسْتَغْفَرَ،</p></div><div class="ayat"><p class="ar" lang="ar">فَإِنَّ هَؤُلَاءِ الثَّلَاثَ عُنْوَانُ السَّعَادَةِ.</p></div></div>
+<div class="blk blk-nz"><div class="ayat"><p class="ar" lang="ar">اعْلَمْ أَرْشَدَكَ اللَّهُ لِطَاعَتِهِ أَنَّ الْحَنِيفِيَّةَ مِلَّةَ إِبْرَاهِيمَ</p></div><div class="ayat"><p class="ar" lang="ar">أَنْ تَعْبُدَ اللَّهَ وَحْدَهُ مُخْلِصًا لَهُ الدِّينَ،</p></div><div class="ayat"><p class="ar" lang="ar">كَمَا قَالَ تَعَالَى: <span class="q">﴿وَمَا خَلَقْتُ الْجِنَّ وَالْإِنْسَ إِلَّا</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">لِيَعْبُدُونِ﴾</span> <span class="ref">[الذاريات: ٥٦]</span> فَإِذَا عَرَفْتَ أَنَّ اللَّهَ خَلَقَكَ لِعِبَادَتِهِ،</p></div><div class="ayat"><p class="ar" lang="ar">فَاعْلَمْ أَنَّ الْعِبَادَةَ لَا تُسَمَّى عِبَادَةً إِلَّا مَعَ</p></div><div class="ayat"><p class="ar" lang="ar">التَّوْحِيدِ، كَمَا أَنَّ الصَّلَاةَ لَا تُسَمَّى صَلَاةً إِلَّا</p></div><div class="ayat"><p class="ar" lang="ar">مَعَ الطَّهَارَةِ؛ فَإِذَا دَخَلَ الشِّرْكُ فِي الْعِبَادَةِ فَسَدَتْ،</p></div><div class="ayat"><p class="ar" lang="ar">كَالْحَدَثِ إِذَا دَخَلَ فِي الطَّهَارَةِ.</p></div><div class="ayat"><p class="ar" lang="ar">فَإِذَا عَرَفْتَ أَنَّ الشِّرْكَ إِذَا خَالَطَ الْعِبَادَةَ أَفْسَدَهَا</p></div><div class="ayat"><p class="ar" lang="ar">وَأَحْبَطَ الْعَمَلَ وَصَارَ صَاحِبُهُ مِنَ الْخَالِدِينَ فِي النَّارِ،</p></div><div class="ayat"><p class="ar" lang="ar">عَرَفْتَ أَنَّ أَهَمَّ مَا عَلَيْكَ مَعْرِفَةُ ذَلِكَ،</p></div><div class="ayat"><p class="ar" lang="ar">لَعَلَّ اللَّهَ أَنْ يُخَلِّصَكَ مِنْ هَذِهِ الشَّبَكَةِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَهِيَ الشِّرْكُ بِاللَّهِ، الَّذِي قَالَ اللَّهُ تَعَالَى فِيهِ:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿إِنَّ اللَّهَ لَا يَغْفِرُ أَنْ يُشْرَكَ بِهِ وَيَغْفِرُ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">مَا دُونَ ذَٰلِكَ لِمَنْ يَشَاءُ﴾</span> <span class="ref">[النساء: ٤٨].</span></p></div><div class="ayat"><p class="ar" lang="ar">وَذَلِكَ بِمَعْرِفَةِ أَرْبَعِ قَوَاعِدَ ذَكَرَهَا اللَّهُ تَعَالَى فِي كِتَابِهِ:).</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">اسْتَهَلَّ الْإِمَامُ مُحَمَّدُ بْنُ عَبْدِ الْوَهَّابِ هَذِهِ الْقَوَاعِدَ</p></div><div class="ayat"><p class="ar" lang="ar">الْأَرْبَعَ بِدُعَاءٍ يَتَضَمَّنُ عُنْوَانَ السَّعَادَةِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَأَصْلُ عُنْوَانِ السَّعَادَةِ الثَّلَاثِ مَأْخُوذٌ مِنْ كَلَامِ الْإِمَامِ</p></div><div class="ayat"><p class="ar" lang="ar">ابْنِ الْقَيِّمِ فِي كِتَابِهِ الْوَابِلِ الصَّيِّبِ (٢)</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">وَوَجْهُ ذَلِكَ؛ أَنَّ الشَّقَاءَ:</p></div></div>
+<div class="blk blk-li"><div class="ayat"><p class="ar" lang="ar">- إِمَّا أَنْ يَكُونَ بِسَبَبِ مَصَائِبِ الدُّنْيَا.</p></div></div>
+<div class="blk blk-li"><div class="ayat"><p class="ar" lang="ar">- أَوْ بِسَبَبِ الْحَسْرَةِ الْمُتَرَتِّبَةِ عَلَى الذُّنُوبِ.</p></div></div>
+<div class="blk blk-li"><div class="ayat"><p class="ar" lang="ar">- أَوْ خَوْفِ ذَهَابِ النِّعْمَةِ</p></div></div>
+<div class="blk blk-fn"><div class="ayat"><p class="ar" lang="ar">(٢) الْوَابِلُ الصَّيِّبُ (ص:</p></div><div class="ayat"><p class="ar" lang="ar">١١): "وَأَنْ يَجْعَلَكُمْ مِمَّنْ إِذَا أَنْعَمَ عَلَيْهِ شَكَرَ</p></div><div class="ayat"><p class="ar" lang="ar">وَإِذَا ابْتُلِيَ صَبَرَ وَإِذَا أَذْنَبَ اسْتَغْفَرَ فَإِنَّ هَذِهِ</p></div><div class="ayat"><p class="ar" lang="ar">الْأُمُورَ الثَّلَاثَةَ عُنْوَانُ سَعَادَةِ الْعَبْدِ وَعَلَامَةُ فَلَاحِهِ فِي</p></div><div class="ayat"><p class="ar" lang="ar">دُنْيَاهُ وَأُخْرَاهُ وَلَا يَنْفَكُّ عَبْدٌ عَنْهَا أَبَدًا فَإِنَّ</p></div><div class="ayat"><p class="ar" lang="ar">الْعَبْدَ دَائِمُ التَّقَلُّبِ بَيْنَ هَذِهِ الْأَطْبَاقِ الثَّلَاثِ".</p></div></div>
+<div class="hal" id="hal-8" data-kitab="8"><span dir="ltr">Hlm. 8</span><button type="button" class="hal__pdf" data-pdf="10" title="PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">فَالَّذِي يُهَوِّنُ مَصَائِبَ الدُّنْيَا الصَّبْرُ وَالَّذِي يُزِيلُ مَغَبَّةَ</p></div><div class="ayat"><p class="ar" lang="ar">الذَّنْبِ التَّوْبَةُ، وَالَّذِي يُثَبِّتُ النِّعَمَ الشُّكْرُ عَلَيْهَا.</p></div></div>
+<h3 class="sub" id="hanifiyyah" lang="ar">مَعَانِي (الْحَنِيفِيَّةِ)</h3>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">وَبَيَّنَ الْإِمَامُ الْمُجَدِّدُ الْحَنِيفِيَّةَ الَّتِي هِيَ مِلَّةُ إِبْرَاهِيمَ</p></div><div class="ayat"><p class="ar" lang="ar">وَالَّتِي مَعْنَاهَا أَلَّا يُعْبَدَ إِلَّا اللَّهُ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>وَالْحَنِيفُ لُغَةً مَعْنَاهُ:</strong> الْإِقْبَالُ وَمِنْهُ سُمِّيَ مَنْ مَالَتْ</p></div><div class="ayat"><p class="ar" lang="ar">سَاقُهُ بِالْحَنِيفِ؛ وَذَلِكَ أَنَّ قَدَمَيْهِ لَمَّا أَقْبَلَ بَعْضُهُمَا</p></div><div class="ayat"><p class="ar" lang="ar">عَلَى بَعْضٍ لَزِمَ مِنْ ذَلِكَ مَيْلُ سَاقِهِ وَلَازِمُ</p></div><div class="ayat"><p class="ar" lang="ar">مَعْنَى الْإِقْبَالِ الْمَيْلُ فَتَفْسِيرُ الْحَنِيفِ بِالْمَيْلِ تَفْسِيرٌ بِاللَّازِمِ</p></div><div class="ayat"><p class="ar" lang="ar">أَفَادَهُ شَيْخُ الْإِسْلَامِ ابْنُ تَيْمِيَةَ كَمَا فِي مَجْمُوعِ</p></div><div class="ayat"><p class="ar" lang="ar">الْفَتَاوَى وَابْنُ الْقَيِّمِ فِي جِلَاءِ الْأَفْهَامِ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>فَعَلَى هَذَا تَعْرِيفُ الْحَنِيفِيَّةِ شَرْعًا:</strong></p></div><div class="ayat"><p class="ar" lang="ar">الْإِقْبَالُ عَلَى التَّوْحِيدِ وَالْمَيْلُ عَنِ الشِّرْكِ قَصْدًا.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>فَمَعْنَى الْحَنِيفِيَّةِ:</strong> أَلَّا يُعْبَدَ إِلَّا اللَّهُ وَهَذَا الَّذِي</p></div><div class="ayat"><p class="ar" lang="ar">مِنْ أَجْلِهِ خَلَقَ اللَّهُ الْجِنَّ وَالْإِنْسَ كَمَا قَالَ</p></div><div class="ayat"><p class="ar" lang="ar">سُبْحَانَهُ: <span class="q">﴿وَمَا خَلَقْتُ الْجِنَّ وَالْإِنْسَ إِلَّا لِيَعْبُدُونِ﴾</span> <span class="ref">[الذاريات: ٥٦]،</span></p></div><div class="ayat"><p class="ar" lang="ar">ثُمَّ اسْتَعْمَلَ الشَّيْخُ طَرِيقَةً بَدِيعَةً وَهِيَ:</p></div><div class="ayat"><p class="ar" lang="ar">تَقْرِيبُ الْأُمُورِ الْعَقَدِيَّةِ بِالْأُمُورِ الْعَمَلِيَّةِ فَضَرَبَ مَثَلًا بِالْحَدَثِ</p></div><div class="ayat"><p class="ar" lang="ar">فِي الطَّهَارَةِ فَقَالَ: كَمَا أَنَّ الْحَدَثَ يُفْسِدُ الطَّهَارَةَ</p></div><div class="ayat"><p class="ar" lang="ar">فَكَذَلِكَ الشِّرْكُ يُفْسِدُ التَّوْحِيدَ ثُمَّ بَيَّنَ أَنَّ سَبِيلَ</p></div><div class="ayat"><p class="ar" lang="ar">التَّخَلُّصِ مِنْ شِرَاكِ الشِّرْكِ هُوَ:</p></div><div class="ayat"><p class="ar" lang="ar">مَعْرِفَةُ أَرْبَعِ قَوَاعِدَ.</p></div></div>
+<header class="bab" id="qaidah-1"><h2 class="bab__ar" lang="ar">الْقَاعِدَةُ الْأُولَى: إِقْرَارُ كُفَّارِ قُرَيْشٍ بِالرُّبُوبِيَّةِ لَمْ يُدْخِلْهُمْ فِي الْإِسْلَامِ</h2></header>
+<div class="blk blk-nz"><div class="ayat"><p class="ar" lang="ar">قَالَ الْإِمَامُ الْمُجَدِّدُ مُحَمَّدُ بْنُ عَبْدِ الْوَهَّابِ رَحِمَهُ</p></div><div class="ayat"><p class="ar" lang="ar">اللَّهُ: (الْقَاعِدَةُ الْأُولَى: أَنْ تَعْلَمَ أَنَّ الْكُفَّارَ الَّذِينَ</p></div><div class="ayat"><p class="ar" lang="ar">قَاتَلَهُمْ رَسُولُ اللَّهِ ﷺ مُقِرُّونَ بِأَنَّ اللَّهَ تَعَالَى</p></div><div class="ayat"><p class="ar" lang="ar">هُوَ الْخَالِقُ الْمُدَبِّرُ، وَأَنَّ ذَلِكَ لَمْ يُدْخِلْهُمْ فِي الْإِسْلَامِ.</p></div></div>
+<div class="blk blk-nz"><div class="ayat"><p class="ar" lang="ar">وَالدَّلِيلُ قَوْلُهُ تَعَالَى: <span class="q">﴿قُلْ مَنْ يَرْزُقُكُمْ مِنَ السَّمَاءِ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">وَالْأَرْضِ أَمَّنْ يَمْلِكُ السَّمْعَ وَالْأَبْصَارَ وَمَنْ يُخْرِجُ الْحَيَّ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">مِنَ الْمَيِّتِ وَيُخْرِجُ الْمَيِّتَ مِنَ الْحَيِّ وَمَنْ يُدَبِّرُ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">الْأَمْرَ فَسَيَقُولُونَ اللَّهُ فَقُلْ أَفَلَا تَتَّقُونَ﴾</span> <span class="ref">[يونس: ٣١])</span></p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>خُلَاصَةُ الْقَاعِدَةِ الْأُولَى:</strong> أَنَّ كُفَّارَ قُرَيْشٍ مَقْرُونٌ بِتَوْحِيدِ</p></div><div class="ayat"><p class="ar" lang="ar">الرُّبُوبِيَّةِ وَحْدَهُ أَيْ: دُونَ تَوْحِيدِ الْإِلَهِيَّةِ،</p></div><div class="ayat"><p class="ar" lang="ar">فَلَمْ يَنْفَعْهُمْ هَذَا الْإِقْرَارُ،</p></div><div class="ayat"><p class="ar" lang="ar">فَدَلَّ هَذَا عَلَى أَنَّهُ لَابُدَّ أَنْ يُقِرَّ بِتَوْحِيدِ</p></div><div class="ayat"><p class="ar" lang="ar">الْإِلَهِيَّةِ مَعَ تَوْحِيدِ الرُّبُوبِيَّةِ حَتَّى يَنْجُوَ الْعَبْدُ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">وَيُسْتَفَادُ مِنْ هَذَا فَائِدَةٌ عَظِيمَةٌ وَهِيَ:</p></div><div class="ayat"><p class="ar" lang="ar">أَنَّ مَعْنَى لَا إِلَهَ إِلَّا اللَّهُ يَرْجِعُ إِلَى</p></div><div class="ayat"><p class="ar" lang="ar">تَوْحِيدِ الْإِلَهِيَّةِ لِأَجْلِ هَذَا لَمْ يُقِرَّ بِهِ كُفَّارُ</p></div><div class="ayat"><p class="ar" lang="ar">قُرَيْشٍ وَلَوْ كَانَ رَاجِعًا إِلَى تَوْحِيدِ الرُّبُوبِيَّةِ فَحَسْبُ</p></div><div class="ayat"><p class="ar" lang="ar">لَأَقَرَّ بِهَا كُفَّارُ قُرَيْشٍ وَلَمَا قَالُوا: <span class="q">﴿أَجَعَلَ</span></p></div></div>
+<div class="hal" id="hal-9" data-kitab="9"><span dir="ltr">Hlm. 9</span><button type="button" class="hal__pdf" data-pdf="11" title="PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿الْآلِهَةَ إِلَٰهًا وَاحِدًا إِنَّ هَٰذَا لَشَيْءٌ عُجَابٌ﴾</span> <span class="ref">[ص: ٥]،</span></p></div><div class="ayat"><p class="ar" lang="ar">فَإِذًا لَيْسَ مَعْنَاهَا لَا مُحْيِيَ وَلَا مُمِيتَ وَلَا</p></div><div class="ayat"><p class="ar" lang="ar">رَازِقَ إِلَّا اللَّهُ وَإِنَّمَا مَعْنَاهَا لَا مَعْبُودَ حَقٌّ</p></div><div class="ayat"><p class="ar" lang="ar">إِلَّا اللَّهُ (٣).</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>تَنْبِيهٌ:</strong> كُفَّارُ قُرَيْشٍ مُتَنَاقِضُونَ فِي إِقْرَارِهِمْ بِتَوْحِيدِ الرُّبُوبِيَّةِ</p></div><div class="ayat"><p class="ar" lang="ar">دُونَ تَوْحِيدِ الْإِلَهِيَّةِ؛ وَذَلِكَ أَنَّ الْإِقْرَارَ بِتَوْحِيدِ الرُّبُوبِيَّةِ</p></div><div class="ayat"><p class="ar" lang="ar">يَلْزَمُ مِنْهُ الْإِقْرَارُ بِتَوْحِيدِ الْأُلُوهِيَّةِ؛</p></div><div class="ayat"><p class="ar" lang="ar">لِأَنَّهُ كَمَا أَنَّهُ لَا خَالِقَ وَلَا زَارِقَ وَلَا</p></div><div class="ayat"><p class="ar" lang="ar">مُحْيِيَ وَلَا مُمِيتَ إِلَّا اللَّهُ،</p></div><div class="ayat"><p class="ar" lang="ar">فَكَذَلِكَ لَا عِبَادَةَ إِلَّا لِلَّهِ لِأَنَّ أَجَلَّ مَا</p></div><div class="ayat"><p class="ar" lang="ar">يَفْعَلُ هُوَ الْعِبَادَةُ فَلَا تَكُونُ إِلَّا لِمَنْ لَا</p></div><div class="ayat"><p class="ar" lang="ar">يَخْلُقُ إِلَّا هُوَ قَالَ سُبْحَانَهُ:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿يَا أَيُّهَا النَّاسُ اعْبُدُوا رَبَّكُمُ الَّذِي خَلَقَكُمْ وَالَّذِينَ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">مِنْ قَبْلِكُمْ لَعَلَّكُمْ تَتَّقُونَ.</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">الَّذِي جَعَلَ لَكُمُ الْأَرْضَ فِرَاشًا وَالسَّمَاءَ بِنَاءً وَأَنْزَلَ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">مِنَ السَّمَاءِ مَاءً فَأَخْرَجَ بِهِ مِنَ الثَّمَرَاتِ رِزْقًا</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">لَكُمْ فَلَا تَجْعَلُوا لِلَّهِ أَنْدَادًا وَأَنْتُمْ تَعْلَمُونَ﴾</span> <span class="ref">[البقرة: ٢١، ٢٢]</span></p></div><div class="ayat"><p class="ar" lang="ar">فَأَلْزَمَهُمْ سُبْحَانَهُ وَتَعَالَى بِعِبَادَتِهِ وَحْدَهُ،</p></div><div class="ayat"><p class="ar" lang="ar">لِأَنَّهُ الْخَالِقُ الرَّازِقُ وَالْمُتَفَضِّلُ بِهَذِهِ النِّعَمِ قَالَ ابْنُ</p></div><div class="ayat"><p class="ar" lang="ar">كَثِيرٍ فِي تَفْسِيرِهِ: الْخَالِقُ لِهَذِهِ الْأَشْيَاءِ هُوَ الْمُسْتَحِقُّ لِلْعِبَادَةِ (٤).</p></div></div>
+<header class="bab" id="qaidah-2"><h2 class="bab__ar" lang="ar">الْقَاعِدَةُ الثَّانِيَةُ: تَعَلُّقُ الْمُشْرِكِينَ بِالشَّفَاعَةِ</h2></header>
+<div class="blk blk-nz"><div class="ayat"><p class="ar" lang="ar">قَالَ الْإِمَامُ الْمُجَدِّدُ مُحَمَّدُ بْنُ عَبْدِ الْوَهَّابِ رَحِمَهُ</p></div><div class="ayat"><p class="ar" lang="ar">اللَّهُ: (الْقَاعِدَةُ الثَّانِيَةُ: أَنَّهُمْ يَقُولُونَ:</p></div><div class="ayat"><p class="ar" lang="ar">مَا دَعَوْنَاهُمْ وَتَوَجَّهْنَا إِلَيْهِمْ إِلَّا لِطَلَبِ الْقُرْبَةِ وَالشَّفَاعَةِ،</p></div><div class="ayat"><p class="ar" lang="ar">فَدَلِيلُ الْقُرْبَةِ قَوْلُهُ تَعَالَى:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿وَالَّذِينَ اتَّخَذُوا مِنْ دُونِهِ أَوْلِيَاءَ مَا نَعْبُدُهُمْ إِلَّا</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">لِيُقَرِّبُونَا إِلَى اللَّهِ زُلْفَىٰ إِنَّ اللَّهَ يَحْكُمُ بَيْنَهُمْ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">فِي مَا هُمْ فِيهِ يَخْتَلِفُونَ إِنَّ اللَّهَ لَا</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">يَهْدِي مَنْ هُوَ كَاذِبٌ كَفَّارٌ﴾</span> <span class="ref">[الزمر: ٣]</span> وَدَلِيلُ الشَّفَاعَةِ</p></div><div class="ayat"><p class="ar" lang="ar">قَوْلُهُ تَعَالَى: <span class="q">﴿وَيَعْبُدُونَ مِنْ دُونِ اللَّهِ مَا لَا</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">يَضُرُّهُمْ وَلَا يَنْفَعُهُمْ وَيَقُولُونَ هَٰؤُلَاءِ شُفَعَاؤُنَا عِنْدَ اللَّهِ﴾</span> <span class="ref">[يونس: ١٨]</span></p></div><div class="ayat"><p class="ar" lang="ar">وَالشَّفَاعَةُ شَفَاعَتَانِ: شَفَاعَةٌ مَنْفِيَّةٌ،</p></div><div class="ayat"><p class="ar" lang="ar">وَشَفَاعَةٌ مُثْبَتَةٌ. فَالشَّفَاعَةُ الْمَنْفِيَّةُ مَا كَانَتْ تُطْلَبُ مِنْ</p></div><div class="ayat"><p class="ar" lang="ar">غَيْرِ اللَّهِ فِيمَا لَا يَقْدِرُ عَلَيْهِ إِلَّا اللَّهُ،</p></div><div class="ayat"><p class="ar" lang="ar">وَالدَّلِيلُ قَوْلُهُ تَعَالَى: <span class="q">﴿يَا أَيُّهَا الَّذِينَ آمَنُوا أَنْفِقُوا</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">مِمَّا رَزَقْنَاكُمْ مِنْ قَبْلِ أَنْ يَأْتِيَ يَوْمٌ لَا</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">بَيْعٌ فِيهِ وَلَا خُلَّةٌ وَلَا شَفَاعَةٌ وَالْكَافِرُونَ هُمُ الظَّالِمُونَ﴾</span></p></div></div>
+<div class="blk blk-fn"><div class="ayat"><p class="ar" lang="ar">(٣) قَالَ سُلَيْمَانُ بْنُ عَبْدِ اللَّهِ فِي تَيْسِيرِ</p></div><div class="ayat"><p class="ar" lang="ar">الْعَزِيزِ الْحَمِيدِ. (ص ٨٩):</p></div><div class="ayat"><p class="ar" lang="ar">"وَقَالَ الطِّيبِيُّ: الْإِلَهُ فِعَالٌ بِمَعْنَى:</p></div><div class="ayat"><p class="ar" lang="ar">مَفْعُولٍ، كَالْكِتَابِ بِمَعْنَى الْمَكْتُوبِ،</p></div><div class="ayat"><p class="ar" lang="ar">مِنْ أَلَهَ إِلَهَةً، أَيْ:</p></div><div class="ayat"><p class="ar" lang="ar">عَبَدَ عِبَادَةً. وَهَذَا كَثِيرٌ جِدًّا فِي كَلَامِ الْعُلَمَاءِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَهُوَ إِجْمَاعٌ مِنْهُمْ أَنَّ الْإِلَهَ هُوَ الْمَعْبُودُ خِلَافًا</p></div><div class="ayat"><p class="ar" lang="ar">لِمَا يَعْتَقِدُهُ عُبَّادُ الْقُبُورِ وَأَشْبَاهُهُمْ فِي مَعْنَى الْإِلَهِ</p></div><div class="ayat"><p class="ar" lang="ar">أَنَّهُ الْخَالِقُ أَوِ الْقَادِرُ عَلَى الِاخْتِرَاعِ أَوْ نَحْوِ هَذِهِ الْعِبَارَاتِ".</p></div></div>
+<div class="blk blk-fn"><div class="ayat"><p class="ar" lang="ar">(٤) قَالَ ابْنُ كَثِيرٍ (١/ ١٩٤):</p></div><div class="ayat"><p class="ar" lang="ar">"وَمَضْمُونُهُ: أَنَّهُ الْخَالِقُ الرَّازِقُ مَالِكُ الدَّارِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَسَاكِنِيهَا، وَرَازِقُهُمْ، فَبِهَذَا يَسْتَحِقُّ أَنْ يُعْبَدَ وَحْدَهُ وَلَا</p></div><div class="ayat"><p class="ar" lang="ar">يُشْرَكَ بِهِ غَيْرُهُ؛ وَلِهَذَا قَالَ:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿فَلَا تَجْعَلُوا لِلَّهِ أَنْدَادًا وَأَنْتُمْ تَعْلَمُونَ﴾</span> <span class="ref">[البقرة: ٢٢]".</span></p></div></div>
+<div class="hal" id="hal-10" data-kitab="10"><span dir="ltr">Hlm. 10</span><button type="button" class="hal__pdf" data-pdf="12" title="PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button></div>
+<div class="blk blk-nz"><div class="ayat"><p class="ar" lang="ar"><span class="ref">[البقرة: ٢٥٤]،</span> وَالشَّفَاعَةُ الْمُثْبَتَةُ هِيَ الَّتِي تُطْلَبُ مِنَ اللَّهِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَالشَّافِعُ مُكْرَمٌ بِالشَّفَاعَةِ، وَالْمَشْفُوعُ لَهُ مَنْ رَضِيَ اللَّهُ</p></div><div class="ayat"><p class="ar" lang="ar">قَوْلَهُ وَعَمَلَهُ بَعْدَ الْإِذْنِ،</p></div><div class="ayat"><p class="ar" lang="ar">كَمَا قَالَ تَعَالَى: <span class="q">﴿مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">إِلَّا بِإِذْنِهِ﴾</span> <span class="ref">[البقرة: ٢٥٥])</span></p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">لَمَّا انْتَهَى الْإِمَامُ مِنْ بَيَانِ أَنَّ كُفَّارَ زَمَانِهِ</p></div><div class="ayat"><p class="ar" lang="ar">مِثْلُ كُفَّارِ قُرَيْشٍ فِي أَنَّهُمْ مَقْرُونٌ بِتَوْحِيدِ الرُّبُوبِيَّةِ</p></div><div class="ayat"><p class="ar" lang="ar">دُونَ تَوْحِيدِ الْإِلَهِيَّةِ وَمَعَ ذَلِكَ صَارُوا كُفَّارًا،</p></div><div class="ayat"><p class="ar" lang="ar">فَإِذًا أَنْتُمْ كُفَّارٌ مِثْلُهُمْ،</p></div><div class="ayat"><p class="ar" lang="ar">فَأَرَادَ كُفَّارُ زَمَانِهِ أَنْ يَذْكُرُوا فَارِقًا بَيْنَهُمْ وَبَيْنَ</p></div><div class="ayat"><p class="ar" lang="ar">الْكُفَّارِ الْأَوَّلِيِّينَ، بِأَنْ قَالُوا:</p></div><div class="ayat"><p class="ar" lang="ar">إِنَّنَا نَعْبُدُ الصَّالِحِينَ لِيَشْفَعُوا لَنَا عِنْدَ اللَّهِ لِأَنَّنَا</p></div><div class="ayat"><p class="ar" lang="ar">مُذْنِبُونَ فَتَوَجَّهْنَا إِلَى الصَّالِحِينَ لِكَوْنِهِمْ صَالِحِينَ لِيَشْفَعُوا لَنَا</p></div><div class="ayat"><p class="ar" lang="ar">عِنْدَ اللَّهِ، فَبَيَّنَ الْإِمَامُ مُحَمَّدُ بْنُ عَبْدِ الْوَهَّابِ</p></div><div class="ayat"><p class="ar" lang="ar">أَنَّ هَذَا هُوَ فِعْلُ كُفَّارِ قُرَيْشٍ،</p></div><div class="ayat"><p class="ar" lang="ar">فَإِنَّهُمْ كَانُوا يَقُولُونَ: <span class="q">﴿مَا نَعْبُدُهُمْ إِلَّا لِيُقَرِّبُونَا إِلَى</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">اللَّهِ زُلْفَىٰ﴾</span> وَيَقُولُ اللَّهُ عَنْهُمْ:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿وَيَعْبُدُونَ مِنْ دُونِ اللَّهِ مَا لَا يَضُرُّهُمْ وَلَا</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">يَنْفَعُهُمْ وَيَقُولُونَ هَٰؤُلَاءِ شُفَعَاؤُنَا عِنْدَ اللَّهِ﴾</span> <span class="ref">[يونس: ١٨]،</span></p></div></div>
+<h3 class="sub" id="anwa-syafaah" lang="ar">أَنْوَاعُ الشَّفَاعَةِ وَشُرُوطُهَا</h3>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>ثُمَّ بَيَّنَ الْإِمَامُ</strong> أَنَّ الشَّفَاعَةَ شَفَاعَتَانِ:</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الشَّفَاعَةُ الْأُولَى:</strong> مُثْبَتَةٌ وَهِيَ:</p></div><div class="ayat"><p class="ar" lang="ar">الَّتِي يَثْبُتُ نَفْعُهَا يَوْمَ الْقِيَامَةِ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>وَالشَّفَاعَةُ الثَّانِيَةُ:</strong> مَنْفِيَّةٌ وَهِيَ:</p></div><div class="ayat"><p class="ar" lang="ar">الَّتِي يَنْتَفِي نَفْعُهَا يَوْمَ الْقِيَامَةِ فَكُلُّ شَفَاعَةٍ لَمْ</p></div><div class="ayat"><p class="ar" lang="ar">تَتَوَفَّرْ فِيهَا شُرُوطُ الشَّفَاعَةِ وَلَوِ اخْتَلَّ شَرْطٌ وَاحِدٌ</p></div><div class="ayat"><p class="ar" lang="ar">فَهِيَ شَفَاعَةٌ مَنْفِيَّةٌ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الشَّرْطُ الْأَوَّلُ:</strong> الرِّضَا عَنِ الْمَشْفُوعِ فِيهِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَالْمُرَادُ بِالرِّضَا الرِّضَا الْعَامُّ؛</p></div><div class="ayat"><p class="ar" lang="ar">وَهُوَ: أَنْ يَكُونَ مُوَحِّدًا؛</p></div><div class="ayat"><p class="ar" lang="ar">لِأَنَّ الرِّضَا نَوْعَانِ:</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>النَّوْعُ الْأَوَّلُ:</strong> الرِّضَا الْعَامُّ وَهُوَ الَّذِي تَقَدَّمَ ذِكْرُهُ،</p></div><div class="ayat"><p class="ar" lang="ar">وَهُوَ شَرْطُ الشَّفَاعَةِ،</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>النَّوْعُ الثَّانِي:</strong> الرِّضَا الْخَاصُّ وَهَذَا النَّاسُ مُتَفَاوِتُونَ فِيهِ</p></div><div class="ayat"><p class="ar" lang="ar">عَلَى مَرَاتِبَ لَا يَعْلَمُهَا وَلَا يُحْصِيهَا إِلَّا اللَّهُ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الشَّرْطُ الثَّانِي:</strong> إِذْنُ اللَّهِ لِلشَّافِعِ أَنْ يَشْفَعَ لِلْمَشْفُوعِ</p></div><div class="ayat"><p class="ar" lang="ar">فِيهِ وَالْأَدِلَّةُ عَلَى هَذَيْنِ الشَّرْطَيْنِ قَوْلُهُ تَعَالَى:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿وَلَا يَشْفَعُونَ إِلَّا لِمَنِ ارْتَضَىٰ﴾</span> <span class="ref">[الأنبياء: ٢٨]،</span></p></div><div class="ayat"><p class="ar" lang="ar">وَقَوْلُهُ: <span class="q">﴿مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ﴾</span> <span class="ref">[البقرة: ٢٥٥]،</span></p></div><div class="ayat"><p class="ar" lang="ar">وَجَمَعَ اللَّهُ الشَّرْطَيْنِ فِي قَوْلِهِ تَعَالَى:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿وَكَمْ مِنْ مَلَكٍ فِي السَّمَاوَاتِ لَا تُغْنِي شَفَاعَتُهُمْ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">شَيْئًا إِلَّا مِنْ بَعْدِ أَنْ يَأْذَنَ اللَّهُ لِمَنْ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">يَشَاءُ وَيَرْضَىٰ﴾</span> <span class="ref">[النجم: ٢٦]،</span> وَالدَّلِيلُ عَلَى الشَّفَاعَةِ الْمَنْفِيَّةِ قَوْلُهُ</p></div><div class="ayat"><p class="ar" lang="ar">سُبْحَانَهُ: <span class="q">﴿مِنْ قَبْلِ أَنْ يَأْتِيَ يَوْمٌ لَا</span></p></div></div>
+<div class="hal" id="hal-11" data-kitab="11"><span dir="ltr">Hlm. 11</span><button type="button" class="hal__pdf" data-pdf="13" title="PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿بَيْعٌ فِيهِ وَلَا خُلَّةٌ وَلَا شَفَاعَةٌ﴾</span> <span class="ref">[البقرة: ٢٥٤]</span> أَمَّا</p></div><div class="ayat"><p class="ar" lang="ar">الدَّلِيلُ عَلَى الشَّفَاعَةِ الْمُثْبَتَةِ قَوْلُهُ تَعَالَى:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿وَلَا يَشْفَعُونَ إِلَّا لِمَنِ ارْتَضَىٰ﴾</span> <span class="ref">[الأنبياء: ٢٨]</span> أَيْ تَثْبُتُ</p></div><div class="ayat"><p class="ar" lang="ar">الشَّفَاعَةُ لِمَنْ رَضِيَ اللَّهُ عَنْهُ،</p></div><div class="ayat"><p class="ar" lang="ar">وَقَدْ بَيَّنَ الْإِمَامُ الْمُجَدِّدُ أَنَّ الشَّفَاعَةَ الْمَنْفِيَّةَ هِيَ:</p></div><div class="ayat"><p class="ar" lang="ar">أَنْ يَطْلُبَ مِنْ غَيْرِ اللَّهِ مَا لَا يَقْدِرُ</p></div><div class="ayat"><p class="ar" lang="ar">عَلَيْهِ إِلَّا اللَّهُ وَهَذِهِ هِيَ الشَّفَاعَةُ الشِّرْكِيَّةُ؛</p></div><div class="ayat"><p class="ar" lang="ar">لِأَنَّ ضَابِطَ الشِّرْكِ هُوَ:</p></div><div class="ayat"><p class="ar" lang="ar">تَسْوِيَةُ غَيْرِ اللَّهِ بِاللَّهِ فِي شَيْءٍ مِنْ خَصَائِصِ</p></div><div class="ayat"><p class="ar" lang="ar">اللَّهِ، فَمَنْ طَلَبَ مَا لَا يَقْدِرُ عَلَيْهِ إِلَّا</p></div><div class="ayat"><p class="ar" lang="ar">اللَّهُ مِنْ غَيْرِ اللَّهِ،</p></div><div class="ayat"><p class="ar" lang="ar">فَقَدْ سَوَّاهُ بِاللَّهِ فِي شَيْءٍ مِنْ خَصَائِصِهِ سُبْحَانَهُ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">ثُمَّ إِنَّ لِلشَّفَاعَةِ أَطْرَافًا ثَلَاثَةً:</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الطَّرَفُ الْأَوَّلُ:</strong> الشَّافِعُ وَهُمُ الْأَنْبِيَاءُ وَالصَّالِحُونَ وَالْمَلَائِكَةُ وَمِنَ</p></div><div class="ayat"><p class="ar" lang="ar">الشَّافِعِينَ رَسُولُ اللَّهِ ﷺ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الطَّرَفُ الثَّانِي:</strong> الْمَشْفُوعُ فِيهِ وَهُوَ الْعَبْدُ الَّذِي يُشْفَعُ فِيهِ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>وَالطَّرَفُ الثَّالِثُ:</strong> الْمَشْفُوعُ إِلَيْهِ وَهُوَ اللَّهُ سُبْحَانَهُ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">فَإِنَّ اللَّهَ سُبْحَانَهُ إِذَا أَرَادَ أَنْ يَغْفِرَ لِأَحَدٍ</p></div><div class="ayat"><p class="ar" lang="ar">فَقَدْ لَا يَغْفِرُ لَهُ وَلَا يُدْخِلُهُ الْجَنَّةَ إِلَّا</p></div><div class="ayat"><p class="ar" lang="ar">بَعْدَ شَفَاعَةِ رَسُولِ اللَّهِ ﷺ مَثَلًا،</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>فَفِي هَذَا الْمِثَالِ:</strong> الشَّافِعُ:</p></div><div class="ayat"><p class="ar" lang="ar">رَسُولُ اللَّهِ ﷺ</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>وَالْمَشْفُوعُ إِلَيْهِ:</strong> اللَّهُ</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>وَالْمَشْفُوعُ فِيهِ:</strong> هُوَ الرَّجُلُ الْمُشَارُ إِلَيْهِ فِي الْمِثَالِ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>فَإِنْ قِيلَ:</strong> لِمَاذَا لَا يُدْخِلُ اللَّهُ الرَّجُلَ الْجَنَّةَ</p></div><div class="ayat"><p class="ar" lang="ar">مُبَاشَرَةً وَإِنَّمَا بَعْدَ الشَّفَاعَةِ؟</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>فَيُقَالُ:</strong> لِحِكْمَةٍ عَظِيمَةٍ وَهِيَ:</p></div><div class="ayat"><p class="ar" lang="ar">إِظْهَارُ مَنْزِلَةِ وَمَكَانَةِ الشَّافِعِ عِنْدَ اللَّهِ فَفِيهَا إِكْرَامٌ</p></div><div class="ayat"><p class="ar" lang="ar">لَهُ؛ لِذَا سَمَّى اللَّهُ شَفَاعَةَ نَبِيِّنَا مُحَمَّدٍ ﷺ</p></div><div class="ayat"><p class="ar" lang="ar">الشَّفَاعَةَ الْعُظْمَى بِالْمَقَامِ الْمَحْمُودِ قَالَ:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿عَسَىٰ أَنْ يَبْعَثَكَ رَبُّكَ مَقَامًا مَحْمُودًا﴾</span> <span class="ref">[الإسراء: ٧٩]</span></p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">ذَكَرَ هَذِهِ التَّفْصِيلَاتِ الْإِمَامُ مُحَمَّدُ بْنُ عَبْدِ الْوَهَّابِ</p></div><div class="ayat"><p class="ar" lang="ar">جَوَابًا عَنْ شُبْهَةِ مُشْرِكِي زَمَانِهِ لَمَّا قَالُوا:</p></div><div class="ayat"><p class="ar" lang="ar">مَا نَعْبُدُ الصَّالِحِينَ إِلَّا لِيَشْفَعُوا لَنَا.</p></div></div>
+<div class="hal" id="hal-12" data-kitab="12"><span dir="ltr">Hlm. 12</span><button type="button" class="hal__pdf" data-pdf="14" title="PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>فَخُلَاصَةُ الْجَوَابِ:</strong> أَنَّ هَذَا عَيْنُ فِعْلِ الْمُشْرِكِينَ الْأَوَّلِينَ،</p></div><div class="ayat"><p class="ar" lang="ar">فَكَمَا كَفَرُوا لِأَجْلِ شِرْكِهِمْ هَذَا فَإِنَّكُمْ تَكْفُرُونَ مِثْلَهُمْ.</p></div></div>
+<header class="bab" id="qaidah-3"><h2 class="bab__ar" lang="ar">الْقَاعِدَةُ الثَّالِثَةُ: لَا فَرْقَ بَيْنَ مَنْ عَبَدَ حَجَرًا أَوْ مَلَكًا أَوْ نَبِيًّا أَوْ صَالِحًا</h2></header>
+<div class="blk blk-nz"><div class="ayat"><p class="ar" lang="ar">قَالَ الْإِمَامُ الْمُجَدِّدُ مُحَمَّدُ بْنُ عَبْدِ الْوَهَّابِ رَحِمَهُ</p></div><div class="ayat"><p class="ar" lang="ar">اللَّهُ: (وَالْقَاعِدَةُ الثَّالِثَةُ: أَنَّ النَّبِيَّ ﷺ ظَهَرَ عَلَى</p></div><div class="ayat"><p class="ar" lang="ar">أُنَاسٍ مُتَفَرِّقِينَ فِي عِبَادَتِهِمْ مِنْهُمْ مَنْ يَعْبُدُ الْمَلَائِكَةَ.</p></div><div class="ayat"><p class="ar" lang="ar">وَمِنْهُمْ مَنْ يَعْبُدُ الْأَنْبِيَاءَ وَالصَّالِحِينَ.</p></div><div class="ayat"><p class="ar" lang="ar">وَمِنْهُمْ مَنْ يَعْبُدُ الْأَشْجَارَ وَالْأَحْجَارَ.</p></div><div class="ayat"><p class="ar" lang="ar">وَمِنْهُمْ مَنْ يَعْبُدُ الشَّمْسَ وَالْقَمَرَ.</p></div><div class="ayat"><p class="ar" lang="ar">وَقَاتَلَهُمْ رَسُولُ اللَّهِ ﷺ وَلَمْ يُفَرِّقْ بَيْنَهُمْ.</p></div><div class="ayat"><p class="ar" lang="ar">وَالدَّلِيلُ قَوْلُهُ تَعَالَى: <span class="q">﴿وَقَاتِلُوهُمْ حَتَّىٰ لَا تَكُونَ فِتْنَةٌ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">وَيَكُونَ الدِّينُ كُلُّهُ لِلَّهِ﴾</span> <span class="ref">[الأنفال: ٣٩]،</span></p></div><div class="ayat"><p class="ar" lang="ar">وَدَلِيلُ الشَّمْسِ وَالْقَمَرِ قَوْلُهُ تَعَالَى:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿وَمِنْ آيَاتِهِ اللَّيْلُ وَالنَّهَارُ وَالشَّمْسُ وَالْقَمَرُ لَا تَسْجُدُوا</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">لِلشَّمْسِ وَلَا لِلْقَمَرِ وَاسْجُدُوا لِلَّهِ الَّذِي خَلَقَهُنَّ إِنْ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">كُنْتُمْ إِيَّاهُ تَعْبُدُونَ﴾،</span> وَدَلِيلُ الْمَلَائِكَةِ قَوْلُهُ تَعَالَى:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿وَلَا يَأْمُرَكُمْ أَنْ تَتَّخِذُوا الْمَلَائِكَةَ وَالنَّبِيِّينَ أَرْبَابًا﴾،</span></p></div><div class="ayat"><p class="ar" lang="ar">وَدَلِيلُ الْأَنْبِيَاءِ قَوْلُهُ تَعَالَى:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿وَإِذْ قَالَ اللَّهُ يَا عِيسَى ابْنَ مَرْيَمَ أَأَنْتَ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">قُلْتَ لِلنَّاسِ اتَّخِذُونِي وَأُمِّيَ إِلَٰهَيْنِ مِنْ دُونِ اللَّهِ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">قَالَ سُبْحَانَكَ مَا يَكُونُ لِي أَنْ أَقُولَ مَا</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">لَيْسَ لِي بِحَقٍّ إِنْ كُنْتُ قُلْتُهُ فَقَدْ عَلِمْتَهُ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">تَعْلَمُ مَا فِي نَفْسِي وَلَا أَعْلَمُ مَا فِي</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">نَفْسِكَ إِنَّكَ أَنْتَ عَلَّامُ الْغُيُوبِ﴾.</span></p></div></div>
+<div class="blk blk-nz"><div class="ayat"><p class="ar" lang="ar">وَدَلِيلُ الصَّالِحِينَ قَوْلُهُ تَعَالَى:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿أُولَٰئِكَ الَّذِينَ يَدْعُونَ يَبْتَغُونَ إِلَىٰ رَبِّهِمُ الْوَسِيلَةَ أَيُّهُمْ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">أَقْرَبُ وَيَرْجُونَ رَحْمَتَهُ وَيَخَافُونَ عَذَابَهُ﴾،</span></p></div><div class="ayat"><p class="ar" lang="ar">وَدَلِيلُ الْأَشْجَارِ وَالْأَحْجَارِ قَوْلُهُ تَعَالَى:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿أَفَرَأَيْتُمُ اللَّاتَ وَالْعُزَّىٰ وَمَنَاةَ الثَّالِثَةَ الْأُخْرَىٰ﴾،</span></p></div><div class="ayat"><p class="ar" lang="ar">وَحَدِيثُ أَبِي وَاقِدٍ اللَّيْثِيِّ رَضِيَ اللَّهُ عَنْهُ قَالَ:</p></div><div class="ayat"><p class="ar" lang="ar">"خَرَجْنَا مَعَ النَّبِيِّ ﷺ إِلَى حُنَيْنٍ وَنَحْنُ حُدَثَاءُ</p></div><div class="ayat"><p class="ar" lang="ar">عَهْدٍ بِكُفْرٍ، وَلِلْمُشْرِكِينَ سِدْرَةٌ يَعْكُفُونَ عِنْدَهَا وَيَنُوطُونَ بِهَا</p></div><div class="ayat"><p class="ar" lang="ar">أَسْلِحَتَهُمْ يُقَالُ لَهَا ذَاتُ أَنْوَاطٍ.</p></div><div class="ayat"><p class="ar" lang="ar">فَمَرَرْنَا بِسِدْرَةٍ فَقُلْنَا: يَا رَسُولَ اللَّهِ اجْعَلْ لَنَا</p></div><div class="ayat"><p class="ar" lang="ar">ذَاتَ أَنْوَاطٍ، كَمَا لَهُمْ ذَاتُ أَنْوَاطٍ". الْحَدِيثَ.)</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">أَرَادَ الْمُشْرِكُونَ الْمُعَاصِرُونَ لِلْإِمَامِ مُحَمَّدِ بْنِ عَبْدِ الْوَهَّابِ</p></div><div class="ayat"><p class="ar" lang="ar">أَنْ يَخْرُجُوا بِفَرْقٍ بَيْنَهُمْ وَبَيْنَ الْمُشْرِكِينَ الْأَوَّلِيِّينَ لَمَّا</p></div><div class="ayat"><p class="ar" lang="ar">أَثْبَتَ الْإِمَامُ بِأَنَّهُمْ مُتَسَاوُونَ مَعَ الْكُفَّارِ الْأَوَّلِينَ فِي</p></div><div class="ayat"><p class="ar" lang="ar">الْقَاعِدَةِ الْأُولَى وَالْقَاعِدَةِ الثَّانِيَةِ،</p></div><div class="ayat"><p class="ar" lang="ar">فَكَأَنَّهُمْ قَالُوا: إِنَّ بَيْنَنَا وَبَيْنَ الْمُشْرِكِينَ الْأَوَّلِينَ فَرْقًا</p></div><div class="ayat"><p class="ar" lang="ar">وَهُوَ أَنَّ الْمُشْرِكِينَ الْأَوَّلِينَ كَانُوا يُشْرِكُونَ مَعَ اللَّهِ</p></div><div class="ayat"><p class="ar" lang="ar">غَيْرَ الصَّالِحِينَ كَالشَّمْسِ وَالْقَمَرِ وَالْأَشْجَارِ وَالْأَحْجَارِ،</p></div><div class="ayat"><p class="ar" lang="ar">أَمَا نَحْنُ فَنُشْرِكُ الصَّالِحِينَ فَحَسْبُ فَرَدَّ عَلَيْهِمُ الْإِمَامُ</p></div><div class="ayat"><p class="ar" lang="ar">بِهَذِهِ الْقَاعِدَةِ الثَّالِثَةِ، <strong>وَخُلَاصَةُ</strong> رَدِّهِ أَنَّهُ بَيَّنَ أَنَّ</p></div><div class="ayat"><p class="ar" lang="ar">قَوْلَهُمْ هَذَا مَرْدُودٌ مِنْ جِهَتَيْنِ:</p></div></div>
+<div class="hal" id="hal-13" data-kitab="13"><span dir="ltr">Hlm. 13</span><button type="button" class="hal__pdf" data-pdf="15" title="PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الْجِهَةُ الْأُولَى:</strong> الدَّلِيلُ الْعَامُّ وَهُوَ أَنَّ كُلَّ مَنْ</p></div><div class="ayat"><p class="ar" lang="ar">أَشْرَكَ غَيْرَ اللَّهِ مَعَ اللَّهِ فَقَدْ وَقَعَ فِي</p></div><div class="ayat"><p class="ar" lang="ar">الشِّرْكِ الْأَكْبَرِ سَوَاءٌ كَانَ مَنْ أَشْرَكَ بِهِ صَالِحًا</p></div><div class="ayat"><p class="ar" lang="ar">أَوْ طَالِحًا أَوْ لَا صَالِحًا وَلَا طَالِحًا كَالْأَشْجَارِ</p></div><div class="ayat"><p class="ar" lang="ar">وَالْأَحْجَارِ وَاسْتَدَلَّ بِقَوْلِهِ تَعَالَى:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿وَقَاتِلُوهُمْ حَتَّىٰ لَا تَكُونَ فِتْنَةٌ وَيَكُونَ الدِّينُ كُلُّهُ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">لِلَّهِ﴾</span> <span class="ref">[الأنفال: ٣٩]</span> فَقَوْلُهُ <span class="q">﴿وَيَكُونَ الدِّينُ كُلُّهُ لِلَّهِ﴾</span> أَيْ:</p></div><div class="ayat"><p class="ar" lang="ar">لَا يَكُونُ أَحَدٌ مَعَهُ أَيًّا كَانَ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الْجِهَةُ الثَّانِيَةُ:</strong> الدَّلِيلُ التَّفْصِيلِيُّ بِأَنْ ذَكَرَ وَعَدَّدَ الْمَعْبُودَاتِ</p></div><div class="ayat"><p class="ar" lang="ar">الَّتِي كَانَتْ عِنْدَ كُفَّارِ قُرَيْشٍ وَمِنْهَا عِبَادَةُ الصَّالِحِينَ</p></div><div class="ayat"><p class="ar" lang="ar">مِنَ الْمَلَائِكَةِ وَالنَّبِيِّينَ كَمَا قَالَ سُبْحَانَهُ:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿وَلَا يَأْمُرَكُمْ أَنْ تَتَّخِذُوا الْمَلَائِكَةَ وَالنَّبِيِّينَ أَرْبَابًا أَيَأْمُرُكُمْ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">بِالْكُفْرِ بَعْدَ إِذْ أَنْتُمْ مُسْلِمُونَ﴾</span> <span class="ref">[آل عمران: ٨٠]</span> فَهَذَا دَلِيلٌ</p></div><div class="ayat"><p class="ar" lang="ar">عَلَى أَنَّهُمْ كَانُوا يَعْبُدُونَ الصَّالِحِينَ،</p></div><div class="ayat"><p class="ar" lang="ar">خِلَافًا لِمَا يَقُولُهُ الْمُشْرِكُونَ الْمُعَاصِرُونَ لِلْإِمَامِ مُحَمَّدِ بْنِ</p></div><div class="ayat"><p class="ar" lang="ar">عَبْدِ الْوَهَّابِ، ثُمَّ ذَكَرَ الْأَدِلَّةَ فِي عِبَادَةِ الشَّمْسِ وَالْقَمَرِ،</p></div></div>
+<h3 class="sub" id="mabudat" lang="ar">الْمَعْبُودَاتُ مِنْ دُونِ اللَّهِ ثَلَاثَةُ أَقْسَامٍ</h3>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">لِذَا بَيَّنَ الْإِمَامُ الْمُصَنِّفُ فِي كِتَابِهِ كَشْفِ الشُّبُهَاتِ</p></div><div class="ayat"><p class="ar" lang="ar">أَنَّ الْمَعْبُودَاتِ –مِنْ دُونِ اللَّهِ – ثَلَاثَةٌ:</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الْأَوَّلُ:</strong> الصَّالِحُونَ كَالْمَلَائِكَةِ وَالنَّبِيِّينَ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الثَّانِي:</strong> الطَّالِحُونَ كَالْبَدَوِيِّ مَثَلًا،</p></div><div class="ayat"><p class="ar" lang="ar">فَلَا يُعْرَفُ عَنْهُ إِلَّا أَنَّهُ دَخَلَ الْمَسْجِدَ يَوْمَ</p></div><div class="ayat"><p class="ar" lang="ar">الْجُمُعَةِ فَبَالَ فِيهِ ثُمَّ خَرَجَ،</p></div><div class="ayat"><p class="ar" lang="ar">وَمَعَ ذَلِكَ عَبَدَهُ الْمُشْرِكُونَ الْمُتَأَخِّرُونَ.</p></div><div class="ayat"><p class="ar" lang="ar">ذَكَرَهُ السَّخَاوِيُّ عَنْ أَبِي حَيَّانَ كَمَا نَقَلَهُ الْإِمَامُ</p></div><div class="ayat"><p class="ar" lang="ar">عَبْدُ الرَّحْمَنِ بْنُ حَسَنٍ فِي قُرَّةِ عُيُونِ الْمُوَحِّدِينَ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الثَّالِثُ:</strong> مَا لَا يُنْسَبُ لَا إِلَى صَلَاحٍ وَلَا</p></div><div class="ayat"><p class="ar" lang="ar">إِلَى فَسَادٍ كَالشَّمْسِ وَالْقَمَرِ وَالْحَجَرِ وَالشَّجَرِ.</p></div></div>
+<header class="bab" id="qaidah-4"><h2 class="bab__ar" lang="ar">الْقَاعِدَةُ الرَّابِعَةُ: مُشْرِكُو زَمَانِنَا أَغْلَظُ شِرْكًا مِنَ الْأَوَّلِينَ</h2></header>
+<div class="blk blk-nz"><div class="ayat"><p class="ar" lang="ar">قَالَ الْإِمَامُ الْمُجَدِّدُ مُحَمَّدُ بْنُ عَبْدِ الْوَهَّابِ رَحِمَهُ</p></div><div class="ayat"><p class="ar" lang="ar">اللَّهُ: (الْقَاعِدَةُ الرَّابِعَةُ: أَنَّ مُشْرِكِي زَمَانِنَا أَغْلَظُ شِرْكًا</p></div><div class="ayat"><p class="ar" lang="ar">مِنَ الْأَوَّلِينَ، لِأَنَّ الْأَوَّلِينَ يُشْرِكُونَ فِي الرَّخَاءِ وَيُخْلِصُونَ</p></div><div class="ayat"><p class="ar" lang="ar">فِي الشِّدَّةِ، وَمُشْرِكُو زَمَانِنَا شِرْكُهُمْ دَائِمًا فِي الرَّخَاءِ وَالشِّدَّةِ.</p></div></div>
+<div class="blk blk-nz"><div class="ayat"><p class="ar" lang="ar">وَالدَّلِيلُ قَوْلُهُ تَعَالَى: <span class="q">﴿فَإِذَا رَكِبُوا فِي الْفُلْكِ دَعَوُا</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">اللَّهَ مُخْلِصِينَ لَهُ الدِّينَ فَلَمَّا نَجَّاهُمْ إِلَى الْبَرِّ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">إِذَا هُمْ يُشْرِكُونَ﴾</span> <span class="ref">[العنكبوت: ٦٥]</span> تَمَّتْ وَصَلَّى اللَّهُ عَلَى</p></div><div class="ayat"><p class="ar" lang="ar">مُحَمَّدٍ وَآلِهِ وَصَحْبِهِ وَسَلَّمَ.)</p></div></div>
+<div class="hal" id="hal-14" data-kitab="14"><span dir="ltr">Hlm. 14</span><button type="button" class="hal__pdf" data-pdf="16" title="PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">لَمَّا اسْتَطَاعَ الْإِمَامُ أَنْ يُبَيِّنَ أَنَّ الْمُشْرِكِينَ الْمُتَأَخِّرِينَ</p></div><div class="ayat"><p class="ar" lang="ar">مِثْلُ الْمُشْرِكِينَ الْأَوَّلِينَ، فَإِذَا كَفَرَ الْأَوَّلُونَ بِشِرْكِهِمْ فَكَذَلِكَ</p></div><div class="ayat"><p class="ar" lang="ar">يَكْفُرُ الْمُتَأَخِّرُونَ بِشِرْكِهِمْ أَرَادَ أَنْ يُجْهِزَ عَلَى الْمُشْرِكِينَ</p></div><div class="ayat"><p class="ar" lang="ar">الْمُتَأَخِّرِينَ فِي هَذِهِ الْقَاعِدَةِ الرَّابِعَةِ بِأَنْ يُبَيِّنَ أَنَّهُمْ</p></div><div class="ayat"><p class="ar" lang="ar">أَشَدُّ وَأَغْلَظُ شِرْكًا مِنَ الْمُشْرِكِينَ الْأَوَّلِينَ؛</p></div><div class="ayat"><p class="ar" lang="ar">وَذَلِكَ أَنَّ الْمُشْرِكِينَ الْأَوَّلِينَ يُشْرِكُونَ فِي الرَّخَاءِ دُونَ</p></div><div class="ayat"><p class="ar" lang="ar">الشِّدَّةِ كَمَا قَالَ تَعَالَى:</p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">﴿فَإِذَا رَكِبُوا فِي الْفُلْكِ دَعَوُا اللَّهَ مُخْلِصِينَ لَهُ</span></p></div><div class="ayat"><p class="ar" lang="ar"><span class="q">الدِّينَ فَلَمَّا نَجَّاهُمْ إِلَى الْبَرِّ إِذَا هُمْ يُشْرِكُونَ﴾</span> <span class="ref">[العنكبوت: ٦٥]</span></p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">أَمَّا الْمُتَأَخِّرُونَ فَكَانُوا يُشْرِكُونَ فِي الرَّخَاءِ وَالشِّدَّةِ،</p></div><div class="ayat"><p class="ar" lang="ar">بَلْ إِنَّهُمْ يَزْدَادُونَ شِرْكًا فِي الشِّدَّةِ فَهُمْ بِهَذَا</p></div><div class="ayat"><p class="ar" lang="ar">أَغْلَظُ شِرْكًا مِنَ الْأَوَّلِينَ فَهُمْ أَوْلَى بِالتَّكْفِيرِ لِأَجْلِ</p></div><div class="ayat"><p class="ar" lang="ar">الشِّرْكِ مِنَ الْأَوَّلِينَ،</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">وَهَذَا الَّذِي ذَكَرَهُ الْإِمَامُ مُحَمَّدُ بْنُ عَبْدِ الْوَهَّابِ</p></div><div class="ayat"><p class="ar" lang="ar">هُوَ أَحَدُ الْأَوْجُهِ فِي بَيَانِ أَنَّ الْمُشْرِكِينَ الْمُتَأَخِّرِينَ</p></div><div class="ayat"><p class="ar" lang="ar">أَغْلَظُ شِرْكًا مِنَ الْأَوَّلِينَ،</p></div></div>
+<h3 class="sub" id="khamsah-aujuh" lang="ar">خَمْسَةُ أَوْجُهٍ تُوَضِّحُ أَنَّ شِرْكَ الْمُتَأَخِّرِينَ أَغْلَظُ مِنْ شِرْكِ الْأَوَّلِينَ</h3>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">وَقَدْ دَلَّتْ خَمْسَةُ أَوْجُهٍ عَلَى أَنَّ <strong>شِرْكَ الْمُتَأَخِّرِينَ</strong></p></div><div class="ayat"><p class="ar" lang="ar"><strong>أَغْلَظُ مِنَ الْأَوَّلِينَ:</strong></p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الْوَجْهُ الْأَوَّلُ:</strong> مَا ذَكَرَهُ الْإِمَامُ فِي الْقَاعِدَةِ الرَّابِعَةِ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الْوَجْهُ الثَّانِي:</strong> أَنَّ الْمُشْرِكِينَ الْمُتَأَخِّرِينَ يُشْرِكُونَ حَتَّى بِالطَّالِحِينَ</p></div><div class="ayat"><p class="ar" lang="ar">وَالْفَاسِدِينَ كَمَا أَشْرَكُوا بِالْبَدَوِيِّ،</p></div><div class="ayat"><p class="ar" lang="ar">وَقَدْ ذَكَرَ هَذَا الْوَجْهَ الْإِمَامُ عَبْدُ الرَّحْمَنِ بْنُ</p></div><div class="ayat"><p class="ar" lang="ar">حَسَنٍ فِي كِتَابِهِ قُرَّةِ عُيُونِ الْمُوَحِّدِينَ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الْوَجْهُ الثَّالِثُ:</strong> أَنَّ الْمُشْرِكِينَ الْمُتَأَخِّرِينَ لَا يَعْرِفُونَ مَعْنَى</p></div><div class="ayat"><p class="ar" lang="ar">لَا إِلَهَ إِلَّا اللَّهُ بِخِلَافِ الْأَوَّلِينَ لِذَا لَمَّا</p></div><div class="ayat"><p class="ar" lang="ar">عَرَفَ مَعْنَاهَا الْأَوَّلُونَ أَبَوْا أَنْ يَقُولُوهَا بِخِلَافِ الْمُتَأَخِّرِينَ</p></div><div class="ayat"><p class="ar" lang="ar">يُخَالِفُونَهَا وَيَقُولُونَهَا فَهُمْ لَا يَعْرِفُونَ مَعْنَاهَا.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الْوَجْهُ الرَّابِعُ:</strong> أَنَّ مِنَ الْمُشْرِكِينَ الْمُتَأَخِّرِينَ مَنْ يُشْرِكُ</p></div><div class="ayat"><p class="ar" lang="ar">فِي تَوْحِيدِ الرُّبُوبِيَّةِ كَغُلَاةِ الصُّوفِيَّةِ وَالرَّافِضَةِ بِخِلَافِ الْمُشْرِكِينَ</p></div><div class="ayat"><p class="ar" lang="ar">الْأَوَّلِينَ فَقَدْ كَانُوا يُقِرُّونَ بِتَوْحِيدِ الرُّبُوبِيَّةِ وَقَدْ ذَكَرَ</p></div><div class="ayat"><p class="ar" lang="ar">هَذَا الْوَجْهَ الشَّيْخُ عَبْدُ الرَّحْمَنِ بْنُ حَسَنٍ فِي</p></div><div class="ayat"><p class="ar" lang="ar">قُرَّةِ عُيُونِ الْمُوَحِّدِينَ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar"><strong>الْوَجْهُ الْخَامِسُ:</strong> أَنَّ الْمُشْرِكِينَ الْأَوَّلِينَ يُقِرُّونَ بِالْأَسْمَاءِ كُلِّهَا</p></div><div class="ayat"><p class="ar" lang="ar">إِلَّا اسْمَ الرَّحْمَنِ أَشَارَ إِلَى هَذَا ابْنُ كَثِيرٍ</p></div><div class="ayat"><p class="ar" lang="ar">فِي تَفْسِيرِهِ، وَذَكَرَهُ الشَّيْخُ سُلَيْمَانُ بْنُ عَبْدِ اللَّهِ</p></div><div class="ayat"><p class="ar" lang="ar">فِي مُقَدِّمَةِ تَيْسِيرِ الْعَزِيزِ الْحَمِيدِ،</p></div><div class="ayat"><p class="ar" lang="ar">وَالدَّلِيلُ عَلَى ذَلِكَ أَنَّهُمْ</p></div></div>
+<div class="hal" id="hal-15" data-kitab="15"><span dir="ltr">Hlm. 15</span><button type="button" class="hal__pdf" data-pdf="17" title="PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">أَنْكَرُوا اسْمَ الرَّحْمَنِ فَأَنْكَرَ اللَّهُ عَلَيْهِمْ،</p></div><div class="ayat"><p class="ar" lang="ar">وَلَوْ أَنْكَرُوا غَيْرَهُ لَأَنْكَرَ اللَّهُ عَلَيْهِمْ فَلَمَّا لَمْ</p></div><div class="ayat"><p class="ar" lang="ar">يُنْكِرِ اللَّهُ عَلَيْهِمْ غَيْرَ إِنْكَارِهِمْ لِاسْمِ الرَّحْمَنِ دَلَّ</p></div><div class="ayat"><p class="ar" lang="ar">هَذَا عَلَى أَنَّهُمْ مَقْرُونٌ بِبَقِيَّةِ الْأَسْمَاءِ،</p></div><div class="ayat"><p class="ar" lang="ar">أَمَّا الصِّفَاتُ فَقَدْ كَانُوا مُقِرِّينَ بِهَا قَالَ ابْنُ</p></div><div class="ayat"><p class="ar" lang="ar">تَيْمِيَةَ فِي الْفَتْوَى الْحَمَوِيَّةِ:</p></div><div class="ayat"><p class="ar" lang="ar"><strong>"بِخِلَافِ الصِّفَاتِ فَإِنَّهُ لَمْ يُنْكِرْ شَيْئًا مِنْهَا أَحَدٌ</strong></p></div><div class="ayat"><p class="ar" lang="ar"><strong>مِنَ الْعَرَبِ"،</strong> وَكَذَلِكَ بَيَّنَ هَذَا ابْنُ الْقَيِّمِ فِي</p></div><div class="ayat"><p class="ar" lang="ar">كِتَابِهِ (مَدَارِجِ السَّالِكِينَ)، هَذَا بِخِلَافِ الْمُشْرِكِينَ الْمُتَأَخِّرِينَ فَمِنْهُمْ</p></div><div class="ayat"><p class="ar" lang="ar">مَنْ أَنْكَرَ الْأَسْمَاءَ كُلَّهَا وَمِنْهُمْ أَنْكَرَ الصِّفَاتِ كُلَّهَا أَوْ بَعْضَهَا.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">إِذَا تَبَيَّنَ هَذَا تَبَيَّنَ أَنَّ الْمُشْرِكِينَ الْمُتَأَخِّرِينَ أَغْلَظُ</p></div><div class="ayat"><p class="ar" lang="ar">وَأَشَدُّ شِرْكًا وَتَبَيَّنَتْ غُرْبَةُ الدِّينِ وَكَيْفَ أَنَّ كَثِيرًا</p></div><div class="ayat"><p class="ar" lang="ar">مِنَ الْمُسْلِمِينَ لَا يَعْرِفُ الْأَصْلَ وَالْأَسَاسَ الَّذِي مِنْ</p></div><div class="ayat"><p class="ar" lang="ar">أَجْلِهِ بُعِثَ الْأَنْبِيَاءُ وَالْمُرْسَلُونَ وَهُوَ تَوْحِيدُ اللَّهِ.</p></div></div>
+<div class="blk blk-p"><div class="ayat"><p class="ar" lang="ar">وَبِهَذَا نَنْتَهِي بِحَمْدِ اللَّهِ مِنَ التَّعْلِيقِ عَلَى الْقَوَاعِدِ الْأَرْبَعِ.</p></div></div>
+<div class="blk blk-c"><div class="ayat"><p class="ar" lang="ar">وَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ</p></div></div>
+<div class="hal" id="hal-16" data-kitab="16"><span dir="ltr">Hlm. 16</span><button type="button" class="hal__pdf" data-pdf="18" title="PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button></div>
+  </div>
+</section>
+
+<button type="button" id="btn-legend" class="fab fab--legend" aria-haspopup="dialog" aria-controls="legend-modal" title="دليل الألوان">?</button>
+<button type="button" id="btn-toc" class="fab fab--toc" aria-haspopup="dialog" aria-controls="fihris-modal" title="الفهرس">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="14" y2="18"/></svg>
+</button>
+<script>
+(function () {
+  var toc = document.getElementById('fihris');
+  var btn = document.getElementById('toc-toggle');
+  if (toc && btn) {
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('data-open') !== '1';
+      var ds = toc.querySelectorAll('details');
+      for (var i = 0; i < ds.length; i++) ds[i].open = open;
+      btn.setAttribute('data-open', open ? '1' : '0');
+      btn.textContent = open ? 'إغلاق الكل' : 'فتح الكل';
+    });
+  }
+
+  function wireModal(openBtnId, dialogId) {
+    var openBtn = document.getElementById(openBtnId);
+    var dlg = document.getElementById(dialogId);
+    if (!openBtn || !dlg) return;
+    openBtn.addEventListener('click', function () { dlg.showModal(); });
+    var closers = dlg.querySelectorAll('[data-close]');
+    for (var i = 0; i < closers.length; i++) {
+      closers[i].addEventListener('click', function () { dlg.close(); });
+    }
+    dlg.addEventListener('click', function (e) {
+      var r = dlg.getBoundingClientRect();
+      var inside = e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom;
+      if (!inside) dlg.close();
+    });
+  }
+  wireModal('btn-legend', 'legend-modal');
+  wireModal('btn-toc', 'fihris-modal');
+
+  var jumpLinks = document.querySelectorAll('#fihris a[href^="#"]');
+  var fihrisDlg = document.getElementById('fihris-modal');
+  for (var j = 0; j < jumpLinks.length; j++) {
+    jumpLinks[j].addEventListener('click', function () {
+      if (fihrisDlg) fihrisDlg.close();
+    });
+  }
+})();
+</script>
+<script>
+(function () {
+  var crumb = document.getElementById('crumb-bar');
+  if (!crumb) return;
+  var pathEl = crumb.querySelector('.crumb__path');
+  var pageEl = crumb.querySelector('.crumb__page');
+
+  var all = Array.prototype.slice.call(document.querySelectorAll('h2.bab__ar'));
+  var hals = Array.prototype.slice.call(document.querySelectorAll('.hal'));
+
+  function label(el) {
+    var next = el.nextElementSibling;
+    if (next && next.classList && next.classList.contains('bab__id')) return next.textContent.trim();
+    return el.textContent.trim();
+  }
+  function pageOf(el) {
+    var span = el.querySelector('span');
+    if (!span) return null;
+    var m = span.textContent.match(/Hlm\.\s*(\d+)/);
+    return m ? m[1] : null;
+  }
+
+  function update() {
+    var y = window.scrollY + 96;
+    var cur = null;
+    for (var i = 0; i < all.length; i++) {
+      var top = all[i].getBoundingClientRect().top + window.scrollY;
+      if (top > y) break;
+      cur = all[i];
+    }
+    if (!cur) { crumb.classList.remove('crumb--visible'); return; }
+    crumb.classList.add('crumb--visible');
+    pathEl.textContent = label(cur);
+
+    var curPage = null;
+    for (var j = 0; j < hals.length; j++) {
+      var htop = hals[j].getBoundingClientRect().top + window.scrollY;
+      if (htop >= y) { curPage = pageOf(hals[j]); break; }
+    }
+    if (curPage === null && hals.length) curPage = pageOf(hals[hals.length - 1]);
+    pageEl.textContent = curPage ? ('Hlm. ' + curPage) : '';
+  }
+
+  var ticking = false;
+  window.addEventListener('scroll', function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(function () { update(); ticking = false; }); }
+  }, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+<script>window.PDFPANEL={src:"شرح-متن-القواعد-الأربع-د.-عبدالعزيز-بن-ريس-الريس.pdf"};</script>
+<script src="../../assets/pdfpanel.js?v=7"></script>
+<script src="../../assets/halaman.js?v=31"></script>
+<script>window.PENGATURAN={collapse:true};</script>
+<script src="../../assets/pengaturan.js?v=10"></script>
+</body>
+</html>
