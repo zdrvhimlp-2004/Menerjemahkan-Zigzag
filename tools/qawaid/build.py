@@ -14,12 +14,16 @@ MAXW = 8
 FIXES = json.load(open(os.path.join(HERE, 'fixes.json'), encoding='utf-8'))
 MARK = re.compile(r'‡(\d+)‡')
 
-def tandai(w):
-    m = MARK.search(w)
-    e = html.escape(MARK.sub('', w), quote=False)
-    if not m: return e
-    old, new = FIXES[int(m.group(1)) - 1]
-    return '<span class="fix" role="button" tabindex="0" data-lama="%s">%s</span>' % (html.escape(old), e)
+def lencana(line):
+    """tombol kecil di pojok kanan atas baris yang memuat kata yang diperbaiki"""
+    ids = []
+    for w, _ in line:
+        for n in MARK.findall(w):
+            if int(n) not in ids: ids.append(int(n))
+    if not ids: return ''
+    data = json.dumps([FIXES[n - 1] for n in ids], ensure_ascii=False)
+    return '<button type="button" class="fix" data-fix="%s" aria-label="Teks ini diperbaiki"></button>' % html.escape(data)
+
 INLINE = re.compile(r'\{[^}]*\}?|«[^»]*»?|\*\*.*?\*\*|\[[^\]]*\]\.?|[^\s{«*\[]+|\S')
 
 def tokens(s):
@@ -61,13 +65,13 @@ def render(line):
         else: runs.append((k, [w]))
     out = []
     for k, ws in runs:
-        t = ' '.join(tandai(w) for w in ws)
+        t = html.escape(MARK.sub('', ' '.join(ws)), quote=False)
         t = re.sub(r'(https?://\S+)', r'<a href="\1" dir="ltr">\1</a>', t)
         out.append({'q': '<span class="q">%s</span>', 'h': '<span class="h">%s</span>', 'b': '<strong>%s</strong>',
                     'ref': '<span class="ref">%s</span>'}.get(k, '%s') % t)
     return ' '.join(out)
 
-def ayat(x): return '<div class="ayat"><p class="ar" lang="ar">%s</p></div>' % x
+def ayat(x, b=''): return '<div class="ayat%s">%s<p class="ar" lang="ar">%s</p></div>' % (' has-fix' if b else '', b, x)
 
 body, toc, page = [], [], 0
 def marker():
@@ -89,7 +93,7 @@ for raw in open(os.path.join(HERE, 'data.txt'), encoding='utf-8'):
             toc[-1][3].append((hid, title, page))
             body.append('<h3 class="sub" id="%s" lang="ar">%s</h3>' % (hid, title))
         continue
-    inner = ''.join(ayat(render(l)) for l in lines(tokens(rest)))
+    inner = ''.join(ayat(render(l), lencana(l)) for l in lines(tokens(rest)))
     cls = {'p:': 'blk blk-p', 'li:': 'blk blk-li', 'matn:': 'blk blk-nz', 'fn:': 'blk blk-fn', 'c:': 'blk blk-c'}[kind]
     body.append('<div class="%s">%s</div>' % (cls, inner))
 body.append(marker())
@@ -106,7 +110,10 @@ head = re.sub(r'<title>.*?</title>', '<title>شرح القواعد الأربع 
 head = head.replace('</style>', '  .blk-c { text-align: center; }\n  .blk-fn { border-top: 1px solid var(--border); margin-top: 1.2rem; }\n'
                     '  .blk-fn .ayat .ar { font-size: clamp(1.1rem, 0.9rem + 1vw, 1.45rem); color: var(--muted); }\n'
                     '  .ayat .ar a { font-size: 0.6em; overflow-wrap: anywhere; color: var(--muted); }\n</style>', 1)
-head = head.replace('</style>', '''  .fix { text-decoration: underline wavy #d9480f; text-decoration-thickness: 1.5px; text-underline-offset: 0.35em; cursor: pointer; }
+head = head.replace('</style>', '''  .ayat.has-fix { position: relative; padding-top: 1.5rem; }
+  .fix { position: absolute; top: 0; right: 0; width: 1.5rem; height: 1.5rem; border: none; border-radius: 999px; background: #d9480f; color: #fff; font: 600 0.8rem/1 sans-serif; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .fix::before { content: "\\270E"; }
+  .legend .fix { position: static; flex: 0 0 auto; }
   .fix-tip { position: absolute; z-index: 40; max-width: min(300px, 90vw); direction: ltr; text-align: center; background: var(--card); color: var(--ar-color); border: 1px solid #d9480f; border-radius: 10px; padding: 0.5rem 0.8rem; font-size: 0.85rem; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
   .fix-tip b { display: block; }
   .fix-tip span { font-family: 'Amiri', serif; font-size: 1.2rem; direction: rtl; unicode-bidi: isolate; }
@@ -114,7 +121,7 @@ head = head.replace('</style>', '''  .fix { text-decoration: underline wavy #d94
 tail = tpl[tpl.index('<button type="button" id="btn-legend"'):].replace('../../../../assets/', '../../assets/')
 tail = tail.replace('src:"علم اللغة 3.pdf"', 'src:"%s"' % PDF)
 sw = lambda c, t: '<li><span class="sw %s" lang="ar">%s</span></li>' % (c, t)
-legend = ''.join([sw('sw--isi', 'الشَّرْحُ'), sw('sw--nz', 'الْمَتْنُ'), sw('q', 'آيَةٌ'), sw('h', 'حَدِيثٌ'), sw('sw--isi', '<strong>عُنْوَانٌ</strong>'), '<li><span class="sw"><span class="fix">مُصَحَّحٌ</span></span></li>'])
+legend = ''.join([sw('sw--isi', 'الشَّرْحُ'), sw('sw--nz', 'الْمَتْنُ'), sw('q', 'آيَةٌ'), sw('h', 'حَدِيثٌ'), sw('sw--isi', '<strong>عُنْوَانٌ</strong>'), '<li><span class="sw"><span class="fix"></span></span><span>Teks diperbaiki</span></li>'])
 page_html = head + '''<section class="isi">
   <div class="isi__wrap">
     <h1 class="isi__judul">شَرْحُ الْقَوَاعِدِ الْأَرْبَعِ</h1>
@@ -151,8 +158,15 @@ SKRIP = '''<script>
   function buka(el) {
     tutup();
     tip = document.createElement('div'); tip.className = 'fix-tip'; tip.setAttribute('role', 'status');
-    tip.innerHTML = '<b>Teks ini diperbaiki</b>Sebelumnya: <span lang="ar"></span>';
-    tip.querySelector('span').textContent = el.getAttribute('data-lama') || '(tidak ada, kata ini ditambahkan)';
+    tip.innerHTML = '<b>Teks ini diperbaiki</b>';
+    JSON.parse(el.getAttribute('data-fix')).forEach(function (f) {
+      var d = document.createElement('div');
+      d.innerHTML = '<span lang="ar"></span><br>Sebelumnya: <span lang="ar"></span>';
+      var sp = d.querySelectorAll('span');
+      sp[0].textContent = f[1];
+      sp[1].textContent = f[0] || '(tidak ada, kata ini ditambahkan)';
+      tip.appendChild(d);
+    });
     document.body.appendChild(tip);
     var r = el.getBoundingClientRect(), w = tip.offsetWidth;
     var x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), document.documentElement.clientWidth - w - 8);
@@ -162,12 +176,12 @@ SKRIP = '''<script>
     tip.style.top = (y + window.scrollY) + 'px';
   }
   function pilih(e) {
-    var el = e.target.closest && e.target.closest('.fix[data-lama]');
+    var el = e.target.closest && e.target.closest('.fix[data-fix]');
     if (el) { e.preventDefault(); e.stopPropagation(); buka(el); } else tutup();
   }
   document.addEventListener('click', pilih, true);
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') tutup(); else if (e.key === 'Enter' || e.key === ' ') { if (e.target.matches('.fix')) pilih(e); }
+    if (e.key === 'Escape') tutup();
   });
 })();
 </script>
