@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Bangun halaman transkrip Arab Syarh al-Qawa'id al-Arba'.
    python3 tools/qawaid/build.py   (CSS & skrip disalin dari halaman Versi 2 Ilmu Lughah 3)"""
-import os, re, html
+import os, re, html, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 DIR = os.path.join(ROOT, 'Data', 'Data Mengajar')
@@ -10,6 +10,16 @@ PDF = 'شرح-متن-القواعد-الأربع-د.-عبدالعزيز-بن-ر�
 OUT = os.path.join(DIR, 'شرح متن القواعد الأربع لعبدالعزيز الريس (1 - 16).html')
 AR = lambda n: str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
 MAXW = 8
+# kata yang diperbaiki ditandai ‡n‡ di data.txt; fixes.json[n-1] = [sebelum, sesudah]
+FIXES = json.load(open(os.path.join(HERE, 'fixes.json'), encoding='utf-8'))
+MARK = re.compile(r'‡(\d+)‡')
+
+def tandai(w):
+    m = MARK.search(w)
+    e = html.escape(MARK.sub('', w), quote=False)
+    if not m: return e
+    old, new = FIXES[int(m.group(1)) - 1]
+    return '<span class="fix" role="button" tabindex="0" data-lama="%s">%s</span>' % (html.escape(old), e)
 INLINE = re.compile(r'\{[^}]*\}?|«[^»]*»?|\*\*.*?\*\*|\[[^\]]*\]\.?|[^\s{«*\[]+|\S')
 
 def tokens(s):
@@ -51,7 +61,7 @@ def render(line):
         else: runs.append((k, [w]))
     out = []
     for k, ws in runs:
-        t = html.escape(' '.join(ws), quote=False)
+        t = ' '.join(tandai(w) for w in ws)
         t = re.sub(r'(https?://\S+)', r'<a href="\1" dir="ltr">\1</a>', t)
         out.append({'q': '<span class="q">%s</span>', 'h': '<span class="h">%s</span>', 'b': '<strong>%s</strong>',
                     'ref': '<span class="ref">%s</span>'}.get(k, '%s') % t)
@@ -96,10 +106,15 @@ head = re.sub(r'<title>.*?</title>', '<title>شرح القواعد الأربع 
 head = head.replace('</style>', '  .blk-c { text-align: center; }\n  .blk-fn { border-top: 1px solid var(--border); margin-top: 1.2rem; }\n'
                     '  .blk-fn .ayat .ar { font-size: clamp(1.1rem, 0.9rem + 1vw, 1.45rem); color: var(--muted); }\n'
                     '  .ayat .ar a { font-size: 0.6em; overflow-wrap: anywhere; color: var(--muted); }\n</style>', 1)
+head = head.replace('</style>', '''  .fix { text-decoration: underline wavy #d9480f; text-decoration-thickness: 1.5px; text-underline-offset: 0.35em; cursor: pointer; }
+  .fix-tip { position: absolute; z-index: 40; max-width: min(300px, 90vw); direction: ltr; text-align: center; background: var(--card); color: var(--ar-color); border: 1px solid #d9480f; border-radius: 10px; padding: 0.5rem 0.8rem; font-size: 0.85rem; box-shadow: 0 8px 24px rgba(0,0,0,0.25); }
+  .fix-tip b { display: block; }
+  .fix-tip span { font-family: 'Amiri', serif; font-size: 1.2rem; direction: rtl; unicode-bidi: isolate; }
+</style>''', 1)
 tail = tpl[tpl.index('<button type="button" id="btn-legend"'):].replace('../../../../assets/', '../../assets/')
 tail = tail.replace('src:"علم اللغة 3.pdf"', 'src:"%s"' % PDF)
 sw = lambda c, t: '<li><span class="sw %s" lang="ar">%s</span></li>' % (c, t)
-legend = ''.join([sw('sw--isi', 'الشَّرْحُ'), sw('sw--nz', 'الْمَتْنُ'), sw('q', 'آيَةٌ'), sw('h', 'حَدِيثٌ'), sw('sw--isi', '<strong>عُنْوَانٌ</strong>')])
+legend = ''.join([sw('sw--isi', 'الشَّرْحُ'), sw('sw--nz', 'الْمَتْنُ'), sw('q', 'آيَةٌ'), sw('h', 'حَدِيثٌ'), sw('sw--isi', '<strong>عُنْوَانٌ</strong>'), '<li><span class="sw"><span class="fix">مُصَحَّحٌ</span></span></li>'])
 page_html = head + '''<section class="isi">
   <div class="isi__wrap">
     <h1 class="isi__judul">شَرْحُ الْقَوَاعِدِ الْأَرْبَعِ</h1>
@@ -129,5 +144,34 @@ page_html = head + '''<section class="isi">
 </section>
 
 ''' % (AR(page), legend, '\n'.join(items), '\n'.join(body)) + tail
+SKRIP = '''<script>
+(function () {
+  var tip;
+  function tutup() { if (tip) { tip.remove(); tip = null; } }
+  function buka(el) {
+    tutup();
+    tip = document.createElement('div'); tip.className = 'fix-tip'; tip.setAttribute('role', 'status');
+    tip.innerHTML = '<b>Teks ini diperbaiki</b>Sebelumnya: <span lang="ar"></span>';
+    tip.querySelector('span').textContent = el.getAttribute('data-lama') || '(tidak ada, kata ini ditambahkan)';
+    document.body.appendChild(tip);
+    var r = el.getBoundingClientRect(), w = tip.offsetWidth;
+    var x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), document.documentElement.clientWidth - w - 8);
+    tip.style.left = (x + window.scrollX) + 'px';
+    var h = tip.offsetHeight, y = r.bottom + 6;
+    if (y + h > window.innerHeight - 8) y = r.top - h - 6;
+    tip.style.top = (y + window.scrollY) + 'px';
+  }
+  function pilih(e) {
+    var el = e.target.closest && e.target.closest('.fix[data-lama]');
+    if (el) { e.preventDefault(); e.stopPropagation(); buka(el); } else tutup();
+  }
+  document.addEventListener('click', pilih, true);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') tutup(); else if (e.key === 'Enter' || e.key === ' ') { if (e.target.matches('.fix')) pilih(e); }
+  });
+})();
+</script>
+'''
+page_html = page_html.replace('</body>', SKRIP + '</body>')
 open(OUT, 'w', encoding='utf-8').write(page_html)
 print(page, 'halaman,', len(toc), 'bab,', page_html.count('class="ayat"'), 'baris')
