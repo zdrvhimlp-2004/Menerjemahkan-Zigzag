@@ -5,7 +5,7 @@ import os, re, sys, html, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from decode import Book
 from ayat_mustawa1 import AYAT
-from halaman import tulis
+from halaman import tulis, penanda
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 DIR = os.path.join(ROOT, 'Data', 'Data Mengajar')
 PDF = 'الأذكار والآداب - المستوى الأول.pdf'
@@ -90,8 +90,7 @@ for p in range(FIRST, LAST + 1):
         i += 1
     assert not quran, (p, quran)
     flush()
-    body.append('<div class="hal" id="hal-%d" data-kitab="%d"><span><i class="hal__t">Hlm. </i>%d</span>'
-                '<button type="button" class="hal__pdf" data-pdf="%d" aria-label="Lihat PDF asli" title="Lihat PDF asli"></button></div>' % (p - 2, p - 2, p - 2, p))
+    body.append(penanda(p - 2, p))
     if p == FIRST:                                      # judul "المقدمة" ada di gambar hiasan
         cats.append(['muqaddimah', 'المُقَدِّمَةُ', p - 2, []])
         body.insert(0, '<header class="bab" id="muqaddimah"><h2 class="bab__ar" lang="ar">المُقَدِّمَةُ</h2></header>')

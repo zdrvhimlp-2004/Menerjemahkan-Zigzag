@@ -29,7 +29,8 @@ def warna(c):
     """merah tiap kitab sedikit berbeda; samakan jadi satu nilai"""
     return (0.926, 0.0, 0.5) if c[0] > 0.8 and c[1] < 0.3 else c
 
-MARKS = set('ًٌٍَُِّْ')
+WASLA = '\ue000'           # tanda hamzah washal di atas alif (Bulughul Maram)
+MARKS = set('ًٌٍَُِّْ' + WASLA)
 def is_mark(t): return bool(t) and all(c in MARKS for c in t)
 DIGITS = set(D.split())
 
@@ -140,7 +141,7 @@ class Book:
             t = mk['t']
             if mk['pos'] and mk['cy'] > ln['y'] - mk['size'] * 0.05:      # di bawah garis dasar = kasrah
                 t = t.replace('َ', 'ِ').replace('ً', 'ٍ')
-            if host.get('lig') and (host['t'] == 'ا' or ('ِ' in t and host['t'] != 'إ')):
+            if host.get('lig') and t != WASLA and (host['t'] == 'ا' or ('ِ' in t and host['t'] != 'إ')):
                 host = ln['c'][ln['c'].index(host) - 1]      # milik lam
             if host['t'] == '§': continue          # harakat milik huruf mushaf: ayatnya diisi terpisah
             host['m'].append(t)
@@ -163,7 +164,11 @@ class Book:
                 red = str(c['color']).startswith('(0.92')
                 if red != was:
                     out.append('\x01' if red else '\x02'); was = red
-                out.append(c['t'] + marks_); prev = c
+                t = c['t']
+                if WASLA in marks_:
+                    marks_ = marks_.replace(WASLA, '')
+                    if t == 'ا': t = 'ٱ'
+                out.append(t + marks_); prev = c
             if was: out.append('\x02')
             s = ''.join(out)
             s = __import__('re').sub('§[§ ]*§|§', '§', s)

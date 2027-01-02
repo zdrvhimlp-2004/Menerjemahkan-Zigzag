@@ -7,7 +7,10 @@ from halaman import DIR, AR, penanda, bab, tulis
 REF = os.path.join(DIR, 'الأذكار والآداب - المستوى الأول.pdf')
 SAMBUNG = '[\\s*\x01\x02]*'
 
-def bangun(pdf, out, first, last, matn, subs, basmalah, skip, ayat, extra, extra_ref, judul, ket, betul={}, pisah={}):
+def bangun(pdf, out, first, last, matn, subs, basmalah, skip, ayat, extra, extra_ref, judul, ket, betul={}, pisah={},
+           atas=42, besar=(15.4, 19.5), jeda=21, catatan=11, ganti=()):
+    # atas = batas judul lari, besar = ukuran huruf judul bab, jeda = jarak baris paragraf baru,
+    # catatan = huruf lebih kecil dari ini adalah catatan kaki, ganti = (pola, pengganti) seluruh halaman
     book = Book(os.path.join(DIR, pdf), ref=REF, extra=extra, extra_ref=extra_ref)
     body, cats, quran = [], [], []          # cats = [id, judul, hlm, [sub]]
     blk = [None]
@@ -51,7 +54,7 @@ def bangun(pdf, out, first, last, matn, subs, basmalah, skip, ayat, extra, extra
         open_sub[0] = (len(body) - 1, sid, label, hlm) if label.endswith(':') else None
 
     def kepala(l):
-        return 15.4 < l['size'] < 19.5 and '§' not in l['text'] and not l['text'].startswith('❖') and l['color'].startswith('(0.92')
+        return besar[0] < l['size'] < besar[1] and '§' not in l['text'] and not l['text'].startswith('❖') and l['color'].startswith('(0.92')
 
     for p in range(first, last + 1):
         if p == first:
@@ -62,13 +65,14 @@ def bangun(pdf, out, first, last, matn, subs, basmalah, skip, ayat, extra, extra
         if p in skip: continue
         lines, _ = book.lines(p - 1)
         # buang judul lari + nomor halaman, dan sisa tanda kecil yang berdiri sendiri
-        lines = [l for l in lines if l['y'] > 42 and not (l['size'] < 10 and len(re.sub('[\u064b-\u0652]', '', l['text'].strip())) < 2)]
+        lines = [l for l in lines if l['y'] > atas and not (l['size'] < 10 and len(re.sub('[\u064b-\u0652 ]', '', l['text'])) < 3 and len(set(l['text']) - set('ءه ِ')) == 0)]
         if not lines: continue
         if any('التَّسْجِيلَاتُ' in l['text'] for l in lines): continue        # halaman kode QR rekaman
         for l in lines:
             for k in ('rich', 'text'):          # harakat nyasar yang menempel pada tanda ayat
                 l[k] = re.sub('§[\u064b-\u0652]+', '§', l[k])
                 l[k] = l[k].replace('الِإ', 'الإِ')
+                for a, b in ganti: l[k] = re.sub(a, b, l[k])
             for a, b in betul.get(p, []):
                 l['rich'], l['text'] = l['rich'].replace(a, b), l['text'].replace(a, b)
         quran[:] = ayat.get(p, [])
@@ -89,9 +93,9 @@ def bangun(pdf, out, first, last, matn, subs, basmalah, skip, ayat, extra, extra
                 continue
             if round(l['y']) in pisah.get(p, ()): flush()      # dua ayat di paragraf berbeda
             if t.startswith('❖') or t == 'وَبِهِ أَسْتَعِينُ': add('blk-c', l['rich'], True); flush()
-            elif l['size'] < 11: add('blk-fn', l['rich'], bool(re.match(r'\([٠-٩]\)', t)))
+            elif l['size'] < catatan: add('blk-fn', l['rich'], bool(re.match(r'\([٠-٩]\)', t)))
             else:
-                new = bool(re.match(r'([٠-٩]+ -|\*)', t)) or (prev_y is not None and l['y'] - prev_y > 21)
+                new = bool(re.match(r'([٠-٩]+ -|\*)', t)) or (prev_y is not None and l['y'] - prev_y > jeda)
                 add('blk-p', l['rich'], new); prev_y = l['y']
             i += 1
         flush()

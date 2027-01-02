@@ -7,8 +7,9 @@ TPL = os.path.join(ROOT, 'Data', 'Data Lughoh per Semester', 'Semester 5 (Versi 
 AR = lambda n: str(n).translate(str.maketrans('0123456789', '٠١٢٣٤٥٦٧٨٩'))
 
 def penanda(hlm, pdf):
-    return ('<div class="hal" id="hal-%d" data-kitab="%d"><span><i class="hal__t">Hlm. </i>%d</span>'
-            '<button type="button" class="hal__pdf" data-pdf="%d" aria-label="Lihat PDF asli" title="Lihat PDF asli"></button></div>' % (hlm, hlm, hlm, pdf))
+    # chip kedua berbunyi "Hlm. PDF N"; halaman.js membaca angka terakhir, jadi halaman kitab ditaruh tersembunyi di belakang
+    return ('<div class="hal" id="hal-%d" data-kitab="%d"><span><i class="hal__t">Hlm. </i>%d<i class="hal__t"> · %d</i></span>'
+            '<button type="button" class="hal__pdf" data-pdf="%d" aria-label="Lihat PDF asli" title="Lihat PDF asli"></button></div>' % (hlm, hlm, pdf, hlm, pdf))
 
 def bab(cid, judul):
     return '<header class="bab" id="%s"><h2 class="bab__ar" lang="ar">%s</h2></header>' % (cid, html.escape(judul))
