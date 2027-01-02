@@ -7,6 +7,7 @@ import io, sys, collections, unicodedata
 import pymupdf
 from fontTools.cffLib import CFFFontSet
 from fontTools.pens.boundsPen import BoundsPen
+from fontTools.pens.recordingPen import RecordingPen
 
 D = '٠ ١ ٢ ٣ ٤ ٥ ٦ ٧ ٨ ٩'
 def L(s): return s.split()
@@ -28,8 +29,19 @@ MARKS = set('ًٌٍَُِّْ')
 def is_mark(t): return bool(t) and all(c in MARKS for c in t)
 DIGITS = set(D.split())
 
+def outlines(doc, xref):
+    """nomor glyph -> (bentuk garis, kotak batas)"""
+    cff = CFFFontSet(); cff.decompile(io.BytesIO(doc.extract_font(xref)[3]), None)
+    top = cff[cff.fontNames[0]]
+    out = {}
+    for g, n in enumerate(top.charset):
+        rec = RecordingPen(); box = BoundsPen(None); cs = top.CharStrings[n]
+        cs.draw(rec); cs.draw(box)
+        out[g] = (repr(rec.value), box.bounds or (0, 0, 0, 0))
+    return out
+
 class Book:
-    def __init__(self, path, ref=None, first=6):
+    def __init__(self, path, ref=None, first=6, extra=None):
         """ref = PDF Mustawa 1 (acuan nomor glyph); path = PDF yang dibaca."""
         self.doc = pymupdf.open(path)
         self.fonts = {}
@@ -39,16 +51,24 @@ class Book:
             for s in ref[i].get_texttrace():
                 used[s['font']].update(g for _, g, _, _ in s['chars'])
             for f in ref[i].get_fonts(): xref.setdefault(f[3].split('+')[-1], f[0])
+        # nomor glyph berbeda di tiap PDF, jadi huruf dikenali dari bentuk garisnya
+        txref = collections.defaultdict(set)
+        for i in range(len(self.doc)):
+            for f in self.doc[i].get_fonts(): txref[f[3].split('+')[-1]].add(f[0])
+        self.baru = {}
         for name, table in MAPS.items():
-            cff = CFFFontSet(); cff.decompile(io.BytesIO(ref.extract_font(xref[name])[3]), None)
-            top = cff[cff.fontNames[0]]
             gids = sorted(used[name])
             assert len(gids) == len(table), (name, len(gids), len(table))
-            m = {}
-            for g, t in zip(gids, table):
-                pen = BoundsPen(None); cs = top.CharStrings[top.charset[g]]; cs.draw(pen)
-                m[g] = (t, pen.bounds or (0, 0, 0, 0))
-            self.fonts[name] = m
+            shapes = outlines(ref, xref[name])
+            known = {shapes[g][0]: (t, shapes[g][1]) for g, t in zip(gids, table)}
+            if not txref[name]: continue
+            assert len(txref[name]) == 1, ('dua subset', name)
+            mine = outlines(self.doc, next(iter(txref[name])))
+            self.fonts[name] = {g: known[k] for g, (k, _) in mine.items() if k in known}
+            # huruf yang tidak ada di Mustawa 1: didaftarkan per kitab (nomor glyph -> huruf)
+            for g, t in (extra or {}).get(name, {}).items():
+                self.fonts[name][g] = (t, mine[g][1])
+            self.baru[name] = [g for g, (k, _) in mine.items() if k not in known]
 
     def lines(self, pno):
         base, marks, unknown = [], [], []
@@ -95,6 +115,7 @@ class Book:
                     ln['c'].append(c)
             cs = ln['c']
             for c in cs: c['m'] = []
+        lines = [l for l in lines if l['c']]
         for mk in marks:
             if not lines: break
             if mk['pos']:       # Fan5Bd: fathah dan kasrah satu glyph, dibedakan dari letaknya

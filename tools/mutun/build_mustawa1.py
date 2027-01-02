@@ -5,6 +5,7 @@ import os, re, sys, html, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from decode import Book
 from ayat_mustawa1 import AYAT
+from halaman import tulis
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 DIR = os.path.join(ROOT, 'Data', 'Data Mengajar')
 PDF = 'الأذكار والآداب - المستوى الأول.pdf'
@@ -95,55 +96,9 @@ for p in range(FIRST, LAST + 1):
         cats.append(['muqaddimah', 'المُقَدِّمَةُ', p - 2, []])
         body.insert(0, '<header class="bab" id="muqaddimah"><h2 class="bab__ar" lang="ar">المُقَدِّمَةُ</h2></header>')
 
-items = []
-for i, (cid, title, pg, subs) in enumerate(cats, 1):
-    li = ''.join('<li><a href="#%s"><span class="toc__a" lang="ar">%s</span><span class="toc__ref">Hlm. %d</span></a></li>' % (a, html.escape(b), c) for a, b, c in subs)
-    items.append('<li class="toc__bab"><details><summary><span class="toc__no">%d.</span><a class="toc__ar" lang="ar" href="#%s">%s</a>'
-                 '<span class="toc__meta">Hlm. %d</span></summary>\n%s</details></li>' % (i, cid, html.escape(title), pg, '<div class="toc__sec"><ul>%s</ul></div>' % li if li else ''))
-
-tpl = open(TPL, encoding='utf-8').read()
-head = tpl[:tpl.index('<section class="isi">')].replace('../../../../assets/', '../../assets/')
-head = re.sub(r'<title>.*?</title>', '<title>الأذكار والآداب — النص العربي</title>', head)
-head = head.replace('</style>', '''  .blk-c { text-align: center; }
-  .blk-fn { border-top: 1px solid var(--border); margin-top: 1.2rem; }
-  .blk-fn .ayat .ar { font-size: clamp(1.05rem, 0.9rem + 0.9vw, 1.35rem); color: var(--muted); }
-  .blk-fn + .blk-fn { border-top: none; margin-top: 0; }
-  .ayat .ar .mr, .legend .mr { color: var(--c); }
-</style>''', 1)
-tail = tpl[tpl.index('<button type="button" id="btn-legend"'):].replace('../../../../assets/', '../../assets/')
-tail = tail.replace('src:"علم اللغة 3.pdf"', 'src:"%s"' % PDF)
-legend = ('<li><span class="sw sw--isi" lang="ar">النَّصُّ</span></li><li><span class="sw mr" lang="ar">الحَدِيثُ</span></li>'
-          '<li><span class="sw q" lang="ar">آيَةٌ</span></li>')
-page = head + '''<section class="isi">
-  <div class="isi__wrap">
-    <h1 class="isi__judul">الأَذْكَارُ وَالآدَابُ</h1>
-    <p class="isi__ket" lang="ar">جَمَعَ وَرَتَّبَ د. عَبْدُ المُحْسِنِ بْنُ مُحَمَّدٍ القَاسِمِ · المُسْتَوَى الأَوَّلُ · النَّصُّ العَرَبِيُّ (ص %s - %s)</p>
-
-    <dialog id="legend-modal" class="modal" aria-label="دليل الألوان">
-      <button type="button" class="modal__close" data-close aria-label="إغلاق">&times;</button>
-      <section class="legend" aria-label="دليل الألوان">
-        <h2 class="legend__judul" lang="ar">دَلِيلُ الْأَلْوَانِ</h2>
-        <ul>%s</ul>
-      </section>
-    </dialog>
-    <dialog id="fihris-modal" class="modal modal--wide" aria-label="الفهرس">
-      <button type="button" class="modal__close" data-close aria-label="إغلاق">&times;</button>
-      <nav class="daftar-isi" id="fihris" aria-label="Fihris">
-        <div class="daftar-isi__head">
-          <h2 class="daftar-isi__judul"><span lang="ar">الْفِهْرِسُ</span></h2>
-          <button type="button" class="toc__btn" id="toc-toggle" data-open="0">فتح الكل</button>
-        </div>
-<ol class="toc">
-%s
-</ol>
-      </nav>
-    </dialog>
-%s
-  </div>
-</section>
-
-''' % (AR(FIRST - 2), AR(LAST - 2), legend, '\n'.join(items), '\n'.join(body)) + tail
-open(OUT, 'w', encoding='utf-8').write(page)
+page = tulis(OUT, PDF, ('الأَذْكَارُ وَالآدَابُ', 'الأذكار والآداب'),
+             'جَمَعَ وَرَتَّبَ د. عَبْدُ المُحْسِنِ بْنُ مُحَمَّدٍ القَاسِمِ · المُسْتَوَى الأَوَّلُ · النَّصُّ العَرَبِيُّ (ص %s - %s)' % (AR(FIRST - 2), AR(LAST - 2)),
+             [('sw--isi', 'النَّصُّ'), ('mr', 'الحَدِيثُ'), ('q', 'آيَةٌ')], cats, body)
 print(len(cats), 'kelompok', sum(len(c[3]) for c in cats), 'bab', page.count('class="ayat"'), 'baris')
 print([c[1] for c in cats])
 left = re.findall('[§\x01\x02]', page); print('sisa tanda:', len(left), 'ayat:', page.count('class="q"'))
