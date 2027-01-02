@@ -8,9 +8,10 @@ REF = os.path.join(DIR, 'الأذكار والآداب - المستوى الأو
 SAMBUNG = '[\\s*\x01\x02]*'
 
 def bangun(pdf, out, first, last, matn, subs, basmalah, skip, ayat, extra, extra_ref, judul, ket, betul={}, pisah={},
-           atas=42, besar=(15.4, 19.5), jeda=21, catatan=11, ganti=()):
+           atas=42, besar=(15.4, 19.5), jeda=21, catatan=11, ganti=(), kitab=None):
     # atas = batas judul lari, besar = ukuran huruf judul bab, jeda = jarak baris paragraf baru,
-    # catatan = huruf lebih kecil dari ini adalah catatan kaki, ganti = (pola, pengganti) seluruh halaman
+    # catatan = huruf lebih kecil dari ini adalah catatan kaki, ganti = (pola, pengganti) seluruh halaman,
+    # kitab = judul bab sebesar ini atau lebih menjadi kelompok tersendiri di Fihris
     book = Book(os.path.join(DIR, pdf), ref=REF, extra=extra, extra_ref=extra_ref)
     body, cats, quran = [], [], []          # cats = [id, judul, hlm, [sub]]
     blk = [None]
@@ -88,6 +89,11 @@ def bangun(pdf, out, first, last, matn, subs, basmalah, skip, ayat, extra, extra
                 while j < len(lines) and kepala(lines[j]):
                     parts.append(lines[j]['text'].strip()); j += 1
                 label = ' '.join(parts)
+                if kitab and l['size'] >= kitab:
+                    flush(); cid = 'kitab%d' % p; open_sub[0] = None
+                    cats.append([cid, label, p - 2, []]); body.append(bab(cid, label))
+                    i, prev_y = j, None
+                    continue
                 sub('h%d-%d' % (p, i), '%s %s' % (num, label) if num else label, p - 2)
                 i, prev_y, num = j, None, None
                 continue
