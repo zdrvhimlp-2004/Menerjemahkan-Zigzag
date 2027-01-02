@@ -41,7 +41,7 @@ def outlines(doc, xref):
     return out
 
 class Book:
-    def __init__(self, path, ref=None, first=6, extra=None):
+    def __init__(self, path, ref=None, first=6, extra=None, extra_ref=()):
         """ref = PDF Mustawa 1 (acuan nomor glyph); path = PDF yang dibaca."""
         self.doc = pymupdf.open(path)
         self.fonts = {}
@@ -61,6 +61,13 @@ class Book:
             assert len(gids) == len(table), (name, len(gids), len(table))
             shapes = outlines(ref, xref[name])
             known = {shapes[g][0]: (t, shapes[g][1]) for g, t in zip(gids, table)}
+            # bentuk yang sudah dikenali di kitab lain: (path PDF, {font: {nomor glyph: huruf}})
+            for other, ex in extra_ref:
+                if name not in ex: continue
+                od = pymupdf.open(other)
+                ox = next(f[0] for i in range(len(od)) for f in od[i].get_fonts() if f[3].split('+')[-1] == name)
+                osh = outlines(od, ox)
+                for g, t in ex[name].items(): known[osh[g][0]] = (t, osh[g][1])
             if not txref[name]: continue
             assert len(txref[name]) == 1, ('dua subset', name)
             mine = outlines(self.doc, next(iter(txref[name])))
@@ -118,11 +125,13 @@ class Book:
         lines = [l for l in lines if l['c']]
         for mk in marks:
             if not lines: break
+            # harakat hanya boleh menempel ke baris dengan ukuran huruf yang sama (judul vs isi)
+            cand = [l for l in lines if any(abs(c['size'] - mk['size']) < 1.5 and c['t'] != '§' for c in l['c'])] or lines
             if mk['pos']:       # Fan5Bd: fathah dan kasrah satu glyph, dibedakan dari letaknya
-                ln = min(lines, key=lambda l: abs(l['y'] - mk['size'] * 0.25 - mk['cy']))
+                ln = min(cand, key=lambda l: abs(l['y'] - mk['size'] * 0.25 - mk['cy']))
             else:               # kasrah punya glyph sendiri; letak asalnya di bawah garis dasar
                 off = 0.1 if ('\u0650' in mk['t'] or '\u064d' in mk['t']) and '\u0651' not in mk['t'] else -0.55
-                ln = min(lines, key=lambda l: abs(mk['oy'] - (l['y'] + mk['size'] * off)))
+                ln = min(cand, key=lambda l: abs(mk['oy'] - (l['y'] + mk['size'] * off)))
             host = min(ln['c'], key=lambda c: (max(c['x0'] - mk['cx'], mk['cx'] - c['x1'], 0), abs((c['x0'] + c['x1']) / 2 - mk['cx'])))
             t = mk['t']
             if mk['pos'] and mk['cy'] > ln['y'] - mk['size'] * 0.05:      # di bawah garis dasar = kasrah
@@ -130,10 +139,21 @@ class Book:
             if host.get('lig') and (host['t'] == 'ا' or ('ِ' in t and host['t'] != 'إ')):
                 host = ln['c'][ln['c'].index(host) - 1]      # milik lam
             host['m'].append(t)
+            host.setdefault('mk', []).append((mk['oy'], t, mk['cx']))
+        # dua harakat pada satu huruf: yang paling bawah sebenarnya milik huruf di baris berikutnya
+        V = set('ًٌٍَُِْ')
+        for i, ln in enumerate(lines[:-1]):
+            for c in ln['c']:
+                v = [m for m in c.get('mk', []) if V & set(m[1])]
+                if len(v) < 2 or len({m[1] for m in v}) < 2: continue
+                oy, t, cx = max(v)
+                h = min(lines[i + 1]['c'], key=lambda d: (max(d['x0'] - cx, cx - d['x1'], 0), abs((d['x0'] + d['x1']) / 2 - cx)))
+                if lines[i + 1]['y'] - oy < c['size'] * 1.6 and not V & set(''.join(h['m'])):
+                    c['m'].remove(t); h['m'].append(t)
         for ln in lines:
             out, prev, was = [], None, False
             for c in ln['c']:
-                if prev is not None and prev['x0'] - c['x1'] > c['size'] * 0.13: out.append(' ')
+                if prev is not None and prev['x0'] - c['x1'] > c['size'] * (0.08 if prev['t'][-1:] in 'اأإآدذرزوؤءةى' else 0.035): out.append(' ')
                 marks_ = ''.join(sorted(set(''.join(c['m'])), key=lambda ch: ch != 'ّ'))
                 red = str(c['color']).startswith('(0.92')
                 if red != was:

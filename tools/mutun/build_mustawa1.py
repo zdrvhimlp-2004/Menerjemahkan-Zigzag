@@ -23,7 +23,7 @@ BETUL = {
 def betul(p, x):
     for a, b in BETUL.get(p, []):
         x = x.replace(unicodedata.normalize('NFC', a), unicodedata.normalize('NFC', b))
-    return x.replace('الِإ', 'الإِ')
+    return x.replace('الِإ', 'الإِ').replace('شُرِ عَ', 'شُرِعَ')
 
 book = Book(os.path.join(DIR, PDF))
 body, cats, blk = [], [], None          # cats = [id, judul, hlm, [sub]]
