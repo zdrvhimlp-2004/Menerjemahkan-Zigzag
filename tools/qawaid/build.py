@@ -75,8 +75,8 @@ def ayat(x, b=''): return '<div class="ayat%s">%s<p class="ar" lang="ar">%s</p><
 
 body, toc, page = [], [], 0
 def marker():
-    return ('<div class="hal" id="hal-%d" data-kitab="%d"><span dir="ltr">Hlm. %d</span>'
-            '<button type="button" class="hal__pdf" data-pdf="%d" title="PDF"><i class="fa-solid fa-file-pdf"></i> PDF</button></div>') % (page, page, page, page + 2)
+    return ('<div class="hal" id="hal-%d" data-kitab="%d"><span><i class="hal__t">Hlm. </i>%d</span>'
+            '<button type="button" class="hal__pdf" data-pdf="%d" aria-label="Lihat PDF asli" title="Lihat PDF asli"></button></div>') % (page, page, page, page + 2)
 for raw in open(os.path.join(HERE, 'data.txt'), encoding='utf-8'):
     s = raw.strip()
     if not s: continue
