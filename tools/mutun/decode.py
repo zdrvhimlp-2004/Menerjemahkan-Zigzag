@@ -25,6 +25,10 @@ MAPS['Font324'] = _tail + ['.'] + ['رضي الله عنهم','رضي الله �
 MAPS['Font261'] = _tail + ['رضي الله عنهم']
 MAPS['AdvTimes'] = ['.']
 
+def warna(c):
+    """merah tiap kitab sedikit berbeda; samakan jadi satu nilai"""
+    return (0.926, 0.0, 0.5) if c[0] > 0.8 and c[1] < 0.3 else c
+
 MARKS = set('ًٌٍَُِّْ')
 def is_mark(t): return bool(t) and all(c in MARKS for c in t)
 DIGITS = set(D.split())
@@ -85,13 +89,13 @@ class Book:
                 if s['font'].startswith('Advzy') or s['font'] == 'Adv_IslSymb':
                     # huruf mushaf (ayat) ditandai dulu; simbol Islam = "عز وجل"
                     base.append(dict(t='§' if s['font'][0:5] == 'Advzy' else ' عز وجل', pos=False, x0=bb[0], x1=bb[2],
-                                     oy=oy, size=s['size'], color=s['color'], font=s['font'], cx=ox, cy=oy))
+                                     oy=oy, size=s['size'], color=warna(s['color']), font=s['font'], cx=ox, cy=oy))
                     continue
                 if not m or g not in m:
                     unknown.append((s['font'], g, ox, oy, s['size'])); continue
                 t, (x0, y0, x1, y1) = m[g]
                 k = s['size'] / 1000
-                c = dict(t=t, pos=(s['font'] == 'Adv.Fan5Bd'), x0=bb[0], x1=bb[2], oy=oy, size=s['size'], color=s['color'], font=s['font'],
+                c = dict(t=t, pos=(s['font'] == 'Adv.Fan5Bd'), x0=bb[0], x1=bb[2], oy=oy, size=s['size'], color=warna(s['color']), font=s['font'],
                          cx=ox + (x0 + x1) / 2 * k, cy=oy - (y0 + y1) / 2 * k)
                 (marks if is_mark(t) else base).append(c)
         # baris = kelompok huruf dengan garis dasar yang sama

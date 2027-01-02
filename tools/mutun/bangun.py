@@ -7,7 +7,7 @@ from halaman import DIR, AR, penanda, bab, tulis
 REF = os.path.join(DIR, 'الأذكار والآداب - المستوى الأول.pdf')
 SAMBUNG = '[\\s*\x01\x02]*'
 
-def bangun(pdf, out, first, last, matn, subs, basmalah, skip, ayat, extra, extra_ref, judul, ket, betul={}):
+def bangun(pdf, out, first, last, matn, subs, basmalah, skip, ayat, extra, extra_ref, judul, ket, betul={}, pisah={}):
     book = Book(os.path.join(DIR, pdf), ref=REF, extra=extra, extra_ref=extra_ref)
     body, cats, quran = [], [], []          # cats = [id, judul, hlm, [sub]]
     blk = [None]
@@ -87,6 +87,7 @@ def bangun(pdf, out, first, last, matn, subs, basmalah, skip, ayat, extra, extra
                 sub('h%d-%d' % (p, i), '%s %s' % (num, label) if num else label, p - 2)
                 i, prev_y, num = j, None, None
                 continue
+            if round(l['y']) in pisah.get(p, ()): flush()      # dua ayat di paragraf berbeda
             if t.startswith('❖'): add('blk-c', l['rich'], True); flush()
             elif l['size'] < 11: add('blk-fn', l['rich'])
             else:
