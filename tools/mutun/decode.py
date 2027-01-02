@@ -138,6 +138,7 @@ class Book:
                 t = t.replace('َ', 'ِ').replace('ً', 'ٍ')
             if host.get('lig') and (host['t'] == 'ا' or ('ِ' in t and host['t'] != 'إ')):
                 host = ln['c'][ln['c'].index(host) - 1]      # milik lam
+            if host['t'] == '§': continue          # harakat milik huruf mushaf: ayatnya diisi terpisah
             host['m'].append(t)
             host.setdefault('mk', []).append((mk['oy'], t, mk['cx']))
         # dua harakat pada satu huruf: yang paling bawah sebenarnya milik huruf di baris berikutnya
