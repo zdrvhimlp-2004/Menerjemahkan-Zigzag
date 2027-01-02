@@ -79,7 +79,7 @@ def bangun(pdf, out, first, last, matn, subs, basmalah, skip, ayat, extra, extra
             l = lines[i]; t = l['text'].strip()
             if re.fullmatch(r'\[[٠-٩]+\]', t):
                 num = t; i += 1; continue
-            if kepala(l):
+            if kepala(l) and t != 'وَبِهِ أَسْتَعِينُ':
                 j, parts = i, []
                 while j < len(lines) and kepala(lines[j]):
                     parts.append(lines[j]['text'].strip()); j += 1
@@ -88,8 +88,8 @@ def bangun(pdf, out, first, last, matn, subs, basmalah, skip, ayat, extra, extra
                 i, prev_y, num = j, None, None
                 continue
             if round(l['y']) in pisah.get(p, ()): flush()      # dua ayat di paragraf berbeda
-            if t.startswith('❖'): add('blk-c', l['rich'], True); flush()
-            elif l['size'] < 11: add('blk-fn', l['rich'])
+            if t.startswith('❖') or t == 'وَبِهِ أَسْتَعِينُ': add('blk-c', l['rich'], True); flush()
+            elif l['size'] < 11: add('blk-fn', l['rich'], bool(re.match(r'\([٠-٩]\)', t)))
             else:
                 new = bool(re.match(r'([٠-٩]+ -|\*)', t)) or (prev_y is not None and l['y'] - prev_y > 21)
                 add('blk-p', l['rich'], new); prev_y = l['y']
